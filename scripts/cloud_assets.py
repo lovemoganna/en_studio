@@ -109,8 +109,33 @@ def commit_paths(paths,message):
     subprocess.run(["git","add","--",*[str(x.relative_to(ROOT)) for x in paths]],cwd=ROOT,check=True)
     if subprocess.run(["git","diff","--cached","--quiet"],cwd=ROOT).returncode==0: return
     subprocess.run(["git","commit","-m",message],cwd=ROOT,check=True)
-    # Never force push; another writer causes a visible failure instead of data loss.
-    subprocess.run(["git","push","origin","HEAD:main"],cwd=ROOT,check=True)
+    # Only free audio commits can be replayed. A paid image reservation must
+    # never be silently replayed or retried after an uncertain remote write.
+    replayable=message.startswith("audio: add verified ") and all(
+        x.parent==OUT/"audio" and x.suffix in {".mp3",".json"} for x in paths)
+    push_resource_commit(replayable=replayable)
+
+def push_resource_commit(replayable=False,attempts=3):
+    def git(*args,check=True):
+        return subprocess.run(["git",*args],cwd=ROOT,check=check)
+    def rev(ref):
+        return subprocess.check_output(["git","rev-parse",ref],cwd=ROOT,text=True).strip()
+    for i in range(attempts if replayable else 1):
+        result=git("push","origin","HEAD:main",check=False)
+        if result.returncode==0: return
+        if not replayable: result.check_returncode()
+        parent=rev("HEAD^")
+        git("fetch","--no-tags","origin","main")
+        remote=rev("FETCH_HEAD")
+        if remote==rev("HEAD"): return # push succeeded despite a lost acknowledgement
+        if remote==parent or i+1>=attempts: result.check_returncode()
+        # Replay precisely the one local resource commit on the fetched tip.
+        # Do not auto-resolve content conflicts and never force push.
+        replay=git("rebase","--onto",remote,parent,check=False)
+        if replay.returncode:
+            git("rebase","--abort",check=False)
+            replay.check_returncode()
+
 def build(dest):
     d=library()
     if dest.exists(): shutil.rmtree(dest)
