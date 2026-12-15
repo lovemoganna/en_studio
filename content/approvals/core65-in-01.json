@@ -1,0 +1,10 @@
+{
+  "id": "core65-in-01",
+  "image_key": "b65f1c2f3265b0e3ff390cde3d8627e70231a50c26ad2fbde5dbbb73dd120420",
+  "source": "candidate",
+  "sha256": "431f246c48797792b7b16129f5bb67ec8cd0e31f9cdb69d8e80258abc26c7416",
+  "approved": true,
+  "reviewer": "model-visual-qa",
+  "review_scope": "semantic diagram only; model inspection, not human or learning-effect validation",
+  "review_note": "Top-down meeting room has continuous walls, doorway, table and participants inside."
+}
