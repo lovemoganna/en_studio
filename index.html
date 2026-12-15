@@ -2832,7 +2832,8 @@ body:not(.has-media) #wwLegacyWrap .stage,body:not(.has-media) #wwLegacyWrap .ti
 #ww4 .ww-check-options{flex-direction:column}
 #ww4 .ww-reading-next{display:flex;justify-content:flex-end;margin:20px 0 0}
 </style>
-<script src="./library.js"></script><script src="./audio-index.js"></script><script>
+<script src="./library.js"></script><script src="./audio-index.js"></script>
+<script src="./story-audio-index.js"></script><script>
 (()=>{'use strict';
 if(typeof WW4_DATA==='undefined'){document.getElementById('ww4Heading').textContent='资源索引加载失败，请刷新网页或检查发布任务。';return;}
 const E=id=>document.getElementById(id), D=WW4_DATA, byId=new Map(D.assets.map(a=>[a.id,a])), groups=new Map();
@@ -2935,38 +2936,155 @@ function setImmersionPractice(open){const layout=E("wwLearningLayout");layout.da
 
 /* Authored semantic contrasts. Existing lesson IDs are referenced, never replaced. */
 const semanticDepth={
- get:{groups:[
- ["Receive / obtain","Someone receives something that they did not have before.",["poster-get-01","get-01"]],
- ["Reach a place","The destination, not the act of travelling, is the focus.",["poster-get-02","get-02"]],
- ["Become / change","An adjective describes the resulting state.",["poster-get-03","get-03","core65-contrast-01-get"]],
- ["Get someone to act","Another person performs the action.",["get-04"]],
- ["Get something done","Arrange for something to be completed; the subject need not do it personally.",["get-05"]],
- ["Get over","Recover from something difficult. This construction is learned as a whole.",["get-06"]]
- ],story:[
- "I got a message from my manager asking me to come in early.",
- "I got ready, took my bag and left the apartment.",
- "When I got to the office, I got a colleague to help me check the report.",
- "By lunchtime, I had got the report printed and felt much better."
- ],checks:[
- {q:"The mechanic checked my car yesterday. I got it repaired before the trip. Who probably repaired it?",options:["The mechanic or another repairer.","I necessarily repaired it myself.","Nobody repaired it."],answer:0,why:"Get + object + past participle describes arranging or achieving the result; it does not identify the person doing the work."},
- {q:"After a long walk, Maya got to the station just before the train left. What happened?",options:["She bought the station.","She reached the station.","She left the station."],answer:1,why:"Get to + place focuses on reaching the destination."}
- ]},
- take:{groups:[
- ["Carry / bring","A person moves somewhere with an object.",["art-take-1","take-01"]],
- ["Use transport","The vehicle or route is the means of travelling.",["art-take-2","take-02"]],
- ["Require time","An activity needs a certain amount of time.",["art-take-3","take-03"]],
- ["Pause an activity","Take a break is a conventional expression.",["take-04"]],
- ["Follow advice","Taking advice means accepting or acting on a suggestion.",["take-05"]]
- ],story:[
- "I took my laptop with me because I had a meeting across town.",
- "The subway was closed, so I took the bus instead.",
- "It took nearly an hour to get there, and I was tired by the time I arrived.",
- "After the meeting, I took a short break and decided to take a colleague's advice about the next project."
- ],checks:[
- {q:"It took Nina twenty minutes to find her keys. What lasted twenty minutes?",options:["The keys belonged to Nina for twenty minutes.","Finding the keys.","Nina carried the keys for twenty minutes."],answer:1,why:"It takes + time + to-infinitive measures the time an activity requires."},
- {q:"A friend told Leo to apply early. He took her advice. What did Leo do?",options:["He physically carried a note.","He gave his friend advice.","He followed his friend's suggestion."],answer:2,why:"Take someone's advice means accept or follow their suggestion."}
- ]},
-"go": {
+ "get": {
+  "groups": [
+   [
+    "Receive / obtain",
+    "Someone receives something that they did not have before.",
+    [
+     "poster-get-01",
+     "get-01"
+    ]
+   ],
+   [
+    "Reach a place",
+    "The destination, not the act of travelling, is the focus.",
+    [
+     "poster-get-02",
+     "get-02"
+    ]
+   ],
+   [
+    "Become / change",
+    "An adjective describes the resulting state.",
+    [
+     "poster-get-03",
+     "get-03",
+     "core65-contrast-01-get"
+    ]
+   ],
+   [
+    "Get someone to act",
+    "Another person performs the action.",
+    [
+     "get-04"
+    ]
+   ],
+   [
+    "Get something done",
+    "Arrange for something to be completed; the subject need not do it personally.",
+    [
+     "get-05"
+    ]
+   ],
+   [
+    "Get over",
+    "Recover from something difficult. This construction is learned as a whole.",
+    [
+     "get-06"
+    ]
+   ]
+  ],
+  "story": [
+   "I got a message from my manager asking me to come in early.",
+   "I got ready, took my bag and left the apartment.",
+   "When I got to the office, I got a colleague to help me check the report.",
+   "By lunchtime, I had got the report printed and felt much better."
+  ],
+  "checks": [
+   {
+    "q": "The mechanic checked my car yesterday. I got it repaired before the trip. Who probably repaired it?",
+    "options": [
+     "The mechanic or another repairer.",
+     "I necessarily repaired it myself.",
+     "Nobody repaired it."
+    ],
+    "answer": 0,
+    "why": "Get + object + past participle describes arranging or achieving the result; it does not identify the person doing the work."
+   },
+   {
+    "q": "After a long walk, Maya got to the station just before the train left. What happened?",
+    "options": [
+     "She bought the station.",
+     "She reached the station.",
+     "She left the station."
+    ],
+    "answer": 1,
+    "why": "Get to + place focuses on reaching the destination."
+   }
+  ]
+ },
+ "take": {
+  "groups": [
+   [
+    "Carry / bring",
+    "A person moves somewhere with an object.",
+    [
+     "art-take-1",
+     "take-01"
+    ]
+   ],
+   [
+    "Use transport",
+    "The vehicle or route is the means of travelling.",
+    [
+     "art-take-2",
+     "take-02"
+    ]
+   ],
+   [
+    "Require time",
+    "An activity needs a certain amount of time.",
+    [
+     "art-take-3",
+     "take-03"
+    ]
+   ],
+   [
+    "Pause an activity",
+    "Take a break is a conventional expression.",
+    [
+     "take-04"
+    ]
+   ],
+   [
+    "Follow advice",
+    "Taking advice means accepting or acting on a suggestion.",
+    [
+     "take-05"
+    ]
+   ]
+  ],
+  "story": [
+   "I took my laptop with me because I had a meeting across town.",
+   "The subway was closed, so I took the bus instead.",
+   "It took nearly an hour to get there, and I was tired by the time I arrived.",
+   "After the meeting, I took a short break and decided to take a colleague's advice about the next project."
+  ],
+  "checks": [
+   {
+    "q": "It took Nina twenty minutes to find her keys. What lasted twenty minutes?",
+    "options": [
+     "The keys belonged to Nina for twenty minutes.",
+     "Finding the keys.",
+     "Nina carried the keys for twenty minutes."
+    ],
+    "answer": 1,
+    "why": "It takes + time + to-infinitive measures the time an activity requires."
+   },
+   {
+    "q": "A friend told Leo to apply early. He took her advice. What did Leo do?",
+    "options": [
+     "He physically carried a note.",
+     "He gave his friend advice.",
+     "He followed his friend's suggestion."
+    ],
+    "answer": 2,
+    "why": "Take someone's advice means accept or follow their suggestion."
+   }
+  ]
+ },
+ "go": {
   "title": "A booking that went wrong",
   "groups": [
    [
@@ -3443,6 +3561,10 @@ const semanticDepth={
   ]
  }
 };
+
+function storyVoiceURL(word,voice){return typeof window!=='undefined'?(window.WW_STORY_AUDIO?.[word+'|'+voice]||''):'';}
+function resolveStoryVoice(word,preferred=currentVoice()){return storyVoiceURL(word,preferred)?preferred:Object.keys(neuralRoles).find(v=>storyVoiceURL(word,v))||null;}
+async function playStory(word,voice,rate,status){if(blocked()||asset.word!==word||!storyVoiceURL(word,voice))return;stopVoice();const epoch=++gen;status.textContent='Playing · '+neuralRoles[voice].split(' · ')[0];const global=E('wwNowPlaying');global.hidden=false;global.textContent='Playing passage · '+word.toUpperCase();const ok=await playMP3(storyVoiceURL(word,voice),rate,epoch);if(epoch===gen){status.textContent=ok?'Playback complete.':'Audio playback failed.';global.textContent=status.textContent;}}
 function renderSemanticDepth(){
  const map=E('wwSemanticMap'), depth=E('wwDepth');map.replaceChildren();depth.replaceChildren();const lesson=semanticDepth[asset.word];map.hidden=depth.hidden=!lesson;if(!lesson)return;
  function add(parent,tag,text,cls){const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;parent.append(n);return n;}
@@ -3451,7 +3573,10 @@ function renderSemanticDepth(){
   const entry=add(guide,'div',null,'ww-depth-entry');add(entry,'h3',label);add(entry,'p',explanation);
   const links=add(entry,'div',null,'ww-depth-links');for(const id of ids){const a=byId.get(id);if(!a)continue;const b=add(links,'button',a.pattern);b.type='button';b.onclick=async()=>{if(blocked())return;const keep=guide.open;await selectAsset(id);const updated=E('wwSemanticMap').querySelector('details');if(updated)updated.open=keep;const row=E('ww-read-'+id);if(row){const details=row.closest('details');if(details)details.open=true;row.scrollIntoView({block:'center',behavior:'smooth'});}};}
  }
- const story=add(depth,'details',null,'ww-depth-section');add(story,'summary','Read a connected situation');add(story,'h3',lesson.title||(asset.word==='get'?'A morning at the office':'A meeting across town'));for(const sentence of lesson.story)add(story,'p',sentence,'ww-story-sentence');add(story,'small','Text passage · audio not yet published.');
+ const story=add(depth,'details',null,'ww-depth-section');add(story,'summary','Read a connected situation');add(story,'h3',lesson.title||(asset.word==='get'?'A morning at the office':'A meeting across town'));for(const sentence of lesson.story)add(story,'p',sentence,'ww-story-sentence');
+ const storyWord=asset.word, storyVoice=resolveStoryVoice(storyWord);
+ const storyStatus=add(story,'small',storyVoice?'Published narration · '+neuralRoles[storyVoice].split(' · ')[0]:'Text passage · audio not yet published.');storyStatus.setAttribute('role','status');
+ if(storyVoice){const actions=add(story,'div',null,'ww-depth-links');const listen=add(actions,'button','▶ Listen to the passage');listen.type='button';listen.onclick=()=>playStory(storyWord,storyVoice,1,storyStatus);const slow=add(actions,'button','0.75× Slow');slow.type='button';slow.onclick=()=>playStory(storyWord,storyVoice,.75,storyStatus);const download=add(actions,'button','Download MP3');download.type='button';download.onclick=async()=>{if(blocked())return;try{dl(await fetchPublished(storyVoiceURL(storyWord,storyVoice)),storyWord+'-story-'+storyVoice+'.mp3');storyStatus.textContent='MP3 download requested.'}catch(e){storyStatus.textContent=e.message}};}
  const checks=add(depth,'details',null,'ww-depth-section');add(checks,'summary','Check understanding (optional)');add(checks,'p','Read the new situations and choose the meaning. These results are separate from your speaking record.','ww-muted');
  const word=asset.word, storageKey='ww:reading-check:v1:'+word;
  let history={};try{history=JSON.parse(safeLocal(storageKey)||'{}')||{}}catch(_){}
