@@ -105,7 +105,7 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install Pillow
       - name: Reuse Edge-TTS-Studio pinned audio checks
-        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.audio_limit > 0)
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.audio_limit > 0) || (github.event_name == 'push' && github.actor == 'lovemoganna' && contains(github.event.head_commit.message, '[story-audio]'))
         uses: actions/checkout@v4
         continue-on-error: true
         with:
@@ -114,7 +114,7 @@ jobs:
           path: _edge
           persist-credentials: false
       - name: Install neural speech dependencies
-        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.audio_limit > 0)
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.audio_limit > 0) || (github.event_name == 'push' && github.actor == 'lovemoganna' && contains(github.event.head_commit.message, '[story-audio]'))
         continue-on-error: true
         run: |
           python -m pip install -r _edge/requirements.txt
@@ -125,12 +125,12 @@ jobs:
           ffprobe -version
           ffmpeg -version
       - name: Configure resource commits
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.actor == 'lovemoganna' && contains(github.event.head_commit.message, '[story-audio]'))
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
       - name: Generate missing audio and persist each result
-        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.audio_limit > 0)
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.audio_limit > 0) || (github.event_name == 'push' && github.actor == 'lovemoganna' && contains(github.event.head_commit.message, '[story-audio]'))
         id: audio
         continue-on-error: true
         env:
@@ -139,7 +139,12 @@ jobs:
           EVENT: ${{ github.event_name }}
           MANUAL_LIMIT: ${{ inputs.audio_limit }}
         run: |
-          if [ "$EVENT" = workflow_dispatch ]; then
+          if [ "$EVENT" = push ]; then
+            # An explicit owner-marked merge may bootstrap only the nine baseline passages.
+            # Ordinary deployments do not synthesize speech.
+            python scripts/cloud_assets.py audio --voice en-US-AvaNeural --limit 9 --stories-only
+            exit $?
+          elif [ "$EVENT" = workflow_dispatch ]; then
             AUDIO_LIMIT="$MANUAL_LIMIT"
           else
             # Scheduled generation completes one baseline voice; extra voices require manual selection.
@@ -190,6 +195,7 @@ jobs:
           print('## Resource coverage')
           print(f"- Images: {d['images_ready']}/{d['courses']}")
           print(f"- Audio: {d['audio_ready']}/{d['audio_capacity']}")
+          print(f"- Connected passages: {d['story_audio']['playable']}/{d['story_audio']['passages']}")
           for v in d['voices']:
               print(f"- {v}: {sum(r['audio'].get(v,0) for r in d['rows'])}/{d['courses']*3}")
           PY
