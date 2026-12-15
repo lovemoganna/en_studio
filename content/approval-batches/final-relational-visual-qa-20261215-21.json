@@ -1,0 +1,113 @@
+{
+  "schema": 1,
+  "approvals": [
+    {
+      "id": "do-03",
+      "image_key": "eb4e85c311c5c5d72f5e4040bb3d607af2981d698b803029f78070ecb54f3504",
+      "source": "candidate",
+      "sha256": "0550ca279e9a48f694401cec0ff8d0adb3e3f63928b1156a5afb615f737a6568",
+      "approved": true,
+      "reviewer": "model-visual-qa",
+      "review_scope": "Actual final reconciled Pages artifact PNG individually inspected and checked against current hash. Low-fidelity semantic diagram; not human learning-effect validation."
+    },
+    {
+      "id": "set-04",
+      "image_key": "89f3c6f13c6d46eefb9edc674e699cd2aa1b9d34406363f40e3a4cbb3891937c",
+      "source": "candidate",
+      "sha256": "694da75cf977c8895e0dacb716c085272e84fb9544f5d10cc37008e56c5c6a87",
+      "approved": true,
+      "reviewer": "model-visual-qa",
+      "review_scope": "Actual final reconciled Pages artifact PNG individually inspected and checked against current hash. Low-fidelity semantic diagram; not human learning-effect validation."
+    },
+    {
+      "id": "put-01",
+      "image_key": "3159d854be3563de32f5e1d3d57b389b21ae1a0e4e7fea6ff3076c1787635646",
+      "source": "candidate",
+      "sha256": "cc5b687129a61758ec8a347ebb7ea457633769dfda8c4a8a2c1661609984c2fd",
+      "approved": true,
+      "reviewer": "model-visual-qa",
+      "review_scope": "Actual final reconciled Pages artifact PNG individually inspected and checked against current hash. Low-fidelity semantic diagram; not human learning-effect validation."
+    },
+    {
+      "id": "put-04",
+      "image_key": "b7c4de6d0c72fefbb56823c4f87ea111509b90cac6de8f578de8c2f7bbc2bceb",
+      "source": "candidate",
+      "sha256": "6a84208ea9e613f4c044075e640cd2b9d3484911f926b39a7f1f62f78c3fb958",
+      "approved": true,
+      "reviewer": "model-visual-qa",
+      "review_scope": "Actual final reconciled Pages artifact PNG individually inspected and checked against current hash. Low-fidelity semantic diagram; not human learning-effect validation."
+    },
+    {
+      "id": "core65-contrast-13-think",
+      "image_key": "fe288b27ab27de7f1d2937abcf891cdf41cd4c3f3116c38c09e41bb2e91df1ad",
+      "source": "candidate",
+      "sha256": "92f1a43d3c213514ae256cdcedb4778a81249b35c45c9bd74de6fd88ff10d265",
+      "approved": true,
+      "reviewer": "model-visual-qa",
+      "review_scope": "Actual final reconciled Pages artifact PNG individually inspected and checked against current hash. Low-fidelity semantic diagram; not human learning-effect validation."
+    },
+    {
+      "id": "core65-contrast-23-off",
+      "image_key": "e16f4c8f7376e88bcec9fef616b622a27c22e0882908bb56c87f97575a0022ea",
+      "source": "candidate",
+      "sha256": "c2adb1d366e5a6288d2160cfc6552ad975fac60b83d55f711d8f7004ec0a0ed2",
+      "approved": true,
+      "reviewer": "model-visual-qa",
+      "review_scope": "Actual final reconciled Pages artifact PNG individually inspected and checked against current hash. Low-fidelity semantic diagram; not human learning-effect validation."
+    },
+    {
+      "id": "core65-contrast-27-across",
+      "image_key": "ca01d0b7ad711fb88a257db9f9b4cc1ce3768af432cde83d7f6fd9377f034093",
+      "source": "candidate",
+      "sha256": "48ae567e2f110b7e2acda1772e6e86f5bff12e31b4b516ea76bd564dba995cd6",
+      "approved": true,
+      "reviewer": "model-visual-qa",
+      "review_scope": "Actual final reconciled Pages artifact PNG individually inspected and checked against current hash. Low-fidelity semantic diagram; not human learning-effect validation."
+    },
+    {
+      "id": "core65-contrast-37-whether",
+      "image_key": "bc3829870341c356c3bdf9e4dbfe01bc920a364e00912b7ea5c03e631ff0df06",
+      "source": "candidate",
+      "sha256": "0e57438c21ae08362dd676d9e7fc6b4e2e8f2ac965377a01e8491cff41829b74",
+      "approved": true,
+      "reviewer": "model-visual-qa",
+      "review_scope": "Actual final reconciled Pages artifact PNG individually inspected and checked against current hash. Low-fidelity semantic diagram; not human learning-effect validation."
+    },
+    {
+      "id": "core65-know-01",
+      "image_key": "99456bc9c14cce85361d5c3c538ebeecfc281a4672efd2e1f998d4d97564d7f5",
+      "source": "candidate",
+      "sha256": "552fd7f898d058496f2ee3c4b8267c2bb5c89bd8671eade83fa31ef1e8fc8135",
+      "approved": true,
+      "reviewer": "model-visual-qa",
+      "review_scope": "Actual final reconciled Pages artifact PNG individually inspected and checked against current hash. Low-fidelity semantic diagram; not human learning-effect validation."
+    },
+    {
+      "id": "core65-mean-01",
+      "image_key": "d94668ac4b7683c5d96bb177020a7feb772114477b44ca8ce54a94796a09a1dc",
+      "source": "candidate",
+      "sha256": "18f38f48beb52cb29925bd2ca0b4c198b0135f707b99986d9c15b285769a0956",
+      "approved": true,
+      "reviewer": "model-visual-qa",
+      "review_scope": "Actual final reconciled Pages artifact PNG individually inspected and checked against current hash. Low-fidelity semantic diagram; not human learning-effect validation."
+    },
+    {
+      "id": "core65-with-01",
+      "image_key": "abc7a3ddb8ecf8cf6492acb198319d64881dd973e6a86ea2c2add4b613246075",
+      "source": "candidate",
+      "sha256": "3d65412274f3ec783385c6134a2e3e2fb0c7cdaae95fde1235b9b8ad5b206755",
+      "approved": true,
+      "reviewer": "model-visual-qa",
+      "review_scope": "Actual final reconciled Pages artifact PNG individually inspected and checked against current hash. Low-fidelity semantic diagram; not human learning-effect validation."
+    },
+    {
+      "id": "core65-by-01",
+      "image_key": "ae4fa2f3b99daa78ebef237ec01a8c4c1517feb1d1c7534c8ac340544b3f64fa",
+      "source": "candidate",
+      "sha256": "faa071865ed1ec2fc6168d32522549852c39451041997b7b6344c0cefaa4daa8",
+      "approved": true,
+      "reviewer": "model-visual-qa",
+      "review_scope": "Actual final reconciled Pages artifact PNG individually inspected and checked against current hash. Low-fidelity semantic diagram; not human learning-effect validation."
+    }
+  ]
+}
