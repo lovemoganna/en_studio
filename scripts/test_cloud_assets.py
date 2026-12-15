@@ -15,6 +15,40 @@ class ContractTests(unittest.TestCase):
         self.assertEqual(c.audio_key("Hello",c.VOICES[0]),c.audio_key("Hello",c.VOICES[0]))
         self.assertNotEqual(c.audio_key("Hello",c.VOICES[0]),c.audio_key("Hello",c.VOICES[1]))
         self.assertNotEqual(c.audio_key("Hello",c.VOICES[0]),c.audio_key("hello",c.VOICES[0]))
+    def test_concurrent_resource_commit(self):
+        import subprocess
+        with tempfile.TemporaryDirectory() as t:
+            root=Path(t);remote=root/"remote.git";a=root/"a";b=root/"b"
+            def git(where,*args):
+                return subprocess.run(["git",*args],cwd=where,check=True,capture_output=True,text=True).stdout.strip()
+            git(root,"init","--bare","--initial-branch=main",str(remote))
+            git(root,"clone",str(remote),str(a))
+            def config(p):
+                git(p,"config","user.name","QA")
+                git(p,"config","user.email","qa@example.invalid")
+            config(a)
+            (a/"index.html").write_text("base")
+            git(a,"add",".");git(a,"commit","-m","base");git(a,"push","origin","main")
+            git(root,"clone",str(remote),str(b));config(b)
+            (a/"index.html").write_text("concurrent design")
+            git(a,"commit","-am","design");git(a,"push","origin","main")
+            audio=b/"content"/"cloud-output"/"audio";audio.mkdir(parents=True)
+            (audio/"sample.mp3").write_bytes(b"test audio")
+            (audio/"sample.json").write_text("{}")
+            with patch.object(c,"ROOT",b),patch.object(c,"OUT",audio.parent):
+                c.commit_paths([audio/"sample.mp3",audio/"sample.json"],"audio: add verified sample")
+            self.assertEqual((b/"index.html").read_text(),"concurrent design")
+            self.assertEqual(git(b,"rev-parse","HEAD"),git(b,"ls-remote","origin","refs/heads/main").split()[0])
+            git(a,"pull","--ff-only")
+            remote_audio=a/"content"/"cloud-output"/"audio"/"sample.mp3"
+            remote_audio.write_bytes(b"remote change")
+            git(a,"commit","-am","remote change");git(a,"push","origin","main")
+            (audio/"sample.mp3").write_bytes(b"local conflicting change")
+            with patch.object(c,"ROOT",b),patch.object(c,"OUT",audio.parent):
+                with self.assertRaises(subprocess.CalledProcessError):
+                    c.commit_paths([audio/"sample.mp3"],"audio: add verified sample")
+            self.assertEqual(git(a,"rev-parse","HEAD"),git(b,"ls-remote","origin","refs/heads/main").split()[0])
+            self.assertEqual((audio/"sample.mp3").read_bytes(),b"local conflicting change")
     def test_invalid_cache(self):
         with tempfile.TemporaryDirectory() as t:
             p=Path(t)/"x.mp3";m=p.with_suffix(".json");p.write_bytes(b"fake")
@@ -134,6 +168,21 @@ assert(flat(E('ww4Works')).find(n=>n.id==='ww-read-poster-get-02')['aria-current
                             self.assertTrue(page.locator("#ww4JumpPractice").is_visible())
                             self.assertTrue(page.locator("#ww4JumpReading").is_visible())
                         self.assertEqual(page.locator("#ww4ReadingTitle").inner_text(),"GET")
+                        catalog=page.locator("#ww4CategoryDetails")
+                        self.assertFalse(catalog.evaluate("(e)=>e.open"))
+                        self.assertIn("GET",page.locator("#ww4CategoryCurrent").inner_text())
+                        catalog.locator(":scope > summary").click()
+                        page.locator("#ww4AllCategories").click()
+                        self.assertEqual(page.locator("#ww4Catalog button:disabled").count(),0)
+                        planned=page.locator("#ww4Planned")
+                        self.assertTrue(planned.is_visible())
+                        self.assertFalse(planned.evaluate("(e)=>e.open"))
+                        planned.locator("summary").click()
+                        self.assertGreater(page.locator("#ww4PlannedWords button:disabled").count(),0)
+                        page.locator("#ww4Catalog button[data-word='get']").click()
+                        page.wait_for_function("!document.getElementById('ww4CategoryDetails').open&&!document.getElementById('ww4Asset').disabled")
+                        self.assertTrue(first.is_visible())
+                        self.assertTrue(practice.is_visible())
                         rows=page.locator("#ww4Works article:visible")
                         self.assertEqual(rows.count(),3)
                         for i in range(3):
