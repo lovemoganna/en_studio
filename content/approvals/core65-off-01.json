@@ -1,0 +1,10 @@
+{
+  "id": "core65-off-01",
+  "image_key": "0f584887710cd6776fc159f3098f3dcd5ee614a3e538a524b117c2f59ccd082f",
+  "source": "candidate",
+  "sha256": "000d08b3e03998533399607fd356af9d4f52c80e0d170e238eba0fae98f4c31d",
+  "approved": true,
+  "reviewer": "model-visual-qa",
+  "review_scope": "semantic diagram only; model inspection, not human or learning-effect validation",
+  "review_note": "Lit lamp, switch and unlit lamp distinguish the change in operational state."
+}
