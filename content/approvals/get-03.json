@@ -1,0 +1,12 @@
+{
+  "id": "get-03",
+  "image_key": "5bdc86aad81ca158f88b8182fa40a7098e4365f53a62e04ddf2b955779ad43d3",
+  "source": "candidate",
+  "sha256": "e34e02fca985adddc73eb237175ccc1cc2ba23ba5dc8f477349afadb4432b25b",
+  "approved": true,
+  "review": {
+    "method": "model visual inspection of locally reproduced original PNG; exact SHA-256 equals published candidate index",
+    "date": "2026-12-15",
+    "reason": "Speech and increasing bars show improvement, in conjunction with the English sentence."
+  }
+}
