@@ -1,0 +1,10 @@
+{
+  "id": "core65-contrast-05-be",
+  "image_key": "0cd4ead36fd0a7395a0ba3c197ef4134f00b06bbd603cc7b1ba5e62a15c033de",
+  "source": "candidate",
+  "sha256": "3e4655e34361f7f11dc7c2320616d9a60db79a1f12ffef82001920ff0c3e53b6",
+  "approved": true,
+  "reviewer": "model-visual-qa",
+  "review_scope": "semantic diagram only; model inspection, not human or learning-effect validation",
+  "review_note": "Person actively cooks with spoon and steaming pot; no invented time."
+}
