@@ -1,0 +1,10 @@
+{
+  "id": "core65-contrast-24-up",
+  "image_key": "21f3db8f902d846698f675ad24debd6d32552b670346c2d022ac84ca172e4220",
+  "source": "candidate",
+  "sha256": "89e2089dfdfa2385fea80684bff178bd3f119a7aabf19bc6ad9397dedf148252",
+  "approved": true,
+  "reviewer": "model-visual-qa",
+  "review_scope": "semantic diagram only; model inspection, not human or learning-effect validation",
+  "review_note": "Same printer before and after use, with paper lines removed from its input tray."
+}
