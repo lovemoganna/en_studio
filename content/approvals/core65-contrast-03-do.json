@@ -1,0 +1,10 @@
+{
+  "id": "core65-contrast-03-do",
+  "image_key": "2e35bd2adf31755433122f4e00a7e03628ce69533f02f1f530261716f0d04daa",
+  "source": "candidate",
+  "sha256": "a51aeeddd75d28833c8d3ebde723414800c6a565f822566062335c3b19a8c93e",
+  "approved": true,
+  "reviewer": "model-visual-qa",
+  "review_scope": "semantic diagram only; model inspection, not human or learning-effect validation",
+  "review_note": "Two colleagues execute and check distinct tasks."
+}
