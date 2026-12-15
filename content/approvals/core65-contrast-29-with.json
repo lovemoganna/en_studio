@@ -1,0 +1,10 @@
+{
+  "id": "core65-contrast-29-with",
+  "image_key": "4dc149db241aa44a99ddd7d45699d62ce394e7a84d462af8e4870b62160a4f2e",
+  "source": "candidate",
+  "sha256": "2b3a4813f26848bba02451268ea39c7f9cd12128455c9811064d679e50624d53",
+  "approved": true,
+  "reviewer": "model-visual-qa",
+  "review_scope": "semantic diagram only; model inspection, not human or learning-effect validation",
+  "review_note": "Pen held at writing surface; tool and signature stroke are explicit."
+}
