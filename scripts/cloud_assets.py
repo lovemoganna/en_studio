@@ -44,6 +44,61 @@ def image_bytes(p):
         if im.format not in ("PNG","JPEG","WEBP") or im.width*im.height>30_000_000: raise ValueError("bad image format/size")
         fmt=im.format; im.verify()
     return {"PNG":"png","JPEG":"jpg","WEBP":"webp"}[fmt]
+
+# Original text-free semantic diagrams. Candidate only, bound to exact lesson/prompt.
+DIAGRAM_KEYS = {"get-01":"378ac869fc82d9e8df47ce1c2a5f171ff7b1716f53597bcdada14fb5809cba91","get-02":"76af996432dcf06acaeb7bfc2a249b1ee9f8c2b9eebf5f9b9e98a5950009da8b","get-03":"5bdc86aad81ca158f88b8182fa40a7098e4365f53a62e04ddf2b955779ad43d3","get-04":"c6b67bc02b98b44521ed6aecf0f2de592f78cd4a00d94150287bc4d4ca17042b","get-05":"7d67b9b7017f49fa2bb1bdce762ec1815ba8f410cd91942a47776a3b22844a84","get-06":"80f18e3ebf70a95dd5ebd0ccb21ec397265feab6613d9e1177fc3d3a5c84f352"}
+def render_diagram(id, key, path):
+    if DIAGRAM_KEYS.get(id)!=key: return False
+    from PIL import Image, ImageDraw
+    INK='#273746'; BLUE='#2679B5'; PALE='#EAF3FA'; GRAY='#AAB8C3'
+    im = Image.new('RGB', (640,400), 'white'); d = ImageDraw.Draw(im)
+    def line(points, color=INK, width=5): d.line(points, fill=color, width=width, joint='curve')
+    def box(x,y,w,h,fill='white',outline=INK): d.rounded_rectangle((x,y,x+w,y+h), radius=10, fill=fill, outline=outline, width=4)
+    def circle(x,y,r,fill='white',outline=INK): d.ellipse((x-r,y-r,x+r,y+r),fill=fill,outline=outline,width=4)
+    def arrow(x,y,u,v):
+        from math import atan2,cos,sin
+        a=atan2(v-y,u-x); line([(x,y),(u,v)],BLUE,5)
+        d.polygon([(u,v),(u-17*cos(a-.52),v-17*sin(a-.52)),(u-17*cos(a+.52),v-17*sin(a+.52))],fill=BLUE)
+    def person(x,y,mood=0):
+        circle(x,y-44,21); line([(x,y-22),(x,y+32),(x-25,y+67)]); line([(x,y+32),(x+25,y+67)]); line([(x-26,y+8),(x,y-5),(x+26,y+8)])
+        if mood: d.arc((x-10,y-42,x+10,y-27),0 if mood>0 else 180,180 if mood>0 else 360,fill=INK,width=2)
+    def envelope(x,y):
+        box(x,y,72,46,PALE); line([(x+3,y+4),(x+36,y+28),(x+69,y+4)],BLUE,3)
+    def building(x,y):
+        box(x,y,100,112); box(x+40,y+76,21,36,PALE)
+        for a in (x+15,x+58):
+            for b in (y+16,y+44): box(a,b,24,17,PALE)
+    def house(x,y):
+        d.polygon([(x-10,y),(x+60,y-55),(x+130,y)],fill=PALE); line([(x-10,y),(x+60,y-55),(x+130,y)])
+        box(x,y,120,100); box(x+45,y+48,30,52,PALE); box(x+12,y+15,22,22,PALE)
+    def bubble(x,y,w=68):
+        box(x,y,w,38,PALE,BLUE); line([(x+15,y+38),(x+9,y+49),(x+32,y+38)],BLUE,3)
+        for j in range(3): d.ellipse((x+16+j*15,y+16,x+20+j*15,y+20),fill=BLUE)
+    def radiator(x,y):
+        box(x,y,94,63,PALE)
+        for j in range(1,5): line([(x+18*j,y+8),(x+18*j,y+55)],BLUE,3)
+        for j in range(3): line([(x+15+j*28,y-10),(x+9+j*28,y-24),(x+15+j*28,y-37)],BLUE,3)
+    if id=='get-01':
+        building(68,143); person(534,190); arrow(184,195,470,195); envelope(285,137)
+    elif id=='get-02':
+        building(53,151); person(267,202); arrow(305,235,451,235); house(474,154)
+    elif id=='get-03':
+        person(125,204); bubble(143,120); person(480,204); bubble(458,105); bubble(531,147,64); arrow(216,217,406,217)
+        for j,h in enumerate((12,24,42)): box(270+36*j,322-h,25,h,PALE,BLUE)
+    elif id=='get-04':
+        person(85,210); person(310,210); bubble(110,115); arrow(139,207,247,207); arrow(354,207,457,207); radiator(475,177)
+    elif id=='get-05':
+        box(95,132,95,128,PALE); circle(142,179,25,PALE,BLUE); line([(117,179),(167,179)],BLUE,3); line([(142,154),(142,204)],BLUE,3)
+        for x in range(221,388,29): line([(x,201),(x+15,201)],GRAY,4)
+        arrow(389,201,432,201); box(452,130,112,122); line([(452,160),(564,160)],BLUE,4)
+        for j in range(3):
+            for k in range(3): circle(472+j*30,180+k*24,4,PALE,GRAY)
+        circle(532,228,10,'white',BLUE)
+    elif id=='get-06':
+        person(110,220,-1); person(522,220,1); line([(190,278),(220,270),(260,249),(300,219),(340,197),(380,184),(430,179)],BLUE,5); arrow(414,180,449,174)
+    path.parent.mkdir(parents=True,exist_ok=True); im.save(path,format='PNG',compress_level=9)
+    return True
+
 def checked_audio(p,meta,k):
     if not p.is_file() or not meta.is_file(): return False
     try:
@@ -76,14 +131,25 @@ def build(dest):
         candidate=folder/(ik+".png"); candidate_url=None
         if candidate.exists() and st.get("status")=="candidate" and st.get("image_sha256")==sha(candidate.read_bytes()):
             image_bytes(candidate);rel="media/candidates/"+ik+".png";(dest/"media/candidates").mkdir(exist_ok=True);shutil.copyfile(candidate,dest/rel);candidate_url=rel
+        # Free locally authored diagram is an alternative candidate, never an approval.
+        diagram=None
+        if not a.get("cue_image") and DIAGRAM_KEYS.get(id)==ik:
+            rel="media/candidates/"+ik+"-diagram.png"
+            diagram=dest/rel
+            if not render_diagram(id,ik,diagram): raise ValueError("diagram identity mismatch")
+            image_bytes(diagram)
+            if not st:
+                candidate=diagram;candidate_url=rel
+                st={"status":"candidate","image_sha256":sha(diagram.read_bytes())}
         approval=C/"approvals"/(id+".json")
         if approval.exists():
             # Approval binds the specific content ID, semantic prompt and exact bytes.
             ap=read(approval)
             if ap.get("id")!=id or ap.get("image_key")!=ik or ap.get("approved") is not True: raise ValueError("invalid approval: "+id)
             if ap.get("source")=="candidate":
-                if not candidate_url: raise ValueError("missing candidate "+id)
-                src=candidate
+                if diagram is not None and ap.get("sha256")==sha(diagram.read_bytes()): src=diagram
+                elif candidate_url: src=candidate
+                else: raise ValueError("missing candidate "+id)
             elif ap.get("source")=="import":
                 name=ap.get("filename","")
                 if not re.fullmatch(re.escape(id)+r"\.(png|jpg|webp)",name): raise ValueError("invalid import path")
