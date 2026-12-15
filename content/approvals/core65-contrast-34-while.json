@@ -1,0 +1,10 @@
+{
+  "id": "core65-contrast-34-while",
+  "image_key": "7b893a674143a0ece0a037b4b2937324539efd79194c34ca1c9a242bd10a0343",
+  "source": "candidate",
+  "sha256": "c9814b92b920bafef381d3ab14f43fb377a4940cf88668b32ca5c9727b33df0e",
+  "approved": true,
+  "reviewer": "model-visual-qa",
+  "review_scope": "semantic diagram only; model inspection, not human or learning-effect validation",
+  "review_note": "Groups express opposing views of the same plan."
+}
