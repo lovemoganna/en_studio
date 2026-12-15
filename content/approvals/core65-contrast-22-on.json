@@ -1,0 +1,10 @@
+{
+  "id": "core65-contrast-22-on",
+  "image_key": "7d4ba130642e12058078670e3aecb3562c1728dc9b1c2187cb161f7b78d17329",
+  "source": "candidate",
+  "sha256": "9ac0d1bc74a80ad37097f5c4d4b1b33cdf0976018f3616afeb98c4dbec0e7377",
+  "approved": true,
+  "reviewer": "model-visual-qa",
+  "review_scope": "semantic diagram only; model inspection, not human or learning-effect validation",
+  "review_note": "Hospital workstation and nurse's medical symbol during night duty."
+}
