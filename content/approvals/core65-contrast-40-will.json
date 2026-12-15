@@ -1,0 +1,10 @@
+{
+  "id": "core65-contrast-40-will",
+  "image_key": "2b977a5f1f5eb419131c369f800c87c860fe490e7ca7080d6b6cd287958bdbde",
+  "source": "candidate",
+  "sha256": "bc0d48c2f7d4aa3307dcccc47bca87b2e56cc16d9a885e4c467c3c6da205977b",
+  "approved": true,
+  "reviewer": "model-visual-qa",
+  "review_scope": "semantic diagram only; model inspection, not human or learning-effect validation",
+  "review_note": "Speech bubble presents the speaker's commitment to future help carrying bags."
+}
