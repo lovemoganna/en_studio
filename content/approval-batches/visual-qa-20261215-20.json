@@ -1,0 +1,167 @@
+{
+  "schema": 1,
+  "approvals": [
+    {
+      "id": "go-01",
+      "image_key": "153570e49bb161615be723205037d6161253a5c76159f8775dca126f0a33c397",
+      "source": "candidate",
+      "sha256": "35e98a7e3c0cd89167fd4a306597052c924782e9ce008ebed9a0d6a2ea7f56bd",
+      "approved": true,
+      "reviewer": "model-visual-qa",
+      "review_scope": "Low-fidelity semantic diagram; exact deployed artifact pixels reviewed, not human learning validation."
+    },
+    {
+      "id": "make-01",
+      "image_key": "f744f10204ab13ba885946e5cdf5561aa8ac9ee1eee8cf82efc07ef8b33618c4",
+      "source": "candidate",
+      "sha256": "a0ee84399d2ec8017956cd8f620d305f1c09c6e9125c0b439d3fe2049152969a",
+      "approved": true,
+      "reviewer": "model-visual-qa",
+      "review_scope": "Low-fidelity semantic diagram; exact deployed artifact pixels reviewed, not human learning validation."
+    },
+    {
+      "id": "make-05",
+      "image_key": "2dc6918e6818a4f31954daf65ba68932029b78ed3e5a326313b7ae864646f472",
+      "source": "candidate",
+      "sha256": "c20804afa76ae812735d249b2ee1abb39de453b7f81d0eae91219b74595412f0",
+      "approved": true,
+      "reviewer": "model-visual-qa",
+      "review_scope": "Low-fidelity semantic diagram; exact deployed artifact pixels reviewed, not human learning validation."
+    },
+    {
+      "id": "do-02",
+      "image_key": "4ddf1c8d329155971bfd5ae57a656368bfb8fe381317cb059b35afe5ab696f1a",
+      "source": "candidate",
+      "sha256": "8b22604dc2884ed4a6983a018ae47a4aa4999c9ca72dfde83f90d2693c91b9c2",
+      "approved": true,
+      "reviewer": "model-visual-qa",
+      "review_scope": "Low-fidelity semantic diagram; exact deployed artifact pixels reviewed, not human learning validation."
+    },
+    {
+      "id": "do-04",
+      "image_key": "2c3e5b8fb8960054a17ab0622853513ada755cc78c65cc9883980393b8d92dca",
+      "source": "candidate",
+      "sha256": "82f896e3c471de3ae0e04bd560dac289a6740ef564d4bf633db50baf3494a0a4",
+      "approved": true,
+      "reviewer": "model-visual-qa",
+      "review_scope": "Low-fidelity semantic diagram; exact deployed artifact pixels reviewed, not human learning validation."
+    },
+    {
+      "id": "have-02",
+      "image_key": "dd28ccb67a7ac9cc1fbff78a00f440c2fbd1faf824c08f9ff8f05a21534eb603",
+      "source": "candidate",
+      "sha256": "761dd6f500154b2ffbbb0de2e7ac1e09630f0fa7bf122eba2aa16f392d3a6735",
+      "approved": true,
+      "reviewer": "model-visual-qa",
+      "review_scope": "Low-fidelity semantic diagram; exact deployed artifact pixels reviewed, not human learning validation."
+    },
+    {
+      "id": "have-03",
+      "image_key": "d116c8f7282ec87311253c14375c121051e137257fb4dd8db0451339b361d41e",
+      "source": "candidate",
+      "sha256": "218737444e0e182e58b1b076ab19cccfd66fc06eea0bc464f98a3b303518b286",
+      "approved": true,
+      "reviewer": "model-visual-qa",
+      "review_scope": "Low-fidelity semantic diagram; exact deployed artifact pixels reviewed, not human learning validation."
+    },
+    {
+      "id": "have-05",
+      "image_key": "6b42e0a1ad69cbb726810783168be32665aa0bc8003061c31297daf64cb7b78a",
+      "source": "candidate",
+      "sha256": "fdec67c0e31240867777a5c4f4ae853b1d4013a6f6fc6f58fa786d275cbab7f8",
+      "approved": true,
+      "reviewer": "model-visual-qa",
+      "review_scope": "Low-fidelity semantic diagram; exact deployed artifact pixels reviewed, not human learning validation."
+    },
+    {
+      "id": "put-03",
+      "image_key": "95da33aac67d0c62d8647c6944c445613c6d236316a0155c65bf5f4a6501b751",
+      "source": "candidate",
+      "sha256": "ce424941b0cbd101ab21663a352ea0620bca582bb8334547cb9f76e316633559",
+      "approved": true,
+      "reviewer": "model-visual-qa",
+      "review_scope": "Low-fidelity semantic diagram; exact deployed artifact pixels reviewed, not human learning validation."
+    },
+    {
+      "id": "core65-contrast-06-come",
+      "image_key": "639a74ba57b690de79ea23bce28dad37b480baefc07b5e021ab9a9a606551dfb",
+      "source": "candidate",
+      "sha256": "3ae50891726923408a47b76ee66df6128da7c547a392e57ff250e9ac40ed09ab",
+      "approved": true,
+      "reviewer": "model-visual-qa",
+      "review_scope": "Low-fidelity semantic diagram; exact deployed artifact pixels reviewed, not human learning validation."
+    },
+    {
+      "id": "core65-contrast-07-come",
+      "image_key": "bd5ef2f3db4a0a4835c964fad27b63b38004bde3d0765d51836c6730f23ed232",
+      "source": "candidate",
+      "sha256": "d302754ceb237e1f531d429184a4d1d6e793d5281305a6ef34b61707a155084f",
+      "approved": true,
+      "reviewer": "model-visual-qa",
+      "review_scope": "Low-fidelity semantic diagram; exact deployed artifact pixels reviewed, not human learning validation."
+    },
+    {
+      "id": "core65-contrast-10-try",
+      "image_key": "9f5089b6f5d69b23a1e776a6f7a7bc14941d1d8155cfa4df9d0f14b2e01d47a9",
+      "source": "candidate",
+      "sha256": "29a955de6a91caa0547a11dc35d6bccbbb54e4e37a1306630f11c5c2fde6a422",
+      "approved": true,
+      "reviewer": "model-visual-qa",
+      "review_scope": "Low-fidelity semantic diagram; exact deployed artifact pixels reviewed, not human learning validation."
+    },
+    {
+      "id": "core65-contrast-20-like",
+      "image_key": "3397e6e4e44186a2d10701e6de0e36ed3506db1928ade1adbda46504005543aa",
+      "source": "candidate",
+      "sha256": "d632c3377c1bea0ac6be1091c49b7e99c5fa055661d17f3eb3bd05931323721f",
+      "approved": true,
+      "reviewer": "model-visual-qa",
+      "review_scope": "Low-fidelity semantic diagram; exact deployed artifact pixels reviewed, not human learning validation."
+    },
+    {
+      "id": "core65-contrast-25-down",
+      "image_key": "8858ddcb0545c4fbfd4ebd2f3427c6c5d7d0de5b3e90bb82df9e75c8a999aead",
+      "source": "candidate",
+      "sha256": "0cf42a54aed15570eda9d9bdd7b18eac84e147ab62b4c960f6e57297127f0bb9",
+      "approved": true,
+      "reviewer": "model-visual-qa",
+      "review_scope": "Low-fidelity semantic diagram; exact deployed artifact pixels reviewed, not human learning validation."
+    },
+    {
+      "id": "core65-let-01",
+      "image_key": "aba5680a2cb52dd963e31e56d40c76206e2f7ef207c737aadf8bae0d9f777d24",
+      "source": "candidate",
+      "sha256": "5f107bf70591cbaa10b42a6fc0b183101678f334854d443f8c2bf2e08706f00b",
+      "approved": true,
+      "reviewer": "model-visual-qa",
+      "review_scope": "Low-fidelity semantic diagram; exact deployed artifact pixels reviewed, not human learning validation."
+    },
+    {
+      "id": "core65-try-01",
+      "image_key": "03929307b32e146cfbe945d1eb61810488832c01c0ea4df30acf1110c0706c09",
+      "source": "candidate",
+      "sha256": "9be212417d8ac18793c0cb600ef2fcd5ca7916700e414b462d6a7f7173db1b05",
+      "approved": true,
+      "reviewer": "model-visual-qa",
+      "review_scope": "Low-fidelity semantic diagram; exact deployed artifact pixels reviewed, not human learning validation."
+    },
+    {
+      "id": "core65-will-01",
+      "image_key": "ecb2999018c12fa2a526d48263f58f4155d1f678d9e83cb8ed63017bb5044623",
+      "source": "candidate",
+      "sha256": "8ecb6b87d632c1b8ee61c4c76d3734866f77d921865733f99598c34d32a598ae",
+      "approved": true,
+      "reviewer": "model-visual-qa",
+      "review_scope": "Low-fidelity semantic diagram; exact deployed artifact pixels reviewed, not human learning validation."
+    },
+    {
+      "id": "core65-would-01",
+      "image_key": "4175bfb00a21977f45488eee54c044f8a9f3df2eaea10500417a0fa3cae90993",
+      "source": "candidate",
+      "sha256": "1b9a0441372decb3838aa461af35df8b7b840663c6448b143963a7dc9d7a2314",
+      "approved": true,
+      "reviewer": "model-visual-qa",
+      "review_scope": "Low-fidelity semantic diagram; exact deployed artifact pixels reviewed, not human learning validation."
+    }
+  ]
+}
