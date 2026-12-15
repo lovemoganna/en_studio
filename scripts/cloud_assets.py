@@ -46,7 +46,7 @@ def image_bytes(p):
     return {"PNG":"png","JPEG":"jpg","WEBP":"webp"}[fmt]
 
 # Original text-free semantic diagrams. Candidate only, bound to exact lesson/prompt.
-DIAGRAM_KEYS = {"get-01":"378ac869fc82d9e8df47ce1c2a5f171ff7b1716f53597bcdada14fb5809cba91","get-02":"76af996432dcf06acaeb7bfc2a249b1ee9f8c2b9eebf5f9b9e98a5950009da8b","get-03":"5bdc86aad81ca158f88b8182fa40a7098e4365f53a62e04ddf2b955779ad43d3","get-04":"c6b67bc02b98b44521ed6aecf0f2de592f78cd4a00d94150287bc4d4ca17042b","get-05":"7d67b9b7017f49fa2bb1bdce762ec1815ba8f410cd91942a47776a3b22844a84","get-06":"80f18e3ebf70a95dd5ebd0ccb21ec397265feab6613d9e1177fc3d3a5c84f352"}
+DIAGRAM_KEYS = {"get-01":"378ac869fc82d9e8df47ce1c2a5f171ff7b1716f53597bcdada14fb5809cba91","get-02":"76af996432dcf06acaeb7bfc2a249b1ee9f8c2b9eebf5f9b9e98a5950009da8b","get-03":"5bdc86aad81ca158f88b8182fa40a7098e4365f53a62e04ddf2b955779ad43d3","get-04":"c6b67bc02b98b44521ed6aecf0f2de592f78cd4a00d94150287bc4d4ca17042b","get-05":"7d67b9b7017f49fa2bb1bdce762ec1815ba8f410cd91942a47776a3b22844a84","get-06":"80f18e3ebf70a95dd5ebd0ccb21ec397265feab6613d9e1177fc3d3a5c84f352","core65-in-01":"b65f1c2f3265b0e3ff390cde3d8627e70231a50c26ad2fbde5dbbb73dd120420","core65-off-01":"0f584887710cd6776fc159f3098f3dcd5ee614a3e538a524b117c2f59ccd082f","core65-up-01":"83693c2f22d060e95970a144e2123bf95ebda0e1b6c63e72fd63d1cbf360c73f","core65-down-01":"7c0415941e2343f7e2467ea8307c07c0c041798fbd001a9b324dffd56dd73878","core65-across-01":"00b0dfa346d7b2013fe9a9ac07a99cd68ceb20a3841cb1139c3f6ce5c74d6023","core65-to-01":"7ea86ece2658bac3e3a49d3baa87289ceb312bfe45d23c44d72943ad178697c6","core65-contrast-24-up":"21f3db8f902d846698f675ad24debd6d32552b670346c2d022ac84ca172e4220","core65-contrast-26-over":"98bc76bceb0b6a7690abdebe9c1a11687e7abc5e318fa8c47e99c9a313cff1ad","core65-contrast-30-to":"4c77e2d8092d670e6ec55e84aa00dcf6b2ca98a6cdd4bf6dc884503e370d6e94","core65-contrast-32-by":"67402a8088e3f5a6b60294136edff29250efffaa5eea826219f160be4048fa4f"}
 def render_diagram(id, key, path):
     if DIAGRAM_KEYS.get(id)!=key: return False
     from PIL import Image, ImageDraw
@@ -96,6 +96,63 @@ def render_diagram(id, key, path):
         circle(532,228,10,'white',BLUE)
     elif id=='get-06':
         person(110,220,-1); person(522,220,1); line([(190,278),(220,270),(260,249),(300,219),(340,197),(380,184),(430,179)],BLUE,5); arrow(414,180,449,174)
+    elif id=="core65-in-01":
+        box(100,70,440,260,PALE)
+        for x in (220,320,420): person(x,175)
+        box(175,258,290,42,'white',GRAY)
+    elif id=="core65-off-01":
+        # lit lamp, switch, then unlit lamp
+        for x in (140,500):
+            line([(x,140),(x,180)])
+            d.polygon([(x-42,180),(x+42,180),(x+62,230),(x-62,230)],fill=PALE if x==140 else 'white',outline=INK)
+        for x in (110,140,170): line([(x,238),(x,268)],BLUE,3)
+        box(290,172,60,88); line([(304,212),(335,232)],BLUE,6)
+        arrow(210,198,278,198); arrow(362,198,430,198)
+    elif id=="core65-up-01":
+        box(45,132,140,150,PALE); box(63,172,105,72,'white')
+        box(91,191,50,37,PALE,BLUE); line([(116,192),(116,227)],BLUE,3)
+        person(310,190); box(326,180,54,45,PALE,BLUE)
+        house(474,180); arrow(193,220,268,220); arrow(386,220,462,220)
+    elif id=="core65-down-01":
+        line([(40,286),(600,286)],GRAY,4); line([(40,315),(600,315)],GRAY,4)
+        for x in (175,475):
+            box(x-64,193,128,62,PALE); box(x-32,167,66,45)
+            circle(x-38,254,14); circle(x+38,254,14)
+        for y in (180,198,216): line([(48,y),(100,y)],BLUE,4)
+        line([(388,214),(408,214)],BLUE,3)
+        arrow(252,212,383,212)
+        for x in (110,230,350,470,560): line([(x,80),(x-15,112)],GRAY,3)
+    elif id=="core65-across-01":
+        box(30,76,180,150,PALE); line([(120,99),(120,145)],BLUE,10); line([(97,122),(143,122)],BLUE,10)
+        box(430,76,180,150,PALE); box(458,111,124,75); circle(486,195,9); circle(553,195,9)
+        box(245,45,150,310,'#eef1f3',GRAY)
+        for y in range(70,340,50): line([(320,y),(320,y+24)],GRAY,4)
+        line([(205,255),(435,255)],BLUE,3); circle(205,255,6,BLUE,BLUE); circle(435,255,6,BLUE,BLUE)
+    elif id=="core65-to-01":
+        person(125,200); person(510,200)
+        box(260,145,82,100); line([(274,169),(328,169)],GRAY,3); line([(274,185),(328,185)],GRAY,3); line([(274,201),(318,201)],GRAY,3)
+        arrow(350,213,450,213)
+    elif id=="core65-contrast-24-up":
+        for y in (170,182,194,206): box(70,y,110,48)
+        box(246,205,110,48)
+        box(460,190,110,85,PALE); box(472,202,86,56,'white',GRAY)
+        arrow(193,216,235,216); arrow(368,216,447,216)
+    elif id=="core65-contrast-26-over":
+        box(0,260,640,140,PALE,BLUE)
+        box(0,215,145,185,'white',GRAY); box(495,215,145,185,'white',GRAY)
+        line([(100,212),(200,165),(320,145),(440,165),(540,212)],INK,11)
+        line([(145,211),(145,249)],INK,5); line([(495,211),(495,249)],INK,5)
+        person(280,65); arrow(335,91,438,118)
+    elif id=="core65-contrast-30-to":
+        house(48,160); building(480,138); person(300,180)
+        arrow(182,245,257,245); arrow(343,245,466,245)
+    elif id=="core65-contrast-32-by":
+        box(130,130,370,135,PALE); box(154,148,82,70); box(251,148,82,70); box(348,148,82,70)
+        circle(205,266,23); circle(432,266,23)
+        for x in (195,292,389): circle(x,174,13,'white',INK); line([(x,188),(x,207)],INK,4)
+        arrow(510,195,595,195)
+    else:
+        return False
     path.parent.mkdir(parents=True,exist_ok=True); im.save(path,format='PNG',compress_level=9)
     return True
 
