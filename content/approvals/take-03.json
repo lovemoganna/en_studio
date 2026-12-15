@@ -1,0 +1,12 @@
+{
+  "id": "take-03",
+  "image_key": "d4084901d839977bc1ea6c2f9cdaaad8801db33281192e7682790c1e4dc70ce2",
+  "source": "candidate",
+  "sha256": "397eeccab4645d388be14501650015f036b993a08acac2fd338aee6a13b1b95c",
+  "approved": true,
+  "review": {
+    "method": "model visual inspection of locally reproduced original PNG; exact SHA-256 equals published candidate index",
+    "date": "2026-12-15",
+    "reason": "Home-to-office journey and clock arc of forty minutes represent time required."
+  }
+}
