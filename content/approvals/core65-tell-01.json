@@ -1,0 +1,10 @@
+{
+  "id": "core65-tell-01",
+  "image_key": "e8d2ca7e0659ebd47aa7a35ad6653ce7bc92dfeebf758622bd68d3c7e5ffacb3",
+  "source": "candidate",
+  "sha256": "feb332da4f14aa59b26d1dd640c350b297249675e507ba5d62730dcd0cfc1d31",
+  "approved": true,
+  "reviewer": "model-visual-qa",
+  "review_scope": "semantic diagram only; model inspection, not human or learning-effect validation",
+  "review_note": "Receptionist directs visitor toward outdoor waiting bench."
+}
