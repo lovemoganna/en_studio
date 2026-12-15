@@ -1,0 +1,10 @@
+{
+  "id": "core65-contrast-36-until",
+  "image_key": "c32486a17e3015c276d2741106e878e0c18a66c0d0c4ed313450e1bb562df628",
+  "source": "candidate",
+  "sha256": "cb522a4357b7e1d00885355e55aa2144adc8ba64be564ba491ba5995047dea6d",
+  "approved": true,
+  "reviewer": "model-visual-qa",
+  "review_scope": "semantic diagram only; model inspection, not human or learning-effect validation",
+  "review_note": "Indoor waiting extends to cessation of rain, not necessarily sunshine or actual departure."
+}
