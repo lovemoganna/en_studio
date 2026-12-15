@@ -1,0 +1,10 @@
+{
+  "id": "core65-contrast-11-try",
+  "image_key": "68e6d17af1b52cecf86218fae6580e1abb6d142dfefad2f916b11db878444c54",
+  "source": "candidate",
+  "sha256": "e4a7b09bf41224d61cb93dd54b4e92c6f6f412db2a868f680dea1ec8f1cc60ff",
+  "approved": true,
+  "reviewer": "model-visual-qa",
+  "review_scope": "semantic diagram only; model inspection, not human or learning-effect validation",
+  "review_note": "App interruption and reopening with unresolved result."
+}
