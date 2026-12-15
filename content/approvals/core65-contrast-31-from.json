@@ -1,0 +1,10 @@
+{
+  "id": "core65-contrast-31-from",
+  "image_key": "6833ca401a6c4b1317bcdc89cacfeeb9cad103328529ac869d17d82e67ce6515",
+  "source": "candidate",
+  "sha256": "371d1bbfb534c5194378b2d5dddf5e616a40b570b4195e239e74c44e6fcf8019",
+  "approved": true,
+  "reviewer": "model-visual-qa",
+  "review_scope": "semantic diagram only; model inspection, not human or learning-effect validation",
+  "review_note": "Worker and computer inside house indicate home as the work base."
+}
