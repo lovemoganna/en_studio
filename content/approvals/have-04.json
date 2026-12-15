@@ -1,0 +1,10 @@
+{
+  "id": "have-04",
+  "image_key": "3e94c4a45443e55c0fe9f8a3329171a12106ce25df855d2bce714a0144e468c2",
+  "source": "candidate",
+  "sha256": "b73731a5231cf0917c58a5fdbeed518de4c0ae5300505568bcaf6dfacbf64968",
+  "approved": true,
+  "reviewer": "model-visual-qa",
+  "review_scope": "semantic diagram only; model inspection, not human or learning-effect validation",
+  "review_note": "Meeting departure linked to a commitment and school pickup, without invented time."
+}
