@@ -1,0 +1,10 @@
+{
+  "id": "core65-contrast-30-to",
+  "image_key": "4c77e2d8092d670e6ec55e84aa00dcf6b2ca98a6cdd4bf6dc884503e370d6e94",
+  "source": "candidate",
+  "sha256": "46ba76992b2dc89478ce20af13ab1aefcace47329c1d3a6c25c95fda29885f0f",
+  "approved": true,
+  "reviewer": "model-visual-qa",
+  "review_scope": "semantic diagram only; model inspection, not human or learning-effect validation",
+  "review_note": "Walking figure with briefcase moves toward office from home, with morning sun."
+}
