@@ -1,0 +1,10 @@
+{
+  "id": "core65-think-01",
+  "image_key": "9373985ce0c406475e3516fab4dc64995cce4986dc8096d47e4e4d1931d6063e",
+  "source": "candidate",
+  "sha256": "fd8e0ec33789d5be9c01f7e413c8fd03277752304564de18dcb4d8d48b2b9e21",
+  "approved": true,
+  "reviewer": "model-visual-qa",
+  "review_scope": "semantic diagram only; model inspection, not human or learning-effect validation",
+  "review_note": "Offer remains under consideration; accepting and declining are both thought alternatives."
+}
