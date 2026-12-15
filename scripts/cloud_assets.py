@@ -672,6 +672,19 @@ def render_batch_diagram(id,path):
             else:arc(20,17,70,67,270,400,red if name=="delay" else blue,4)
             ell(43,40,47,44,blue,blue)
             if name=="clockNoon":ell(66,4,84,22,"#FFF3C6",gold)
+        elif name in ("calendarEmpty","calendarToday","calendarTomorrow","calendarPage","calendarPage2"):
+            if name in ("calendarPage","calendarPage2"):
+                rect(9,6,90,67,"white",gray)
+                rect(6,9,86,72,"white",gray)
+            rect(4,12,86,76);line([(4,27),(86,27)],ink,3)
+            line([(21,7),(21,17)],blue,4);line([(69,7),(69,17)],blue,4)
+            for j in range(7):
+                for k in range(3):
+                    a=8+j*11;b=31+k*13
+                    selected=k==1 and ((j==2 and name=="calendarToday") or (j==3 and name=="calendarTomorrow")) or (j==2 and k==0 and name=="calendarPage") or (j==1 and k==1 and name=="calendarPage2")
+                    rect(a,b,a+8,b+9,blue if selected else "white",blue if selected else gray,1)
+            if name in ("calendarPage","calendarPage2"):
+                line([(5,20),(85,20)],blue if name=="calendarPage2" else gray,2)
         elif name in ("calendar","calendar2","calendarMon","calendarFri"):
             rect(4,12,86,76);line([(4,27),(86,27)],ink,3);line([(21,7),(21,17)],blue,4);line([(69,7),(69,17)],blue,4)
             for j in range(7):
@@ -691,7 +704,7 @@ def render_batch_diagram(id,path):
             else:
                 for r in (34,23,11):ell(45-r,45-r,45+r,45+r,"white",blue)
                 ell(41,41,49,49,blue,blue)
-        elif name in ("bag","cart","key","lock","coin","card","phone","charger","battery","pen","tools","magnifier","pin"):
+        elif name in ("bag","cart","key","lock","coin","card","phone","charger","battery","batteryFull","batteryEmpty","pen","tools","magnifier","pin"):
             if name=="bag":rect(13,29,77,79,pale);arc(28,10,62,43,180,360,ink,4)
             elif name=="cart":poly([(8,24),(80,24),(67,64),(23,64)]);line([(8,24),(3,13),(0,13)]);ell(25,69,37,81);ell(62,69,74,81)
             elif name=="key":ell(6,18,39,51,pale);ell(17,29,28,40);line([(37,40),(79,76),(79,65),(67,65),(67,54)],blue,6)
@@ -701,6 +714,10 @@ def render_batch_diagram(id,path):
             elif name=="phone":rect(25,4,65,85,pale);rect(30,13,60,70);ell(42,76,48,82,blue,blue)
             elif name=="charger":rect(8,25,37,62,pale);line([(18,25),(18,14)],ink,3);line([(28,25),(28,14)],ink,3);line([(37,44),(52,44),(52,69),(75,69)],blue,3);rect(75,63,85,75,pale)
             elif name=="battery":rect(7,28,77,63);rect(77,39,84,52,pale);rect(12,34,44,57,pale,blue)
+            elif name in ("batteryFull","batteryEmpty"):
+                rect(7,28,77,63);rect(77,39,84,52,pale)
+                if name=="batteryFull":rect(12,34,72,57,pale,blue)
+                else:rect(12,34,19,57,"white",red)
             elif name=="pen":poly([(10,74),(18,56),(65,10),(79,24),(32,71)]);line([(18,56),(32,71)],blue,3)
             elif name=="tools":line([(15,76),(71,20)],blue,8);arc(51,3,85,37,0,265,ink,5);line([(18,15),(72,69)],ink,6)
             elif name=="magnifier":ell(10,9,60,59,pale,blue,3);line([(52,52),(79,79)],blue,6)
@@ -893,7 +910,7 @@ def render_batch_diagram(id,path):
       "make-03": "goal 510 90 1.1;L 66 250 570 250;person 55 143 1;book 100 56 0.8;C 118 250 118 275;person 285 143 1;book 330 56 0.8;C 345 250 345 275;A 122 282 340 282;L 345 299 565 299;L 118 324 565 324;C 565 250 565 330",
       "make-04": "F 38 62 268 322;F 372 62 602 322;sad 90 156 1.6;mail 277 116 0.95;heart 289 196 0.65;happy 425 156 1.6;A 253 190 381 190",
       "do-01": "office 25 105 1.1;A 131 221 198 221;person 194 143 1.25;cart 300 164 1.3;vegetables 325 124 0.75;C 255 204 301 202;A 417 221 482 221;home 489 112 1.35;L 25 276 615 276",
-      "do-03": "person 51 175 1.4;person 478 175 1.4;table 226 202 2;doc 265 126 1.1;Q 146 47 400 133;speech 224 63 0.7;doc 310 55 0.8;A 163 168 250 168;question 473 54 0.75;L 42 294 602 294",
+      "do-03": "L 34 330 605 330;person 45 188 1.6;person 454 188 1.6;table 236 180 1.8;doc 280 175 .87;Q 103 42 349 150;doc 126 59 .85;speech 229 71 .85;QR 397 47 590 151;question 454 67 .95;C 145 242 243 249",
       "do-05": "person 57 170 1.4;person 463 170 1.4;Q 160 43 461 181;key 184 77 1;question 292 80 0.9;home 367 73 0.9;L 38 292 603 292",
       "have-01": "person 66 145 1.65;bag 245 78 2.75;F 270 157 487 322;key 327 197 1.3;C 198 219 273 219;L 41 331 598 331",
       "give-01": "person 66 155 1.65;person 430 155 1.65;key 267 163 1.25;A 198 227 423 227;C 176 207 269 207;C 365 207 467 207;L 37 296 604 296",
@@ -902,38 +919,38 @@ def render_batch_diagram(id,path):
       "give-05": "F 20 70 200 314;F 228 70 412 314;F 440 70 620 314;car 40 100 1.35;alert 92 221 0.75;sad 246 172 1.1;person 329 172 0.8;heart 292 86 0.75;A 200 190 228 190;A 412 190 440 190;person 450 164 1.1;car 524 112 1;question 538 232 0.65",
       "set-01": "person 31 140 1.3;speech 164 60 1;calendar 300 55 1.05;goal 483 48 1.3;L 105 270 560 270;A 105 270 560 270;C 522 154 522 282;C 522 282 522 320;L 145 258 145 283;L 240 258 240 283;L 335 258 335 283;L 430 258 430 283",
       "set-02": "calendar 47 50 1.15;coin 200 65 1.2;F 80 172 563 330;R 90 219 551 219;L 128 312 128 247;L 204 312 204 271;L 280 312 280 229;L 356 312 356 258;L 432 312 432 243;L 508 312 508 280;C 90 219 551 219;bag 487 55 0.9",
-      "set-04": "people 43 99 1.5;calendar 193 75 1.2;question 201 217 0.9;A 306 185 383 185;calendar2 416 83 1.65;question 465 244 0.85;D 155 229 193 229",
+      "set-04": "people 47 83 1.5;calendarEmpty 209 62 1.55;question 261 192 .75;D 175 189 210 189;D 350 189 396 189;T 401 50 613 329;calendarEmpty 423 79 1.65;question 480 226 .85",
       "set-05": "person 35 177 1.4;phone 148 108 0.95;Q 195 33 462 151;calendar 220 48 1.05;people 328 55 1.05;question 408 75 0.5;D 232 213 446 213;person 465 177 1.4;computer 389 223 0.85;alert 472 227 0.6;L 30 300 606 300",
-      "put-01": "person 52 150 1.5;doc 190 105 1.35;A 304 200 411 200;desk 408 184 1.8;doc 439 78 1.7;H 438 95 552 217;L 28 332 605 332",
+      "put-01": "L 32 331 608 331;person 45 195 1.5;doc 169 124 1.25;A 270 203 372 203;desk 376 184 1.8;doc 416 129 1.55;H 414 141 529 246",
       "put-02": "calendar 226 33 1.3;clock 360 33 1;A 300 156 300 205;A 380 156 380 205;stress 175 230 1.3;people 351 232 1.3;doc 277 213 1;alert 63 200 0.9;L 52 340 597 340",
-      "put-04": "F 36 50 266 331;F 374 50 604 331;calendar 76 70 1.6;bag 103 218 1;rain 39 217 0.75;ban 183 232 0.65;A 271 192 369 192;calendar2 414 70 1.6;bag 441 218 1;C 150 185 150 221;C 488 185 488 221",
+      "put-04": "F 26 42 270 344;F 371 42 615 344;calendarPage 69 58 1.65;rain 45 224 .8;bag 127 236 1.0;ban 201 242 .68;A 272 193 369 193;calendarPage2 414 58 1.65;bag 460 236 1.0;C 149 186 149 236;C 494 186 494 236",
       "core65-contrast-01-get": "F 25 58 257 320;F 372 58 615 320;person 49 130 1.45;scatter 143 124 0.95;bag 145 225 0.95;A 270 190 358 190;person 389 130 1.45;bag 471 180 1.1;check 483 80 0.85;door 531 204 0.8",
       "core65-contrast-04-be": "school 42 54 1.3;teacher 196 119 1.6;board 321 71 1.75;C 310 187 360 133;people 391 231 1.4;book 257 234 1;L 31 351 609 351",
       "core65-contrast-08-let": "dooropen 244 72 2.55;person 45 176 1.5;person 451 176 1.5;C 402 212 445 219;A 170 245 389 245;L 25 315 611 315",
-      "core65-contrast-13-think": "person 63 183 1.5;doc 191 200 1;T 246 45 610 270;doc 265 90 1.1;D 366 146 415 146;clock 428 86 1;progress 518 106 0.75;question 506 190 0.72;L 34 316 605 316",
+      "core65-contrast-13-think": "person 45 186 1.45;doc 143 165 .9;T 245 39 607 329;doc 262 67 .8;clock 346 54 .95;clock 512 54 .95;L 294 185 568 185;C 294 185 294 204;C 568 185 568 204;L 294 236 440 236;C 294 236 294 255;C 440 236 440 255;A 568 213 440 213;question 521 241 .75;L 25 310 227 310",
       "core65-contrast-15-believe": "person 72 186 1.55;person 440 186 1.55;doc 441 95 0.8;alert 507 93 0.6;Q 173 46 433 180;heart 205 78 0.8;goal 312 76 0.8;A 177 255 436 255;L 31 315 606 315",
       "core65-contrast-18-find": "stress 105 169 1.7;person 410 169 1.7;Q 253 47 393 157;speech 278 65 0.85;alert 191 90 0.9;D 224 218 405 218;L 45 314 599 314",
       "core65-contrast-19-feel": "meal 65 195 1.15;person 177 184 1.45;T 281 43 606 283;park 300 74 1.4;moon 506 60 0.85;walker 402 166 1.25;heart 518 193 0.8;L 38 315 271 315",
       "core65-contrast-21-in": "calendar 50 46 1.35;clock 184 55 1.1;D 163 185 163 224;F 44 226 277 340;doc 76 238 0.95;people 172 248 0.9;D 281 283 397 283;F 401 172 597 340;alert 463 201 1.2;question 504 111 0.75",
-      "core65-contrast-23-off": "calendar 34 50 1.3;calendar2 223 50 1.3;A 153 113 214 113;office 243 181 1.15;ban 309 202 0.72;D 365 188 454 188;people 440 177 1.5;speech 478 88 0.8",
-      "core65-contrast-27-across": "person 42 144 1.5;desk 210 155 2.63;scatter 218 91 1.2;photo 389 89 1.1;C 174 205 246 199;H 382 91 489 179;alert 503 44 0.65;L 32 380 608 380",
+      "core65-contrast-23-off": "calendarToday 44 51 2.05;C 106 149 106 228;office 48 225 1.2;calendarTomorrow 267 51 2.05;A 229 139 264 139;C 351 149 351 222;office 287 223 1.15;ban 352 234 .72;D 408 236 460 236;people 460 227 1.38;speech 506 137 .85",
+      "core65-contrast-27-across": "L 32 345 608 345;desk 222 195 2.0;person 50 224 1.35;C 133 278 242 263;scatter 230 178 .75;photo 334 179 1.02;H 333 186 425 258;A 240 222 300 209;alert 451 112 .75",
       "core65-contrast-33-so": "complex 43 90 1.55;stress 219 170 1.65;person 471 170 1.45;A 177 182 222 205;Q 334 42 489 160;question 370 62 0.9;D 338 242 465 242;L 29 317 605 317",
-      "core65-contrast-37-whether": "charger 47 153 1.65;phone 222 115 1.95;C 186 232 239 232;D 344 188 399 188;D 399 188 443 111;D 399 188 443 271;F 445 40 605 174;F 445 215 605 349;battery 472 73 1;question 535 104 0.65;battery 472 247 1;alert 535 278 0.65",
+      "core65-contrast-37-whether": "charger 43 132 1.75;phone 220 99 2.15;C 191 253 202 253;C 202 253 202 305;C 202 305 317 305;C 317 305 317 281;D 365 180 399 180;D 399 180 441 111;D 399 180 441 278;F 442 32 608 174;F 442 209 608 351;batteryFull 466 64 1.12;check 551 109 .52;batteryEmpty 466 240 1.12;ban 551 287 .52;question 372 45 .65",
       "core65-contrast-39-could": "cloud 38 68 1.25;rain 205 61 1.4;A 152 123 201 123;D 311 152 382 152;T 385 44 612 327;train 403 123 1.45;delay 471 221 0.9;question 535 53 0.7;L 402 273 586 273",
       "core65-contrast-42-should": "home 475 153 1.45;truck 269 175 1.6;L 55 299 603 299;D 400 252 474 252;pin 504 63 0.9;T 52 48 221 200;question 106 99 0.85;D 221 167 269 204",
       "core65-contrast-43-must": "moon 56 62 1.25;person 140 174 1.55;computer 234 167 1.5;C 249 241 270 225;person 463 174 1.55;T 354 38 594 151;tired 410 45 0.95;question 516 57 0.55;L 29 314 609 314",
       "core65-contrast-45-still": "rain 45 46 1.8;rain 260 46 1.8;rain 457 46 1.8;walker 216 183 1.6;walker 350 183 1.6;A 474 260 589 260;L 32 320 610 320",
       "core65-be-01": "door 425 75 2.29;person 224 161 1.7;bag 339 222 1;clock7 49 72 1.55;check 118 229 0.9;L 28 305 610 305",
-      "core65-know-01": "person 70 174 1.55;person 460 174 1.55;doc 153 210 0.8;check 172 135 0.75;Q 294 43 467 155;speech 348 70 1;C 450 142 464 177;L 35 310 606 310",
-      "core65-mean-01": "person 55 167 1.5;person 460 167 1.5;Q 300 42 536 140;speech 367 62 0.8;Q 113 107 290 190;speech 153 116 0.72;alert 268 124 0.58;A 297 218 459 218;L 34 301 606 301",
+      "core65-know-01": "L 35 318 608 318;person 70 180 1.55;doc 164 203 .85;check 181 126 .75;person 452 180 1.55;QR 298 44 552 156;speech 379 63 1.0;C 157 233 174 229",
+      "core65-mean-01": "F 26 37 294 355;F 346 37 614 355;person 42 226 1.1;person 182 226 1.1;Q 41 66 169 156;speech 63 76 .75;QR 135 105 275 188;speech 165 112 .75;alert 135 181 .6;L 42 323 281 323;A 297 197 342 197;person 360 226 1.1;person 501 226 1.1;Q 356 91 474 180;heart 380 107 .68;QR 462 54 598 144;speech 492 66 .78;L 358 323 600 323",
       "core65-see-01": "person 57 177 1.5;person 467 177 1.5;receipt 258 111 1.5;coin 340 204 0.75;C 179 240 274 197;C 400 204 473 229;check 506 70 0.9;L 32 311 606 311",
       "core65-look-01": "person 48 170 1.5;bag 151 195 1.1;desk 300 169 2.5;magnifier 391 113 1;Q 183 38 381 151;key 214 57 0.8;question 304 70 0.67;L 36 376 606 376",
       "core65-on-01": "calendarMon 38 54 2.65;C 72 176 72 270;A 227 180 358 180;table 385 166 2;people 385 90 1.4;H 374 83 566 265",
       "core65-over-01": "person 73 141 1.5;person 465 141 1.5;desk 184 191 2.23;doc 267 103 1.55;magnifier 337 103 0.95;C 175 203 266 188;C 488 203 385 188;L 29 375 611 375",
       "core65-for-01": "station 39 112 1.4;people 184 169 1.4;clockHour 282 47 1.65;L 168 318 493 318;C 168 306 168 329;C 493 306 493 329;A 168 318 492 318;bus 473 143 1.6",
-      "core65-with-01": "person 76 153 1.6;person 445 153 1.6;table 186 177 2.38;meal 249 137 0.83;meal 364 137 0.83;C 175 218 249 195;C 470 218 422 195;L 30 371 610 371",
+      "core65-with-01": "L 35 341 605 341;person 64 193 1.6;person 442 193 1.6;table 185 177 2.0;meal 228 179 .8;meal 300 179 .8;C 161 253 228 237;C 477 253 372 237",
       "core65-from-01": "office 36 66 1.55;person 156 180 1.3;doc 157 69 0.8;mail 288 155 1.2;happy 473 180 1.4;A 239 204 287 204;A 397 204 468 204;L 30 310 611 310",
-      "core65-by-01": "calendarFri 386 47 2.1;doc 65 91 1.5;mail 210 126 1.3;A 195 193 400 193;C 431 208 431 288;L 75 288 557 288;A 75 288 557 288;R 557 260 557 318;check 300 236 0.75",
+      "core65-by-01": "doc 51 84 1.4;mail 202 111 1.15;calendarFri 419 47 1.8;A 170 171 201 171;A 301 171 419 171;L 67 286 572 286;C 67 272 67 302;A 67 286 508 286;R 508 260 508 316;C 508 182 508 259;check 302 240 .65",
       "core65-while-01": "station 40 98 1.4;person 213 170 1.5;book 303 187 1.12;C 289 230 318 227;bus 486 156 1.45;L 155 315 513 315;C 155 301 155 328;C 513 301 513 328;C 201 335 418 335",
       "core65-since-01": "calendarMon 34 49 1.8;doc 184 137 1.1;person 339 160 1.35;doc 458 119 1.1;L 117 311 571 311;C 117 294 117 328;A 117 311 571 311;C 571 294 571 328;progress 517 214 0.85",
       "core65-until-01": "person 50 171 1.55;clockNoon 259 60 1.55;door 449 129 1.75;L 109 316 536 316;C 109 301 109 331;A 109 316 329 316;R 329 294 329 337;D 333 316 536 316;person 420 184 1.1",
@@ -954,7 +971,7 @@ def render_batch_diagram(id,path):
         for command in layouts[id].split(";"):
             name,*raw=command.strip().split()
             nums=[float(x) for x in raw]
-            if name in ("L","C","R","A","D","F","T","Q","H"):
+            if name in ("L","C","R","A","D","F","T","Q","QR","H"):
                 x,y,u,v=nums
                 if not all(0<=q<=limit for q,limit in zip(nums,(640,400,640,400))):raise ValueError("scene outside canvas "+id)
                 if name in ("A","D"):rel_arrow(x,y,u,v,name=="D")
@@ -965,6 +982,7 @@ def render_batch_diagram(id,path):
                     if name=="T":
                         for dx,dy,r in ((-10,15,4),(-20,24,3)):d.ellipse((x+dx-r,v+dy-r,x+dx+r,v+dy+r),outline=blue,width=2)
                     if name=="Q":d.line((x+15,v,x+4,v+18,x+42,v),fill=blue,width=3)
+                    if name=="QR":d.line((u-15,v,u-4,v+18,u-42,v),fill=blue,width=3)
             else:
                 x,y,s=nums
                 if x<0 or y<0 or x+90*s>640 or y+90*s>400:raise ValueError("icon outside canvas "+id+" "+name)
