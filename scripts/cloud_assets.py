@@ -33,12 +33,12 @@ def story_passages():
         passages[word]=joined
     return passages
 
-def audio_tasks(d):
-    ordered=sorted(d["assets"],key=lambda a: 0 if a.get("origin")=="poster" else 1)
-    # Prioritize existing sentence/cue/transfer resources, then connected passages.
-    for a in ordered:
-        for role in ROLES:
-            yield a["id"],role,a[role]
+def audio_tasks(d,stories_only=False):
+    if not stories_only:
+        ordered=sorted(d["assets"],key=lambda a: 0 if a.get("origin")=="poster" else 1)
+        for a in ordered:
+            for role in ROLES:
+                yield a["id"],role,a[role]
     for word,passage in story_passages().items():
         yield word,"story",passage
 
@@ -856,8 +856,9 @@ def build(dest):
         if not (dest/path).is_file(): raise ValueError("unresolved resource: "+path)
     if sum(x.stat().st_size for x in dest.rglob("*") if x.is_file())>850_000_000: raise ValueError("site exceeds safety threshold; move media to external storage")
     print("BUILD",len(rows),"courses",len(d["pictures"]),"picture files",len(audio),"audio entries")
-async def generate_audio(d,voice,limit):
+async def generate_audio(d,voice,limit,stories_only=False):
     if voice not in VOICES or not 0<=limit<=60: raise ValueError("invalid voice/limit")
+    if stories_only and (voice!=VOICES[0] or limit>len(story_passages())): raise ValueError("story bootstrap requires baseline voice and at most nine passages")
     if not limit: return
     import edge_tts
     # Reuse the pinned Edge-TTS-Studio production audio inspection implementation.
@@ -866,7 +867,7 @@ async def generate_audio(d,voice,limit):
     live=await asyncio.wait_for(edge_tts.list_voices(),timeout=30)
     if voice not in {x.get("ShortName") for x in live}: raise ValueError("voice not available")
     n=0;folder=OUT/"audio";folder.mkdir(parents=True,exist_ok=True)
-    for _id,_role,t in audio_tasks(d):
+    for _id,_role,t in audio_tasks(d,stories_only=stories_only):
         k=audio_key(t,voice);p=folder/(k+".mp3");m=p.with_suffix(".json")
         if checked_audio(p,m,k): continue
         if n>=limit: return
@@ -924,11 +925,12 @@ def generate_images(d,limit):
             print("Image request unresolved:",ik[:16],file=sys.stderr)
             raise RuntimeError("Paid image request requires manual reconciliation") from None
 def main():
-    p=argparse.ArgumentParser();p.add_argument("mode",choices=["build","audio","images"]);p.add_argument("--voice",default=VOICES[0]);p.add_argument("--limit",type=int,default=0);p.add_argument("--dest",default="dist");a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument("mode",choices=["build","audio","images"]);p.add_argument("--voice",default=VOICES[0]);p.add_argument("--limit",type=int,default=0);p.add_argument("--dest",default="dist");p.add_argument("--stories-only",action="store_true");a=p.parse_args()
+    if a.stories_only and a.mode!="audio": p.error("--stories-only is for audio only")
     if a.mode=="build":
         dest=(ROOT/a.dest).resolve()
         if dest!=ROOT/"dist": raise ValueError("build only writes dist")
         build(dest)
-    elif a.mode=="audio": asyncio.run(generate_audio(library(),a.voice,a.limit))
+    elif a.mode=="audio": asyncio.run(generate_audio(library(),a.voice,a.limit,stories_only=a.stories_only))
     else: generate_images(library(),a.limit)
 if __name__=="__main__": main()
