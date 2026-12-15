@@ -1,0 +1,10 @@
+{
+  "id": "core65-contrast-32-by",
+  "image_key": "67402a8088e3f5a6b60294136edff29250efffaa5eea826219f160be4048fa4f",
+  "source": "candidate",
+  "sha256": "02b13f7082ac069cfdcb3045fecd0f4befec1a3f845781ed5c239ffc52f9a5e6",
+  "approved": true,
+  "reviewer": "model-visual-qa",
+  "review_scope": "semantic diagram only; model inspection, not human or learning-effect validation",
+  "review_note": "Passengers inside moving bus make the transport means visible."
+}
