@@ -731,14 +731,19 @@ def render_diagram(id, key, path):
                 box(x+5,192,23,18,'white',BLUE);line([(x+12,192),(x+12,187),(x+21,187),(x+21,192)],BLUE,2)
         line([(516,266),(516,280),(592,280),(592,266)],BLUE,4)
     elif id=="core65-believe-01":
-        # Listener accepts the account, although its event was not witnessed.
-        person(110,240);person(520,240)
-        box(155,63,245,119,'white',BLUE);line([(175,182),(142,205),(218,182)],BLUE,3)
-        box(183,88,84,68,PALE);line([(197,107),(251,107)],GRAY,3);line([(197,125),(251,125)],GRAY,3);line([(197,143),(238,143)],GRAY,3)
-        circle(340,121,25,'white',GRAY);line([(325,106),(355,136)],GRAY,4)
-        arrow(157,267,466,267)
-        circle(520,108,26,'white','#4C8D6B');line([(506,108),(517,120),(535,96)],'#4C8D6B',5)
-        line([(49,307),(590,307)],GRAY,3)
+        # The other person reports an unspecified event; the listener trusts the account despite not seeing it.
+        person(110,247);person(520,247)
+        box(150,78,193,118,'white',BLUE);line([(172,196),(138,215),(204,196)],BLUE,3)
+        circle(204,119,15);line([(204,134),(204,169),(190,184)],INK,3);line([(204,169),(218,184)],INK,3)
+        box(246,111,72,54,PALE,GRAY)
+        for y in (124,139,151):line([(255,y),(308,y)],GRAY,3)
+        arrow(170,273,465,273)
+        box(405,48,178,111,'white',GRAY);circle(505,175,8,'white',GRAY);circle(514,191,4,'white',GRAY)
+        d.ellipse((429,80,493,119),fill='white',outline=INK,width=3);circle(461,99,9,PALE,INK)
+        line([(426,71),(496,129)],'#B54C3D',5)
+        circle(549,100,20,'white','#4C8D6B');line([(538,100),(546,108),(560,89)],'#4C8D6B',4)
+        circle(399,273,22,'white','#4C8D6B');line([(387,273),(396,282),(412,261)],'#4C8D6B',5)
+        line([(45,314),(595,314)],GRAY,3)
     elif id=="core65-contrast-22-on":
         # Nurse assigned to a hospital workstation during night duty.
         box(38,91,133,224,PALE);box(58,111,93,86,'white',INK)
@@ -752,13 +757,19 @@ def render_diagram(id, key, path):
         for x,y in ((492,67),(585,89),(575,52)):circle(x,y,2,BLUE,BLUE)
         line([(30,315),(610,315)],GRAY,3)
     elif id=="core65-contrast-35-since":
-        # Enough time is the reason for choosing to walk, not a start date.
-        circle(112,160,59,'white',INK);circle(112,160,4,BLUE,BLUE)
-        d.arc((64,112,160,208),0,250,fill=BLUE,width=5)
-        arrow(185,200,285,200)
-        person(361,223);person(440,223)
-        box(487,198,105,46,PALE);box(513,178,55,24,'white',INK);circle(509,247,12);circle(570,247,12)
-        line([(480,177),(598,260)],GRAY,4);line([(283,290),(608,290)],GRAY,3)
+        # Sufficient available time motivates choosing a walk over a taxi, without a fixed clock time.
+        box(43,55,203,266,'white',GRAY)
+        circle(144,134,56,'white',INK);d.arc((97,87,191,181),-90,195,fill=BLUE,width=9)
+        line([(144,134),(144,98)],BLUE,4);circle(144,134,5,BLUE,BLUE)
+        box(65,218,159,23,'white',GRAY);d.rounded_rectangle((68,221,214,238),radius=5,fill=BLUE)
+        box(65,266,102,19,PALE,BLUE);line([(168,263),(168,291)],BLUE,3)
+        arrow(255,186,319,186)
+        box(333,48,265,140,PALE,BLUE)
+        person(376,112);person(455,112)
+        circle(558,116,23,'white','#4C8D6B');line([(546,116),(555,125),(571,104)],'#4C8D6B',4)
+        box(333,202,265,119,'white',GRAY);box(370,247,111,39,PALE,GRAY);box(395,226,62,24,'white',GRAY)
+        box(414,215,24,11,'white',GRAY);circle(391,288,10,'white',GRAY);circle(460,288,10,'white',GRAY)
+        circle(558,258,23,'white',GRAY);line([(544,244),(572,272)],GRAY,4)
     elif id=="core65-whether-01":
         # Both alternatives remain in thought, not an actual decision.
         person(113,245);box(207,50,383,275,'white',BLUE);circle(185,166,8,'white',BLUE);circle(168,181,5,'white',BLUE)
