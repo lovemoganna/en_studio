@@ -1,0 +1,10 @@
+{
+  "id": "core65-so-01",
+  "image_key": "26f6c94d1b14acb30da0f35c26979b1c41d1b6a726c7ff63b646a0251c1854a8",
+  "source": "candidate",
+  "sha256": "1bc11c084821cbbb369ae95eaa6507b14a79859561103a0c934cfdc6dee0aa10",
+  "approved": true,
+  "reviewer": "model-visual-qa",
+  "review_scope": "semantic diagram only; model inspection, not human or learning-effect validation",
+  "review_note": "Closed restaurant followed by people leaving, no invented destination."
+}
