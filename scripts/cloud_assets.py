@@ -731,14 +731,18 @@ def render_diagram(id, key, path):
                 box(x+5,192,23,18,'white',BLUE);line([(x+12,192),(x+12,187),(x+21,187),(x+21,192)],BLUE,2)
         line([(516,266),(516,280),(592,280),(592,266)],BLUE,4)
     elif id=="core65-believe-01":
-        # Listener accepts the account, although its event was not witnessed.
-        person(110,240);person(520,240)
-        box(155,63,245,119,'white',BLUE);line([(175,182),(142,205),(218,182)],BLUE,3)
-        box(183,88,84,68,PALE);line([(197,107),(251,107)],GRAY,3);line([(197,125),(251,125)],GRAY,3);line([(197,143),(238,143)],GRAY,3)
-        circle(340,121,25,'white',GRAY);line([(325,106),(355,136)],GRAY,4)
-        arrow(157,267,466,267)
-        circle(520,108,26,'white','#4C8D6B');line([(506,108),(517,120),(535,96)],'#4C8D6B',5)
-        line([(49,307),(590,307)],GRAY,3)
+        # The account is accepted despite the listener not having witnessed it.
+        person(104,249);person(520,249)
+        box(156,65,231,127,'white',BLUE);line([(179,192),(139,214),(213,192)],BLUE,3)
+        box(180,87,85,76,PALE);line([(194,108),(250,108)],GRAY,3);line([(194,129),(250,129)],GRAY,3);line([(194,149),(239,149)],GRAY,3)
+        arrow(270,125,350,125)
+        d.ellipse((348,107,371,141),fill=PALE,outline=BLUE,width=3)
+        arrow(153,263,466,263)
+        # A crossed-out eye belongs to the listener, not the speaker's account.
+        d.ellipse((417,77,473,113),outline=GRAY,width=4);circle(445,95,9,'white',GRAY);line([(416,72),(474,119)],GRAY,5)
+        circle(520,95,24,'white','#4C8D6B');line([(507,95),(517,106),(534,84)],'#4C8D6B',5)
+        line([(445,122),(486,188)],GRAY,3)
+        line([(40,316),(603,316)],GRAY,3)
     elif id=="core65-contrast-22-on":
         # Nurse assigned to a hospital workstation during night duty.
         box(38,91,133,224,PALE);box(58,111,93,86,'white',INK)
@@ -752,13 +756,20 @@ def render_diagram(id, key, path):
         for x,y in ((492,67),(585,89),(575,52)):circle(x,y,2,BLUE,BLUE)
         line([(30,315),(610,315)],GRAY,3)
     elif id=="core65-contrast-35-since":
-        # Enough time is the reason for choosing to walk, not a start date.
-        circle(112,160,59,'white',INK);circle(112,160,4,BLUE,BLUE)
-        d.arc((64,112,160,208),0,250,fill=BLUE,width=5)
-        arrow(185,200,285,200)
-        person(361,223);person(440,223)
-        box(487,198,105,46,PALE);box(513,178,55,24,'white',INK);circle(509,247,12);circle(570,247,12)
-        line([(480,177),(598,260)],GRAY,4);line([(283,290),(608,290)],GRAY,3)
+        # Time in reserve is the reason for the proposed walking choice.
+        box(58,80,126,182,'white',INK)
+        line([(77,101),(165,101),(165,113),(121,171),(77,113),(77,101)],INK,4)
+        line([(77,244),(165,244),(165,232),(121,174),(77,232),(77,244)],INK,4)
+        d.polygon([(84,112),(158,112),(121,159)],fill=BLUE)
+        d.polygon([(99,236),(143,236),(121,221)],fill=PALE,outline=BLUE)
+        arrow(195,197,275,197)
+        # Two alternatives, walking selected and taxi not selected.
+        box(291,60,304,265,'white',BLUE)
+        for x in (346,423):
+            circle(x,145,17);line([(x,163),(x-9,212),(x-33,260)]);line([(x-9,212),(x+29,253)]);line([(x,179),(x+31,196)],INK,4);line([(x,179),(x-24,200)],INK,4)
+        circle(468,139,18,'white','#4C8D6B');line([(458,139),(465,147),(478,129)],'#4C8D6B',4)
+        box(481,208,96,36,PALE);box(503,190,53,22,'white',INK);circle(501,247,9);circle(558,247,9)
+        line([(476,184),(582,265)],GRAY,4);line([(311,275),(579,275)],GRAY,3)
     elif id=="core65-whether-01":
         # Both alternatives remain in thought, not an actual decision.
         person(113,245);box(207,50,383,275,'white',BLUE);circle(185,166,8,'white',BLUE);circle(168,181,5,'white',BLUE)
@@ -769,12 +780,16 @@ def render_diagram(id, key, path):
         house(441,174);person(499,232)
         circle(398,99,21,'white',BLUE);d.arc((387,84,409,106),180,480,fill=BLUE,width=3);line([(398,104),(398,112)],BLUE,3);circle(398,118,2,BLUE,BLUE)
     elif id=="core65-contrast-38-can":
-        # Permission is asked, not granted; door is inside the speech bubble.
-        person(112,242);person(514,242);box(433,252,155,55,PALE)
-        box(170,64,247,143,'white',BLUE);line([(187,207),(145,225),(218,207)],BLUE,3)
-        box(202,91,69,99,PALE);circle(257,147,3,BLUE,BLUE);arrow(279,146,324,146)
-        circle(365,145,24,'white',BLUE);d.arc((352,126,378,152),180,480,fill=BLUE,width=3);line([(365,150),(365,158)],BLUE,3);circle(365,167,3,BLUE,BLUE)
-        line([(45,309),(602,309)],GRAY,3)
+        # Request to depart before the usual endpoint; permission remains unanswered.
+        person(105,249);person(531,249);box(474,261,123,55,PALE)
+        box(164,50,295,168,'white',BLUE);line([(182,218),(139,238),(215,218)],BLUE,3)
+        box(190,69,67,100,PALE);circle(244,123,3,BLUE,BLUE)
+        arrow(264,118,298,118)
+        circle(333,112,21,'white',BLUE);d.arc((322,96,344,119),180,480,fill=BLUE,width=3);line([(333,117),(333,123)],BLUE,3);circle(333,132,2,BLUE,BLUE)
+        # Blue exit point comes before the neutral normal end marker.
+        line([(192,190),(432,190)],GRAY,4);circle(300,190,7,BLUE,BLUE);circle(422,190,7,'white',GRAY)
+        line([(300,177),(300,163)],BLUE,3);arrow(300,163,277,150)
+        line([(40,316),(606,316)],GRAY,3)
     elif id=="core65-could-01":
         # Request to another person for assistance; table has not moved yet.
         person(125,243);person(520,243)
@@ -833,13 +848,16 @@ def render_diagram(id, key, path):
         for y in (123,152,181,210,239):line([(361,y),(473,y)],GRAY,3)
         circle(548,190,28,'white',BLUE);line([(534,191),(545,203),(563,176)],BLUE,5)
     elif id=="core65-still-01":
-        # Inbox remains empty at both observations, with elapsed time between.
+        # Earlier sent message, then two checks of an empty incoming tray.
+        box(55,53,82,49,PALE);line([(58,57),(96,79),(134,57)],BLUE,3);arrow(145,78,215,78)
         for x in (49,383):
-            box(x,118,208,156,PALE);box(x+13,132,182,119,'white',GRAY)
-            box(x+29,153,150,78,'white',GRAY);line([(x+32,155),(x+104,196),(x+176,155)],GRAY,3)
-            circle(x+166,219,9,'white',GRAY);line([(x+160,219),(x+172,219)],GRAY,3)
-        circle(320,104,37,'white',INK);line([(320,104),(320,76)],INK,3);line([(320,104),(341,114)],BLUE,4)
-        arrow(268,195,370,195);line([(153,306),(487,306)],BLUE,4);circle(153,306,5,BLUE,BLUE);circle(487,306,5,BLUE,BLUE)
+            box(x,135,208,142,PALE);box(x+13,147,182,117,'white',GRAY)
+            # Empty inbox: open tray, no envelope or unread item inside.
+            d.polygon([(x+45,187),(x+65,161),(x+143,161),(x+163,187),(x+163,236),(x+45,236)],fill='white',outline=INK)
+            line([(x+45,187),(x+85,187),(x+91,199),(x+117,199),(x+123,187),(x+163,187)],INK,4)
+            line([(x+63,222),(x+145,222)],GRAY,3)
+        circle(320,112,36,'white',INK);line([(320,112),(320,86)],INK,3);line([(320,112),(341,124)],BLUE,4)
+        arrow(269,207,369,207);line([(153,309),(487,309)],BLUE,4);circle(153,309,5,BLUE,BLUE);circle(487,309,5,BLUE,BLUE)
     elif id=="core65-contrast-46-even":
         # Both weather possibilities lead to the same intended run.
         box(38,53,564,294,'white',BLUE);line([(320,64),(320,335)],GRAY,3)
