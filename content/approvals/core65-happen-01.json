@@ -1,0 +1,10 @@
+{
+  "id": "core65-happen-01",
+  "image_key": "5d8da1e0631b4262bea08e1b6eb2fc27661905e7b916053e57b61807d40d6caa",
+  "source": "candidate",
+  "sha256": "393f41ce161bb23e085e03bdcbc0ed84ce011883bbd69ae7d64b13704c6ee90e",
+  "approved": true,
+  "reviewer": "model-visual-qa",
+  "review_scope": "semantic diagram only; model inspection, not human or learning-effect validation",
+  "review_note": "Outside noise is indicated; question leaves the cause unknown."
+}
