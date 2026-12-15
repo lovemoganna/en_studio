@@ -49,6 +49,36 @@ class ContractTests(unittest.TestCase):
                     c.commit_paths([audio/"sample.mp3"],"audio: add verified sample")
             self.assertEqual(git(a,"rev-parse","HEAD"),git(b,"ls-remote","origin","refs/heads/main").split()[0])
             self.assertEqual((audio/"sample.mp3").read_bytes(),b"local conflicting change")
+    def test_learning_queue_contract(self):
+        import subprocess
+        src=(c.ROOT/"index.html").read_text(encoding="utf-8")
+        code=src[src.index("function learningTarget("):src.index("async function openLearning(")]
+        js=code+r"""
+const rows=['new','partial','later','older','pending','done'].map(id=>({id}));
+const states=new Map([
+ ['partial',{phase:2,cycle:[{}],history:[]}],
+ ['later',{phase:4,due:90,history:[{}]}],
+ ['older',{phase:4,due:10,history:[{}]}],
+ ['pending',{phase:3,pendingAssessment:true,cycle:[{}],history:[]}],
+ ['done',{phase:4,due:1000,history:[{}]}]
+]);
+function assert(ok,msg){if(!ok)throw Error(msg)}
+const t=100;
+assert(learningTarget(rows,states,t).reason==='assessment','pending self-assessment first');
+states.set('pending',{phase:4,due:1000,history:[{}]});
+assert(learningTarget(rows,states,t).a.id==='older','oldest due first');
+assert(learningTarget(rows,states,t,'older').a.id==='later','explicit exclusion respected');
+states.set('older',{phase:4,due:1000,history:[{}]});
+states.set('later',{phase:4,due:1000,history:[{}]});
+assert(learningTarget(rows,states,t).a.id==='partial','resume before new');
+states.set('partial',{phase:4,due:1000,history:[{}]});
+assert(learningTarget(rows,states,t).a.id==='new','new available');
+states.set('new',{phase:4,due:1000,history:[{}]});
+assert(learningTarget(rows,states,t)===null,'nothing due must not start arbitrary exercise');
+"""
+        with tempfile.TemporaryDirectory() as t:
+            p=Path(t)/"learning.js";p.write_text(js,encoding="utf-8")
+            subprocess.run(["node",str(p)],check=True)
     def test_invalid_cache(self):
         with tempfile.TemporaryDirectory() as t:
             p=Path(t)/"x.mp3";m=p.with_suffix(".json");p.write_bytes(b"fake")
@@ -168,6 +198,12 @@ assert(flat(E('ww4Works')).find(n=>n.id==='ww-read-poster-get-02')['aria-current
                             self.assertTrue(page.locator("#ww4JumpPractice").is_visible())
                             self.assertTrue(page.locator("#ww4JumpReading").is_visible())
                         self.assertEqual(page.locator("#ww4ReadingTitle").inner_text(),"GET")
+                        tools=page.locator("#wwAudioTools")
+                        self.assertFalse(tools.evaluate("(e)=>e.open"))
+                        self.assertTrue(page.locator("#ww4Voice").is_visible())
+                        self.assertTrue(page.locator("#ww4NextDue").is_visible())
+                        self.assertEqual(page.locator("#ww4Total").inner_text(),str(c.library()["assets"].__len__()))
+                        self.assertTrue(page.locator("#wwDownload").is_hidden())
                         catalog=page.locator("#ww4CategoryDetails")
                         self.assertFalse(catalog.evaluate("(e)=>e.open"))
                         self.assertIn("GET",page.locator("#ww4CategoryCurrent").inner_text())
@@ -246,22 +282,27 @@ assert(flat(E('ww4Works')).find(n=>n.id==='ww-read-poster-get-02')['aria-current
                         self.assertEqual(page.locator("#ww4Transcript").input_value(),"I need to get to the airport.")
                         page.locator("#ww4Actions").get_by_role("button",name="说完了（未录音）").click()
                         page.wait_for_function("document.getElementById('ww4Heading').textContent==='准备开口'&&!document.getElementById('ww4Asset').disabled")
-                        page.locator("#ww4Actions").get_by_role("button",name="开始说").click()
+                        self.assertIn("ww-primary",page.locator("#ww4Actions").get_by_role("button",name="换情境说").get_attribute("class"))
+                        page.locator("#ww4Actions").get_by_role("button",name="再说一次").click()
                         page.wait_for_function("document.getElementById('ww4Heading').textContent==='看图说英语'&&!document.getElementById('ww4Asset').disabled")
                         self.assertEqual(page.locator("#ww4Transcript").input_value(),"")
-                        self.assertEqual(page.locator("#wwDownload").inner_text(),"下载当前原句")
+                        self.assertEqual(page.locator("#wwDownload").text_content(),"下载当前原句")
                         if width==1280 and second.get_by_role("button",name="下载 MP3").count():
+                            tools.locator(":scope > summary").click()
                             with page.expect_download() as info:
                                 page.locator("#wwDownload").click()
                             self.assertIn("poster-get-02-sentence-",info.value.suggested_filename)
                             page.wait_for_function("!document.getElementById('wwDownload').disabled")
+                            tools.locator(":scope > summary").click()
                         if width==1280 and first.get_by_role("button",name="朗读",exact=False).count():
                             page.wait_for_function("!document.getElementById('ww4Asset').disabled")
                             first.get_by_role("button",name="朗读",exact=False).click()
-                            page.wait_for_function("document.getElementById('ww4Asset').value==='poster-get-01'")
                             page.locator("#wwNowPlaying").wait_for(state="visible")
                             self.assertIn("get a job",page.locator("#wwNowPlaying").inner_text())
-                            self.assertEqual(first.get_attribute("aria-current"),"true")
+                            self.assertEqual(page.locator("#ww4Asset").input_value(),"poster-get-02")
+                            self.assertEqual(second.get_attribute("aria-current"),"true")
+                            self.assertEqual(first.get_attribute("aria-current"),"false")
+                            self.assertEqual(page.locator("#ww4Heading").inner_text(),"看图说英语")
                             self.assertLessEqual(page.locator('[data-playing="true"]').count(),1)
                             page.locator("#wwSharedStop").click()
                             self.assertTrue(page.locator("#wwNowPlaying").is_hidden())
@@ -308,6 +349,13 @@ assert(flat(E('ww4Works')).find(n=>n.id==='ww-read-poster-get-02')['aria-current
                             self.assertTrue(page.locator("#ww4ReviewAudio").get_attribute("src").startswith("blob:"))
                             self.assertTrue(first.is_visible())
                             page.screenshot(path=str(out/"recording-recovered.png"),full_page=True)
+                        page.goto(f"http://127.0.0.1:{server.server_port}/resources.html",wait_until="domcontentloaded")
+                        page.locator("#metrics .metric").first.wait_for(state="visible")
+                        idx=c.read(dest/"resource-index.json")
+                        self.assertEqual(page.locator("#rows .item").count(),idx["courses"])
+                        for mode,count in [("ready",idx["readiness"]["illustrated_all_roles"]),("image",idx["courses"]-idx["images_ready"]),("audio",idx["courses"]-idx["readiness"]["all_roles"])]:
+                            page.locator("#readinessFilter").select_option(mode)
+                            self.assertEqual(page.locator("#rows .item").count(),count)
                         page.close()
                     browser.close()
             finally:
@@ -319,6 +367,11 @@ assert(flat(E('ww4Works')).find(n=>n.id==='ww-read-poster-get-02')['aria-current
             dest=Path(t)/"dist";c.build(dest);idx=c.read(dest/"resource-index.json")
             self.assertGreaterEqual(idx["courses"],66)
             self.assertEqual(idx["audio_capacity"],idx["courses"]*15)
+            paths=json.loads((dest/"audio-index.js").read_text().removeprefix("window.WW_AUDIO=").strip().removesuffix(";"))
+            for row in idx["rows"]:
+                expected={role:any(row["id"]+"|"+role+"|"+v in paths for v in c.VOICES) for role in c.ROLES}
+                self.assertEqual(row["playable"],expected)
+            self.assertEqual(idx["readiness"],{"listen":sum(r["playable"]["sentence"] for r in idx["rows"]),"all_roles":sum(all(r["playable"].values()) for r in idx["rows"]),"illustrated_all_roles":sum(r["image"] and all(r["playable"].values()) for r in idx["rows"])})
             self.assertGreaterEqual(idx["images_ready"],20)
             self.assertTrue((dest/"library.js").is_file())
             self.assertTrue((dest/"audio-index.js").is_file())
