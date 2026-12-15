@@ -1,0 +1,10 @@
+{
+  "id": "core65-call-01",
+  "image_key": "cf105ddbe65e1f6cd7c69603e3b2aa66a4f9e7dd4c6fbe7a14d743b562838327",
+  "source": "candidate",
+  "sha256": "801419853e4af5083baf97fce1bc7bd63eff828a63fd21ac30bcda10ddf38d99",
+  "approved": true,
+  "reviewer": "model-visual-qa",
+  "review_scope": "semantic diagram only; model inspection, not human or learning-effect validation",
+  "review_note": "Incoming phone call during meeting and planned return call after a ten-minute interval."
+}
