@@ -1,0 +1,10 @@
+{
+  "id": "core65-contrast-02-make",
+  "image_key": "fd09f523dbb26fbd045e569d3f05104faf3479bd267797e059effc0b1ad1895b",
+  "source": "candidate",
+  "sha256": "af4f899ba7c3a2fc71e3d133df789759f1f3f07b41e7a89b188cdab2f548fa81",
+  "approved": true,
+  "reviewer": "model-visual-qa",
+  "review_scope": "semantic diagram only; model inspection, not human or learning-effect validation",
+  "review_note": "Same file reached through shorter path, contrasting number of steps."
+}
