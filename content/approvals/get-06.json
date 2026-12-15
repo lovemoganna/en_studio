@@ -1,0 +1,12 @@
+{
+  "id": "get-06",
+  "image_key": "80f18e3ebf70a95dd5ebd0ccb21ec397265feab6613d9e1177fc3d3a5c84f352",
+  "source": "candidate",
+  "sha256": "d8a60f1767d93ffd8aab51c02a67aa9fe1608d45b19b918cd870d1bea042443d",
+  "approved": true,
+  "review": {
+    "method": "model visual inspection of locally reproduced original PNG; exact SHA-256 equals published candidate index",
+    "date": "2026-12-15",
+    "reason": "Unhappy to happier person with a gradual recovery curve; paired with the sentence, represents recovering rather than crossing an object."
+  }
+}
