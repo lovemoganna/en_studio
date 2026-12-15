@@ -49,6 +49,8 @@ def image_bytes(p):
 DIAGRAM_KEYS = {"get-01":"378ac869fc82d9e8df47ce1c2a5f171ff7b1716f53597bcdada14fb5809cba91","get-02":"76af996432dcf06acaeb7bfc2a249b1ee9f8c2b9eebf5f9b9e98a5950009da8b","get-03":"5bdc86aad81ca158f88b8182fa40a7098e4365f53a62e04ddf2b955779ad43d3","get-04":"c6b67bc02b98b44521ed6aecf0f2de592f78cd4a00d94150287bc4d4ca17042b","get-05":"7d67b9b7017f49fa2bb1bdce762ec1815ba8f410cd91942a47776a3b22844a84","get-06":"80f18e3ebf70a95dd5ebd0ccb21ec397265feab6613d9e1177fc3d3a5c84f352","core65-in-01":"b65f1c2f3265b0e3ff390cde3d8627e70231a50c26ad2fbde5dbbb73dd120420","core65-off-01":"0f584887710cd6776fc159f3098f3dcd5ee614a3e538a524b117c2f59ccd082f","core65-up-01":"83693c2f22d060e95970a144e2123bf95ebda0e1b6c63e72fd63d1cbf360c73f","core65-down-01":"7c0415941e2343f7e2467ea8307c07c0c041798fbd001a9b324dffd56dd73878","core65-across-01":"00b0dfa346d7b2013fe9a9ac07a99cd68ceb20a3841cb1139c3f6ce5c74d6023","core65-to-01":"7ea86ece2658bac3e3a49d3baa87289ceb312bfe45d23c44d72943ad178697c6","core65-contrast-24-up":"21f3db8f902d846698f675ad24debd6d32552b670346c2d022ac84ca172e4220","core65-contrast-26-over":"98bc76bceb0b6a7690abdebe9c1a11687e7abc5e318fa8c47e99c9a313cff1ad","core65-contrast-30-to":"4c77e2d8092d670e6ec55e84aa00dcf6b2ca98a6cdd4bf6dc884503e370d6e94","core65-contrast-32-by":"67402a8088e3f5a6b60294136edff29250efffaa5eea826219f160be4048fa4f"}
 DIAGRAM_KEYS.update({"take-01":"3bf0aa5ba28f5d894e885e520974c7963028032029afe32489df04e8841ed7ae","take-02":"2d4276930e251ceb7b32037026ab3db4a48e7b774e737e03d71a85fd842a9e12","take-03":"d4084901d839977bc1ea6c2f9cdaaad8801db33281192e7682790c1e4dc70ce2","take-04":"904ee352c8327d7518015ac317404c27ffcfbf02982d61f718adeb6ad26c42c1","take-05":"5427b5ab57538f700bce8bd4e531d9c5a0135b5b1c71f2d23d41578ce92f2257"})
 
+DIAGRAM_KEYS.update({"core65-at-01":"9f466ef9de14989236cf30d7573a17edb98ba050e2854106a576d6bb20631035","core65-contrast-29-with":"4dc149db241aa44a99ddd7d45699d62ce394e7a84d462af8e4870b62160a4f2e","core65-contrast-31-from":"6833ca401a6c4b1317bcdc89cacfeeb9cad103328529ac869d17d82e67ce6515"})
+
 def render_diagram(id, key, path):
     if DIAGRAM_KEYS.get(id)!=key: return False
     from PIL import Image, ImageDraw
@@ -145,9 +147,15 @@ def render_diagram(id, key, path):
         for y in (176,190,204): line([(465,y),(549,y)],GRAY,3)
         line([(430,245),(586,245)],INK,5)
     elif id=="core65-in-01":
-        box(100,70,440,260,PALE)
-        for x in (220,320,420): person(x,175)
-        box(175,258,290,42,'white',GRAY)
+        # Floor plan: meeting table, seated participants, walls and entrance.
+        d.rectangle((85,55,555,345),fill=PALE)
+        line([(85,345),(85,55),(555,55),(555,345),(225,345)],INK,9)
+        line([(85,345),(145,345)],INK,9)
+        line([(145,345),(145,265)],INK,4);d.arc((65,265,225,425),270,360,fill=GRAY,width=3)
+        box(205,150,230,95,'white',INK)
+        for x,y in ((255,115),(385,115),(255,280),(385,280)):
+            box(x-24,y-20,48,40,'white',GRAY);circle(x,y,15,PALE,INK)
+        for x in (255,385): box(x-16,170,32,21,'white',GRAY)
     elif id=="core65-off-01":
         # lit lamp, switch, then unlit lamp
         for x in (140,500):
@@ -157,19 +165,31 @@ def render_diagram(id, key, path):
         box(290,172,60,88); line([(304,212),(335,232)],BLUE,6)
         arrow(210,198,278,198); arrow(362,198,430,198)
     elif id=="core65-up-01":
-        box(45,132,140,150,PALE); box(63,172,105,72,'white')
-        box(91,191,50,37,PALE,BLUE); line([(116,192),(116,227)],BLUE,3)
-        person(310,190); box(326,180,54,45,PALE,BLUE)
-        house(474,180); arrow(193,220,268,220); arrow(386,220,462,220)
+        # Same parcel moves from pickup counter into the person's hands.
+        box(48,210,180,85,PALE);box(92,156,82,54,'white',INK)
+        line([(133,156),(133,210)],BLUE,5);line([(92,173),(174,173)],BLUE,3)
+        arrow(235,205,281,205)
+        circle(330,137,21);line([(330,158),(330,225),(306,267)]);line([(330,225),(352,267)])
+        line([(330,175),(362,195),(381,195)]);line([(330,188),(360,219),(381,219)])
+        box(381,166,82,54,'white',INK);line([(422,166),(422,220)],BLUE,5);line([(381,183),(463,183)],BLUE,3)
+        arrow(465,248,489,248);house(503,145)
     elif id=="core65-down-01":
-        line([(40,286),(600,286)],GRAY,4); line([(40,315),(600,315)],GRAY,4)
-        for x in (175,475):
-            box(x-64,193,128,62,PALE); box(x-32,167,66,45)
-            circle(x-38,254,14); circle(x+38,254,14)
-        for y in (180,198,216): line([(48,y),(100,y)],BLUE,4)
-        line([(388,214),(408,214)],BLUE,3)
-        arrow(252,212,383,212)
-        for x in (110,230,350,470,560): line([(x,80),(x-15,112)],GRAY,3)
+        # Speed gauges compare motion, while the wet road stays the same.
+        import math
+        def gauge(x,angle):
+            d.arc((x-56,66,x+56,178),180,360,fill=INK,width=5)
+            for deg in (190,225,270,315,350):
+                a=math.radians(deg);line([(x+45*math.cos(a),122+45*math.sin(a)),(x+53*math.cos(a),122+53*math.sin(a))],GRAY,3)
+            a=math.radians(angle);line([(x,122),(x+43*math.cos(a),122+43*math.sin(a))],BLUE,5);circle(x,122,5,BLUE,BLUE)
+        for x in (165,475):
+            box(x-64,218,128,50,PALE);box(x-34,188,68,45,'white',INK)
+            circle(x-39,271,15);circle(x+39,271,15)
+        gauge(165,338);gauge(475,210)
+        for y in (219,235,251): line([(43,y),(90,y)],BLUE,3)
+        line([(388,244),(401,244)],BLUE,3);arrow(244,238,383,238)
+        d.rectangle((38,291,602,328),fill=PALE);line([(38,291),(602,291)],GRAY,4)
+        for x in (64,285,532): d.ellipse((x,305,x+62,318),outline=BLUE,width=2)
+        for x in (58,245,395,580): line([(x,154),(x-10,176)],GRAY,3)
     elif id=="core65-across-01":
         box(40,126,155,132,PALE); line([(117,144),(117,190)],BLUE,10); line([(94,167),(140,167)],BLUE,10)
         box(86,212,62,46,'white')
@@ -209,13 +229,54 @@ def render_diagram(id, key, path):
         line([(145,215),(145,270)],INK,5); line([(495,215),(495,270)],INK,5)
         person(310,148); arrow(352,177,454,177)
     elif id=="core65-contrast-30-to":
-        house(48,160); building(480,138); person(300,180)
-        arrow(182,245,257,245); arrow(343,245,466,245)
+        # Grounded walking figure, briefcase and office entrance mark the destination.
+        house(50,182);building(478,170)
+        line([(35,282),(605,282)],GRAY,4)
+        circle(300,148,21);line([(300,169),(300,225),(268,282)]);line([(300,225),(336,282)])
+        line([(276,208),(300,186),(326,209)]);box(323,209,34,29,PALE,INK)
+        line([(332,209),(332,203),(348,203),(348,209)],INK,3)
+        arrow(360,243,469,243)
+        # Low sun indicates morning without claiming an exact time.
+        d.arc((92,67,148,123),180,360,fill=BLUE,width=4);line([(85,95),(155,95)],GRAY,3)
+        for x,y,u,v in ((120,56,120,44),(88,70,78,60),(152,70,162,60)):line([(x,y),(u,v)],BLUE,3)
     elif id=="core65-contrast-32-by":
         box(130,130,370,135,PALE); box(154,148,82,70); box(251,148,82,70); box(348,148,82,70)
         circle(205,266,23); circle(432,266,23)
         for x in (195,292,389): circle(x,174,13,'white',INK); line([(x,188),(x,207)],INK,4)
         arrow(510,195,595,195)
+    elif id=="core65-at-01":
+        # Clock hands meet at twelve; people at library entrance.
+        circle(320,95,57,'white',INK)
+        for x,y,u,v in ((320,43,320,50),(320,140,320,147),(268,95,275,95),(365,95,372,95)):line([(x,y),(u,v)],GRAY,3)
+        line([(320,95),(320,51)],BLUE,7);line([(320,95),(320,69)],INK,3);circle(320,95,5,BLUE,BLUE)
+        d.polygon([(190,190),(320,155),(450,190)],fill=PALE,outline=INK);box(200,190,240,112,'white',INK)
+        for x in (225,390):
+            box(x,207,25,80,PALE,INK)
+            for y in (229,255): line([(x+3,y),(x+22,y)],INK,2)
+            for y in (212,238,264): line([(x+8,y),(x+8,y+14)],BLUE,3);line([(x+17,y),(x+17,y+14)],GRAY,3)
+        box(291,226,58,76,PALE,INK)
+        for x in (260,278,296,314,332,350,368): line([(x,193),(x,208)],GRAY,3)
+        person(140,243);person(500,243);line([(106,310),(534,310)],GRAY,3)
+    elif id=="core65-contrast-29-with":
+        # Pen held at the writing point; signature is a non-letter stroke.
+        box(135,64,330,267,'white',GRAY)
+        for y in (108,139,170): line([(177,y),(419,y)],GRAY,3)
+        line([(177,267),(420,267)],GRAY,3)
+        line([(216,258),(233,241),(246,263),(271,240),(292,254)],INK,4)
+        d.polygon([(292,254),(373,140),(391,153),(309,266)],fill=PALE,outline=INK)
+        d.polygon([(292,254),(309,266),(287,275)],fill=BLUE,outline=INK)
+        d.polygon([(375,155),(418,136),(460,175),(463,232),(423,251),(395,208),(368,196)],fill='white',outline=INK)
+        line([(418,153),(440,180),(437,215)],INK,3)
+    elif id=="core65-contrast-31-from":
+        # Worker and laptop inside a house, with no destination arrow.
+        d.polygon([(100,145),(320,50),(540,145)],fill=PALE,outline=INK)
+        line([(100,145),(320,50),(540,145)],INK,6)
+        box(116,145,408,190,'white',INK)
+        box(151,176,66,61,PALE,GRAY);line([(184,176),(184,237)],GRAY,3);line([(151,206),(217,206)],GRAY,3)
+        circle(285,200,20);line([(285,221),(285,266),(321,266),(321,303)]);line([(285,238),(332,252)])
+        line([(256,268),(299,268),(299,303)],GRAY,4)
+        box(336,202,99,58,PALE,INK);line([(329,265),(443,265)],INK,5)
+        line([(315,270),(455,270)],INK,5);line([(325,270),(325,310)],INK,4);line([(445,270),(445,310)],INK,4)
     else:
         return False
     path.parent.mkdir(parents=True,exist_ok=True); im.save(path,format='PNG',compress_level=9)
