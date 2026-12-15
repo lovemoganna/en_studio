@@ -1,0 +1,10 @@
+{
+  "id": "core65-down-01",
+  "image_key": "7c0415941e2343f7e2467ea8307c07c0c041798fbd001a9b324dffd56dd73878",
+  "source": "candidate",
+  "sha256": "f3c10f02a242b41a9727591048941b112e4acc37b47fb8ec59f8de3d721b4bcd",
+  "approved": true,
+  "reviewer": "model-visual-qa",
+  "review_scope": "semantic diagram only; model inspection, not human or learning-effect validation",
+  "review_note": "Same vehicle shown with lower speed gauge and fewer motion lines; wet road remains."
+}
