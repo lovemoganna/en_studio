@@ -138,13 +138,13 @@ jobs:
           if [ "$EVENT" = workflow_dispatch ]; then
             AUDIO_LIMIT="$MANUAL_LIMIT"
           else
-            # Finish the default voice first, then fill other voices in order.
+            # Automatic runs complete one baseline voice only; extra voices are explicit manual requests.
             VOICE=$(python - <<'PY'
           import sys
           sys.path.insert(0, 'scripts')
           import cloud_assets as c
           d = c.library()
-          for v in c.VOICES:
+          for v in c.VOICES[:1]:
               missing = False
               for a in d['assets']:
                   for role in c.ROLES:
@@ -159,7 +159,7 @@ jobs:
                   break
           PY
             )
-            if [ -z "$VOICE" ]; then echo 'All voice resources ready'; exit 0; fi
+            if [ -z "$VOICE" ]; then echo 'Baseline voice complete; extra voices require a manual request'; exit 0; fi
           fi
           python scripts/cloud_assets.py audio --voice "$VOICE" --limit "$AUDIO_LIMIT"
       - name: Generate explicitly requested image candidates
