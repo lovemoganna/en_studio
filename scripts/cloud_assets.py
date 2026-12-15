@@ -874,6 +874,14 @@ def render_batch_diagram(id,path):
                 for j,h in enumerate((13,20,30) if name=="qualitygood" else (25,36,49)):
                     rect(24+14*j,69-h,35+14*j,69,pale,blue)
                 tick(72,14)
+        elif name=="meeting":
+            # Three participants share the same table and document.
+            person(16,42);person(74,42)
+            ell(37,3,53,19,pale);line([(45,19),(45,33)]);line([(34,32),(45,28),(56,32)])
+            rect(26,40,64,61,pale);line([(31,61),(31,81)]);line([(59,61),(59,81)])
+            poly([(37,44),(55,44),(54,55),(36,55)],"white")
+            line([(40,47),(51,47)],gray,1);line([(40,51),(51,51)],gray,1)
+            line([(4,84),(86,84)],gray,1)
         else:raise ValueError("unknown batch pictogram: "+name)
 
     # Explicit compositions for held scenes. Only unapproved scene IDs are revised.
