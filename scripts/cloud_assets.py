@@ -123,12 +123,27 @@ def render_diagram(id, key, path):
     elif id=='get-04':
         person(85,210); person(310,210); bubble(110,115); arrow(139,207,247,207); arrow(354,207,457,207); radiator(475,177)
     elif id=='get-05':
-        box(95,132,95,128,PALE); circle(142,179,25,PALE,BLUE); line([(117,179),(167,179)],BLUE,3); line([(142,154),(142,204)],BLUE,3)
-        for x in range(221,388,29): line([(x,201),(x+15,201)],GRAY,4)
-        arrow(389,201,432,201); box(452,130,112,122); line([(452,160),(564,160)],BLUE,4)
-        for j in range(3):
-            for k in range(3): circle(472+j*30,180+k*24,4,PALE,GRAY)
-        circle(532,228,10,'white',BLUE)
+        # Applicant hands an existing passport to a service clerk. Dashed arrow
+        # points to the deadline calendar, not a completed new passport.
+        person(104,215);person(362,215)
+        box(252,256,179,44,PALE)
+        box(172,151,68,88,PALE,INK)
+        circle(206,184,19,'white',BLUE)
+        line([(187,184),(225,184)],BLUE,2)
+        d.arc((196,165,216,203),90,270,fill=BLUE,width=2)
+        d.arc((196,165,216,203),270,90,fill=BLUE,width=2)
+        line([(186,217),(226,217)],GRAY,3)
+        line([(130,207),(172,198)],INK,4)
+        arrow(245,195,322,195)
+        line([(336,208),(322,195)],INK,4)
+        for x in range(439,487,15): line([(x,201),(x+8,201)],GRAY,3)
+        box(494,145,105,107,'white')
+        line([(494,173),(599,173)],BLUE,4)
+        for x in (515,545,575):
+            for y in (190,211,232): circle(x,y,3,GRAY,GRAY)
+        d.ellipse((562,219,588,245),outline=BLUE,width=4)
+        circle(454,113,22,'white',GRAY)
+        line([(454,113),(454,100)],GRAY,3);line([(454,113),(465,119)],GRAY,3)
     elif id=='get-06':
         person(110,220,-1); person(522,220,1); line([(190,278),(220,270),(260,249),(300,219),(340,197),(380,184),(430,179)],BLUE,5); arrow(414,180,449,174)
     elif id=="take-01":
@@ -141,16 +156,28 @@ def render_diagram(id, key, path):
         arrow(220,260,414,260)
         line([(55,310),(585,310)],GRAY,3)
     elif id=="take-02":
-        # Passengers inside bus; an airplane silhouette marks the destination.
-        box(55,130,320,145,PALE)
-        for x in (75,170,265):
-            box(x,146,76,61,'white')
-            circle(x+38,165,10); line([(x+38,175),(x+38,192)],INK,3)
-        circle(125,275,22);circle(315,275,22)
-        arrow(396,221,475,221)
-        line([(480,258),(594,258)],GRAY,4)
-        d.polygon([(483,215),(589,205),(605,213),(589,223),(550,226),(524,252),(511,252),(521,227),(490,229)],fill=PALE,outline=INK)
-        line([(547,212),(527,184),(538,184),(564,210)],INK,4)
+        # Bus is the transport, airport is a destination (terminal + aircraft),
+        # not a second transport choice. The bus has a driver and passengers.
+        line([(34,305),(606,305)],GRAY,3)
+        box(42,146,322,135,PALE)
+        for x in (59,135,211):
+            box(x,160,66,54,'white')
+            circle(x+33,177,9);line([(x+33,186),(x+33,202)],INK,3)
+        box(286,160,61,54,'white')
+        circle(313,177,9);line([(313,186),(313,202)],INK,3)
+        line([(328,189),(337,197)],INK,3)
+        box(284,222,63,50,'white',GRAY)
+        circle(105,281,20,INK,INK);circle(310,281,20,INK,INK)
+        circle(105,281,7,PALE,PALE);circle(310,281,7,PALE,PALE)
+        arrow(377,249,428,249)
+        box(443,209,153,96,'white')
+        for x in (457,492,527): box(x,226,25,25,PALE,GRAY)
+        box(560,265,24,40,PALE)
+        line([(443,208),(596,208)],INK,5)
+        # Aircraft parked beside the terminal: icon only, no flight trajectory.
+        d.polygon([(443,147),(559,147),(579,154),(559,161),(527,161),(499,181),(485,181),(499,161),(456,161),(443,147)],fill=PALE,outline=INK)
+        line([(455,147),(446,132),(456,132),(475,147)],INK,3)
+        line([(476,186),(581,186)],GRAY,3)
     elif id=="take-03":
         # Duration, not a fabricated departure time. Clock highlights 2/3 of an hour.
         house(45,190);building(493,178)
@@ -163,20 +190,49 @@ def render_diagram(id, key, path):
         d.arc((268,88,372,192),270,510,fill=BLUE,width=8)
         line([(320,140),(320,95)],INK,4);circle(320,140,5,BLUE,BLUE)
     elif id=="take-04":
-        # Contrast desk work with a short walking pause, not a new outcome.
-        person(150,201);box(185,152,93,63,PALE);line([(231,216),(231,237)],INK,4)
-        line([(105,238),(290,238)],INK,5);line([(115,238),(115,302)],INK,4);line([(280,238),(280,302)],INK,4)
-        arrow(307,205,390,205)
-        circle(474,151,21);line([(474,172),(474,221),(440,267)]);line([(474,221),(510,264)])
-        line([(445,211),(474,185),(506,204)]);line([(414,279),(556,279)],GRAY,3)
+        # Three clear beats: seated screen work, brief walk, work station remains.
+        # Pause glyph is non-text and indicates temporary interruption.
+        def desk(x,y):
+            box(x+35,y-48,90,57,PALE)
+            line([(x+80,y+9),(x+80,y+23)],INK,4)
+            line([(x+4,y+27),(x+140,y+27)],INK,5)
+            line([(x+13,y+27),(x+13,y+91)],INK,4)
+            line([(x+132,y+27),(x+132,y+91)],INK,4)
+        desk(71,210)
+        circle(61,155,19)
+        line([(61,174),(61,229),(99,229),(99,280)],INK,5)
+        line([(61,194),(105,223)],INK,4)
+        line([(43,231),(79,231),(79,294)],GRAY,4)
+        arrow(218,221,281,221)
+        circle(316,111,24,'white',BLUE)
+        line([(308,100),(308,122)],BLUE,6);line([(324,100),(324,122)],BLUE,6)
+        circle(337,170,20)
+        line([(337,191),(337,244),(305,294)],INK,5)
+        line([(337,244),(376,283)],INK,5)
+        line([(312,225),(337,201),(369,221)],INK,4)
+        arrow(381,221,444,221)
+        desk(459,210)
+        # Identical empty station, not a claim that work has resumed.
+        line([(42,302),(598,302)],GRAY,3)
     elif id=="take-05":
-        # Advice moves to listener, then a decision to work on an application. No sent/checkmark icon.
-        person(100,202);person(285,202);bubble(121,110)
-        arrow(150,194,238,194)
-        arrow(339,225,414,225)
-        box(436,145,145,98,PALE);box(449,158,119,70,'white')
-        for y in (176,190,204): line([(465,y),(549,y)],GRAY,3)
-        line([(430,245),(586,245)],INK,5)
+        # Advice is a speech bubble with the proposed action inside it.
+        # The recipient considers the same action; dotted thought contour,
+        # no submission arrow, no completed application or checkmark.
+        person(105,245);person(309,245)
+        box(112,72,142,91,PALE,BLUE)
+        line([(133,163),(124,176),(153,163)],BLUE,3)
+        box(148,88,69,58,'white',INK)
+        circle(162,101,5,PALE,GRAY)
+        line([(174,102),(204,102)],GRAY,3)
+        for y in (116,130): line([(159,y),(205,y)],GRAY,3)
+        arrow(167,216,251,216)
+        for x,y,r in ((335,177,5),(354,158,8),(378,144,11)): circle(x,y,r,'white',BLUE)
+        d.ellipse((391,68,586,206),fill=PALE,outline=BLUE,width=4)
+        box(431,95,111,75,'white',INK)
+        circle(450,111,8,PALE,GRAY)
+        for y in (111,128,145): line([(466,y),(525,y)],GRAY,3)
+        line([(418,177),(554,177)],INK,4)
+        line([(44,322),(596,322)],GRAY,3)
     elif id=="core65-in-01":
         # Floor plan: meeting table, seated participants, walls and entrance.
         d.rectangle((85,55,555,345),fill=PALE)
