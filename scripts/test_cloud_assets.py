@@ -216,6 +216,16 @@ for(const [word,lesson] of Object.entries(semanticDepth)){
  assert(lesson.checks.every(q=>q.answer>=0&&q.answer<q.options.length&&new Set(q.options).size===q.options.length),'invalid comprehension check');
 }
 assert(!E('wwSemanticMap').hidden&&!E('wwDepth').hidden,'GET depth unavailable');
+assert(Object.keys(retentionChecks).sort().join(',')===Object.keys(semanticDepth).sort().join(','),'nine independent retention prompts');
+for(const [word,q] of Object.entries(retentionChecks)){assert(!semanticDepth[word].checks.some(old=>old.q===q.q)&&q.options.length===3&&q.options[q.answer],'distinct delayed item '+word);}
+const start=Date.parse('2026-01-01T00:00:00Z'), later=start+1000;
+const h={0:{correct:true,at:new Date(start).toISOString()},1:{correct:false,at:new Date(later).toISOString()}};
+assert(retentionState({},start).state==='not-started','incomplete initial checks');
+assert(retentionState({0:h[0]},start+RETENTION_DELAY_MS).state==='not-started','one baseline answer insufficient');
+assert(retentionState(h,later+RETENTION_DELAY_MS-1).state==='waiting','cannot unlock early');
+assert(retentionState(h,later+RETENTION_DELAY_MS).state==='due','unlock at 24h after second answer');
+assert(retentionState({...h,retention:{correct:false,at:new Date(later+RETENTION_DELAY_MS).toISOString()}},later+RETENTION_DELAY_MS).state==='recorded','preserve incorrect first delayed answer');
+assert(retentionState({...h,retention:{correct:true,at:new Date(later).toISOString()}},later+RETENTION_DELAY_MS).state==='due','ignore premature retention record');
 assert(resolveStoryVoice('get','Jenny')===null,'no unpublished story voice');
 globalThis.window={WW_STORY_AUDIO:{'get|Ava':'media/audio/story.mp3'}};
 assert(resolveStoryVoice('get','Jenny')==='Ava','published story voice fallback');
@@ -310,6 +320,9 @@ assert(flat(E('ww4Works')).find(n=>n.id==='ww-read-poster-get-02')['aria-current
                         self.assertTrue(page.locator("#ww4Practice").is_hidden())
                         self.assertEqual(page.locator("#ww4Done").inner_text(),"0")
                         self.assertTrue(page.evaluate("JSON.parse(localStorage.getItem('ww:reading-check:v1:get'))[0].correct"))
+                        self.assertIn("Complete both",page.locator("#wwRetention").inner_text())
+                        self.assertEqual(page.locator("#wwRetention button").count(),0)
+                        page.evaluate("()=>localStorage.setItem('ww:reading-check:v1:take', JSON.stringify({0:{correct:true,at:new Date(Date.now()-90000000).toISOString()},1:{correct:true,at:new Date(Date.now()-90000000).toISOString()}}))")
                         checks.locator("summary").click()
                         for word in ("go","make","do","have","give","set","put","take"):
                             page.locator("#ww4ReadWord").select_option(word)
@@ -322,6 +335,13 @@ assert(flat(E('ww4Works')).find(n=>n.id==='ww-read-poster-get-02')['aria-current
                             self.assertEqual(page.locator("#wwDepth .ww-story-sentence").count(),4)
                             page.locator("#wwDepth details").nth(1).locator("summary").click()
                             self.assertEqual(page.locator("#wwDepth details").nth(1).locator(".ww-depth-entry").count(),2)
+                            if word=="take":
+                                delayed=page.locator("#wwRetention")
+                                self.assertEqual(delayed.get_by_role("button").count(),3)
+                                delayed.get_by_role("button",name="Baking the bread.").click()
+                                self.assertIn("First delayed answer recorded",delayed.inner_text())
+                                self.assertTrue(delayed.get_by_role("button").first.is_disabled())
+                                self.assertTrue(page.evaluate("JSON.parse(localStorage.getItem('ww:reading-check:v1:take')).retention.correct"))
                         page.locator("#ww4ReadWord").select_option("get")
                         first.wait_for(state="visible")
                         page.wait_for_function("!document.getElementById('ww4ReadWord').disabled")
