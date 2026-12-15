@@ -15,6 +15,33 @@ def write(p,d):
     t=p.with_suffix(p.suffix+".tmp"); t.write_text(json.dumps(d,ensure_ascii=False,indent=2)+"\n",encoding="utf-8"); t.replace(p)
 def safeid(s): return isinstance(s,str) and bool(ID.fullmatch(s))
 def text(s): return isinstance(s,str) and 0<len(s.strip())<=1500
+def story_passages():
+    # The JSON constant is the same source rendered by the learning workspace.
+    raw=(ROOT/"index.html").read_text(encoding="utf-8")
+    marker="const semanticDepth="
+    if raw.count(marker)!=1: raise ValueError("semanticDepth must have exactly one source")
+    tail=raw.split(marker,1)[1]
+    lessons,end=json.JSONDecoder().raw_decode(tail)
+    if not tail[end:].startswith(";"): raise ValueError("invalid semanticDepth boundary")
+    if set(lessons)!={"get","take","go","make","do","have","give","set","put"}: raise ValueError("invalid story coverage")
+    passages={}
+    for word,lesson in lessons.items():
+        story=lesson.get("story")
+        if not isinstance(story,list) or len(story)!=4 or not all(text(x) for x in story): raise ValueError("invalid story "+word)
+        joined=" ".join(story)
+        if not text(joined): raise ValueError("story too long "+word)
+        passages[word]=joined
+    return passages
+
+def audio_tasks(d):
+    ordered=sorted(d["assets"],key=lambda a: 0 if a.get("origin")=="poster" else 1)
+    # Prioritize existing sentence/cue/transfer resources, then connected passages.
+    for a in ordered:
+        for role in ROLES:
+            yield a["id"],role,a[role]
+    for word,passage in story_passages().items():
+        yield word,"story",passage
+
 def library():
     d=read(C/"seed.json")
     original={a["id"]:a for a in d["assets"]}
@@ -451,13 +478,26 @@ def build(dest):
     missing_order=image_production_order(d,ready_ids,reviewable_ids,eligible_ids)
     rank={a["id"]:i for i,a in enumerate(missing_order)}
     image_pending.sort(key=lambda t:rank.get(t["id"],len(rank)))
+    # Story audio is separate from the 163-scene resource metrics.
+    story_audio={}
+    passages=story_passages()
+    for word,passage in passages.items():
+        for v in VOICES:
+            key=audio_key(passage,v);p=OUT/"audio"/(key+".mp3")
+            if checked_audio(p,p.with_suffix(".json"),key):
+                rel="media/audio/"+key+".mp3";(dest/"media/audio").mkdir(exist_ok=True)
+                if key not in seen_audio: shutil.copyfile(p,dest/rel);seen_audio.add(key)
+                story_audio[word+"|"+v]=rel
+    (dest/"story-audio-index.js").write_text("window.WW_STORY_AUDIO="+json.dumps(story_audio,separators=(",",":"))+";\n",encoding="utf-8")
+    story_rows=[{"word":word,"audio":{v:word+"|"+v in story_audio for v in VOICES}} for word in passages]
+    story_status={"passages":len(passages),"playable":sum(any(r["audio"].values()) for r in story_rows),"audio_ready":len(story_audio),"audio_capacity":len(passages)*len(VOICES),"rows":story_rows}
     # Data is a separate versioned artifact, not duplicated inside the workspace source.
     (dest/"library.js").write_text("const WW4_DATA="+json.dumps(d,ensure_ascii=True,separators=(",",":"))+";\n",encoding="utf-8")
     (dest/"audio-index.js").write_text("window.WW_AUDIO="+json.dumps(audio,separators=(",",":"))+";\n",encoding="utf-8")
     readiness={"listen":sum(r["playable"]["sentence"] for r in rows),"all_roles":sum(all(r["playable"].values()) for r in rows),"illustrated_all_roles":sum(r["image"] and all(r["playable"].values()) for r in rows)}
-    write(dest/"resource-index.json",{"schema":1,"courses":len(rows),"images_ready":sum(r["image"] for r in rows),"audio_ready":len(audio),"audio_capacity":len(rows)*3*len(VOICES),"voices":VOICES,"rows":rows,"image_tasks":image_pending,"readiness":readiness})
+    write(dest/"resource-index.json",{"schema":1,"courses":len(rows),"images_ready":sum(r["image"] for r in rows),"audio_ready":len(audio),"audio_capacity":len(rows)*3*len(VOICES),"voices":VOICES,"rows":rows,"image_tasks":image_pending,"readiness":readiness,"story_audio":story_status})
     # Fail before publishing a site with missing images or audio.
-    for path in list(d["pictures"].values())+list(audio.values()):
+    for path in list(d["pictures"].values())+list(audio.values())+list(story_audio.values()):
         if not (dest/path).is_file(): raise ValueError("unresolved resource: "+path)
     if sum(x.stat().st_size for x in dest.rglob("*") if x.is_file())>850_000_000: raise ValueError("site exceeds safety threshold; move media to external storage")
     print("BUILD",len(rows),"courses",len(d["pictures"]),"picture files",len(audio),"audio entries")
@@ -471,23 +511,20 @@ async def generate_audio(d,voice,limit):
     live=await asyncio.wait_for(edge_tts.list_voices(),timeout=30)
     if voice not in {x.get("ShortName") for x in live}: raise ValueError("voice not available")
     n=0;folder=OUT/"audio";folder.mkdir(parents=True,exist_ok=True)
-    # Begin with the same three GET picture scenes shown first in the learning UI.
-    ordered=sorted(d["assets"],key=lambda a: 0 if a.get("origin")=="poster" else 1)
-    for a in ordered:
-        for role in ROLES:
-            t=a[role];k=audio_key(t,voice);p=folder/(k+".mp3");m=p.with_suffix(".json")
-            if checked_audio(p,m,k): continue
-            if n>=limit: return
-            tmp=p.with_suffix(".tmp.mp3")
-            try:
-                await asyncio.wait_for(edge_tts.Communicate(t,voice,rate="+0%",pitch="+0Hz",volume="+0%").save(str(tmp)),timeout=90)
-                check=inspect_audio(tmp)
-                if check["duration_seconds"]<=0.1: raise ValueError("invalid audio")
-                tmp.replace(p);write(m,{"key":k,"voice":voice,"text_sha256":sha(t.encode()),"audio_sha256":check["sha256"],"duration_seconds":check["duration_seconds"],"quality":"decoded; human listening pending"})
-            finally:
-                tmp.unlink(missing_ok=True)
-            commit_paths([p,m],"audio: add verified "+k[:16])
-            n+=1
+    for _id,_role,t in audio_tasks(d):
+        k=audio_key(t,voice);p=folder/(k+".mp3");m=p.with_suffix(".json")
+        if checked_audio(p,m,k): continue
+        if n>=limit: return
+        tmp=p.with_suffix(".tmp.mp3")
+        try:
+            await asyncio.wait_for(edge_tts.Communicate(t,voice,rate="+0%",pitch="+0Hz",volume="+0%").save(str(tmp)),timeout=90)
+            check=inspect_audio(tmp)
+            if check["duration_seconds"]<=0.1: raise ValueError("invalid audio")
+            tmp.replace(p);write(m,{"key":k,"voice":voice,"text_sha256":sha(t.encode()),"audio_sha256":check["sha256"],"duration_seconds":check["duration_seconds"],"quality":"decoded; human listening pending"})
+        finally:
+            tmp.unlink(missing_ok=True)
+        commit_paths([p,m],"audio: add verified "+k[:16])
+        n+=1
 def generate_images(d,limit):
     if not 0<=limit<=10: raise ValueError("image limit 0-10")
     if not limit: return

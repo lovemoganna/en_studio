@@ -15,6 +15,35 @@ class ContractTests(unittest.TestCase):
         self.assertEqual(c.audio_key("Hello",c.VOICES[0]),c.audio_key("Hello",c.VOICES[0]))
         self.assertNotEqual(c.audio_key("Hello",c.VOICES[0]),c.audio_key("Hello",c.VOICES[1]))
         self.assertNotEqual(c.audio_key("Hello",c.VOICES[0]),c.audio_key("hello",c.VOICES[0]))
+    def test_image_production_priority(self):
+        words=["get","go","make","need","out","be"]
+        assets=[{"id":id,"word":w,"sentence":s} for id,w,s in [
+            ("g1","get","I get it."),("g2","get","I got home."),
+            ("go-long","go","I go to work every single morning."),
+            ("go-short","go","I go home."),
+            ("m1","make","I make tea."),("m2","make","I make dinner."),
+            ("n1","need","I need help."),("o1","out","We are out of stock."),
+            ("b1","be","Be careful."),("other","despite","Despite the rain.")]]
+        d={"index":[{"word":w} for w in words],"assets":assets}
+        ready={"g1"}; reviewable={"m1","n1"}
+        eligible={a["id"] for a in assets}-ready-reviewable-{"b1"}
+        order=[a["id"] for a in c.image_production_order(d,ready,reviewable,eligible)]
+        self.assertEqual(order[:2],["go-short","o1"])
+        self.assertEqual(set(order),eligible)
+        self.assertEqual(len(order),len(set(order)))
+        self.assertGreater(order.index("g2"),order.index("o1"))
+        self.assertGreater(order.index("m2"),order.index("o1"))
+        self.assertNotIn("b1",order)
+        self.assertEqual(order[-1],"other")
+        self.assertEqual(c.image_production_order(d,ready,reviewable,set()),[])
+
+    def test_story_audio_tasks(self):
+        passages=c.story_passages()
+        self.assertEqual(len(passages),9)
+        tasks=list(c.audio_tasks(c.library()))
+        self.assertEqual([(word,txt) for word,role,txt in tasks if role=="story"],list(passages.items()))
+        self.assertEqual(len(tasks),len(c.library()["assets"])*3+9)
+        self.assertEqual(len({c.audio_key(txt,c.VOICES[0]) for txt in passages.values()}),9)
     def test_concurrent_resource_commit(self):
         import subprocess
         with tempfile.TemporaryDirectory() as t:
@@ -187,6 +216,13 @@ for(const [word,lesson] of Object.entries(semanticDepth)){
  assert(lesson.checks.every(q=>q.answer>=0&&q.answer<q.options.length&&new Set(q.options).size===q.options.length),'invalid comprehension check');
 }
 assert(!E('wwSemanticMap').hidden&&!E('wwDepth').hidden,'GET depth unavailable');
+assert(resolveStoryVoice('get','Jenny')===null,'no unpublished story voice');
+globalThis.window={WW_STORY_AUDIO:{'get|Ava':'media/audio/story.mp3'}};
+assert(resolveStoryVoice('get','Jenny')==='Ava','published story voice fallback');
+renderReading();
+assert(flat(E('wwDepth')).some(n=>n.textContent==='▶ Listen to the passage'),'published story control');
+assert(resolveStoryVoice('take','Jenny')===null,'no cross-word audio fallback');
+delete globalThis.window;
 const testRows=[{word:'a',id:'a1'},{word:'b',id:'b1'},{word:'c',id:'c1'}];
 const ready=a=>a.word!=='b';
 assert(nextIllustratedWord(testRows,'a',ready).id==='c1','skip incomplete reading group');
@@ -257,7 +293,13 @@ assert(flat(E('ww4Works')).find(n=>n.id==='ww-read-poster-get-02')['aria-current
                         story=page.locator("#wwDepth details").nth(0)
                         story.locator("summary").click()
                         self.assertEqual(story.locator(".ww-story-sentence").count(),4)
-                        self.assertIn("audio not yet published",story.inner_text())
+                        has_story=page.evaluate("()=>Object.keys(window.WW_STORY_AUDIO||{}).some(k=>k.startsWith('get|'))")
+                        if has_story:
+                            self.assertTrue(story.get_by_role("button",name="Listen to the passage").is_visible())
+                            self.assertTrue(story.get_by_role("button",name="Download MP3").is_visible())
+                        else:
+                            self.assertIn("audio not yet published",story.inner_text())
+                            self.assertEqual(story.get_by_role("button",name="Listen to the passage").count(),0)
                         story.locator("summary").click()
                         checks=page.locator("#wwDepth details").nth(1)
                         checks.locator("summary").click()
@@ -470,6 +512,20 @@ assert(flat(E('ww4Works')).find(n=>n.id==='ww-read-poster-get-02')['aria-current
                         page.locator("#metrics .metric").first.wait_for(state="visible")
                         idx=c.read(dest/"resource-index.json")
                         self.assertEqual(page.locator("#rows .item").count(),idx["courses"])
+                        self.assertTrue(page.get_by_text("连续情境可听",exact=True).is_visible())
+                        candidate=next((a for a in idx["image_tasks"] if a.get("candidate") and a.get("sha256")),None)
+                        if candidate:
+                            page.locator("#find").fill(candidate["id"])
+                            approval=page.locator("#pending .item").filter(has_text=candidate["id"]+" ·").get_by_role("button",name="下载此图验收记录")
+                            page.wait_for_function("()=>[...document.querySelectorAll('#pending button')].some(b=>!b.disabled)")
+                            self.assertTrue(approval.is_enabled())
+                            pattern="**/"+candidate["candidate"]
+                            page.route(pattern,lambda route:route.fulfill(status=200,content_type="image/png",body=b"invalid image bytes"))
+                            page.locator("#reload").click()
+                            page.wait_for_function("()=>document.querySelector('#pending').textContent.includes('图片哈希不一致')")
+                            self.assertTrue(approval.is_disabled())
+                            page.unroute(pattern)
+                            page.locator("#find").fill("")
                         for mode,count in [("ready",idx["readiness"]["illustrated_all_roles"]),("image",idx["courses"]-idx["images_ready"]),("audio",idx["courses"]-idx["readiness"]["all_roles"])]:
                             page.locator("#readinessFilter").select_option(mode)
                             self.assertEqual(page.locator("#rows .item").count(),count)
@@ -477,28 +533,6 @@ assert(flat(E('ww4Works')).find(n=>n.id==='ww-read-poster-get-02')['aria-current
                     browser.close()
             finally:
                 server.shutdown();server.server_close();thread.join(timeout=5)
-    def test_image_production_priority(self):
-        words=["get","go","make","need","out","be"]
-        assets=[{"id":id,"word":w,"sentence":s} for id,w,s in [
-            ("g1","get","I get it."),("g2","get","I got home."),
-            ("go-long","go","I go to work every single morning."),
-            ("go-short","go","I go home."),
-            ("m1","make","I make tea."),("m2","make","I make dinner."),
-            ("n1","need","I need help."),("o1","out","We are out of stock."),
-            ("b1","be","Be careful."),("other","despite","Despite the rain.")]]
-        d={"index":[{"word":w} for w in words],"assets":assets}
-        ready={"g1"}; reviewable={"m1","n1"}
-        eligible={a["id"] for a in assets}-ready-reviewable-{"b1"}
-        order=[a["id"] for a in c.image_production_order(d,ready,reviewable,eligible)]
-        self.assertEqual(order[:2],["go-short","o1"])
-        self.assertEqual(set(order),eligible)
-        self.assertEqual(len(order),len(set(order)))
-        self.assertGreater(order.index("g2"),order.index("o1"))
-        self.assertGreater(order.index("m2"),order.index("o1"))
-        self.assertNotIn("b1",order)
-        self.assertEqual(order[-1],"other")
-        self.assertEqual(c.image_production_order(d,ready,reviewable,set()),[])
-
     def test_no_paid_default(self):
         c.generate_images({},0)
     def test_automatic_voice_scope(self):
@@ -511,6 +545,20 @@ assert(flat(E('ww4Works')).find(n=>n.id==='ww-read-poster-get-02')['aria-current
             dest=Path(t)/"dist";c.build(dest);idx=c.read(dest/"resource-index.json")
             self.assertGreaterEqual(idx["courses"],66)
             self.assertEqual(idx["audio_capacity"],idx["courses"]*15)
+            story=json.loads((dest/"story-audio-index.js").read_text().removeprefix("window.WW_STORY_AUDIO=").strip().removesuffix(";"))
+            status=idx["story_audio"]
+            self.assertEqual(status["passages"],9)
+            self.assertEqual(status["audio_capacity"],45)
+            self.assertEqual(status["audio_ready"],len(story))
+            self.assertEqual(status["playable"],sum(any(r["audio"].values()) for r in status["rows"]))
+            for word,passage in c.story_passages().items():
+                for voice in c.VOICES:
+                    key=c.audio_key(passage,voice)
+                    source=c.OUT/"audio"/(key+".mp3")
+                    expected=c.checked_audio(source,source.with_suffix(".json"),key)
+                    self.assertEqual(word+"|"+voice in story,expected)
+                    if expected:
+                        self.assertEqual((dest/story[word+"|"+voice]).read_bytes(),source.read_bytes())
             paths=json.loads((dest/"audio-index.js").read_text().removeprefix("window.WW_AUDIO=").strip().removesuffix(";"))
             for row in idx["rows"]:
                 expected={role:any(row["id"]+"|"+role+"|"+v in paths for v in c.VOICES) for role in c.ROLES}
