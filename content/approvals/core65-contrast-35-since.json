@@ -1,0 +1,10 @@
+{
+  "id": "core65-contrast-35-since",
+  "image_key": "3516477dac1b5185b23f3643c393e1bc10691bcea34415e255986feca11e7245",
+  "source": "candidate",
+  "sha256": "869424641833d8b97b71546a233fc507c5e2d96b45527198f0860b079faa5250",
+  "approved": true,
+  "reviewer": "model-visual-qa",
+  "review_scope": "Revised local PNG visually inspected; CI must verify exact rendered bytes. Not human or learning-effect validation.",
+  "review_note": "Hourglass with reserve leads to proposed choice of walking instead of taxi."
+}
