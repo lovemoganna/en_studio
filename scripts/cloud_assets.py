@@ -51,6 +51,8 @@ DIAGRAM_KEYS.update({"take-01":"3bf0aa5ba28f5d894e885e520974c7963028032029afe324
 
 DIAGRAM_KEYS.update({"core65-at-01":"9f466ef9de14989236cf30d7573a17edb98ba050e2854106a576d6bb20631035","core65-contrast-29-with":"4dc149db241aa44a99ddd7d45699d62ce394e7a84d462af8e4870b62160a4f2e","core65-contrast-31-from":"6833ca401a6c4b1317bcdc89cacfeeb9cad103328529ac869d17d82e67ce6515"})
 
+DIAGRAM_KEYS.update({"core65-come-01":"3d23b7bbba95b71bdf897b98800c4cf682eaa3a8be48b886014c6ade75e81daa","core65-feel-01":"77444f0cf976d80e0988d3d3bb911f62f67fc2786327fed65a27d80296fccfcc","core65-need-01":"5beb7ee8d5216ff668baa7e10df07279bd09c62b2321ba4e12a8c9763e79908b","core65-out-01":"93e84947e09690dd5f5cff5c9a8a5f11a03e936eb88d8d246d51539a50a6a285"})
+
 def render_diagram(id, key, path):
     if DIAGRAM_KEYS.get(id)!=key: return False
     from PIL import Image, ImageDraw
@@ -245,10 +247,14 @@ def render_diagram(id, key, path):
         for x in (195,292,389): circle(x,174,13,'white',INK); line([(x,188),(x,207)],INK,4)
         arrow(510,195,595,195)
     elif id=="core65-at-01":
-        # Clock hands meet at twelve; people at library entrance.
+        # Noon: clock at twelve with overhead sun, outside library.
         circle(320,95,57,'white',INK)
         for x,y,u,v in ((320,43,320,50),(320,140,320,147),(268,95,275,95),(365,95,372,95)):line([(x,y),(u,v)],GRAY,3)
         line([(320,95),(320,51)],BLUE,7);line([(320,95),(320,69)],INK,3);circle(320,95,5,BLUE,BLUE)
+        circle(490,75,22,'#FFF3C6','#C18B25')
+        from math import cos,sin,pi
+        for j in range(8):
+            a=j*pi/4;line([(490+29*cos(a),75+29*sin(a)),(490+40*cos(a),75+40*sin(a))],'#C18B25',3)
         d.polygon([(190,190),(320,155),(450,190)],fill=PALE,outline=INK);box(200,190,240,112,'white',INK)
         for x in (225,390):
             box(x,207,25,80,PALE,INK)
@@ -277,6 +283,48 @@ def render_diagram(id, key, path):
         line([(256,268),(299,268),(299,303)],GRAY,4)
         box(336,202,99,58,PALE,INK);line([(329,265),(443,265)],INK,5)
         line([(315,270),(455,270)],INK,5);line([(325,270),(325,310)],INK,4);line([(445,270),(445,310)],INK,4)
+    elif id=="core65-come-01":
+        # A stationary speaker invites a colleague toward the laptop.
+        line([(40,320),(600,320)],GRAY,3)
+        circle(170,135,24,PALE,INK);line([(170,159),(170,245),(145,320)]);line([(170,245),(195,320)])
+        line([(170,185),(218,170),(245,145)]);line([(245,145),(230,143)],INK,3)
+        box(62,196,95,56,PALE);line([(52,258),(185,258)],INK,5);line([(80,258),(80,320)],INK,4);line([(146,258),(146,320)],INK,4)
+        circle(490,135,24);line([(490,159),(490,245),(450,320)]);line([(490,245),(532,303)])
+        line([(490,185),(460,214),(432,205)]);line([(490,185),(520,207),(528,228)])
+        arrow(416,258,263,258)
+    elif id=="core65-feel-01":
+        # Cold posture and shivering; jacket remains within reach.
+        circle(207,123,24,PALE,INK);line([(207,147),(207,234),(183,309)]);line([(207,234),(232,309)])
+        line([(207,164),(166,194),(221,179)]);line([(207,168),(250,192),(192,178)])
+        for x,y in ((137,153),(270,164),(149,238),(258,233)):
+            line([(x,y),(x-8,y+9),(x+8,y+18),(x,y+27)],BLUE,4)
+        line([(438,112),(438,310)],GRAY,4);line([(403,310),(474,310)],GRAY,4)
+        d.polygon([(403,138),(420,122),(438,143),(456,122),(473,138),(510,203),(477,221),(464,193),(464,272),(412,272),(412,193),(399,221),(366,203)],fill=PALE,outline=INK)
+        line([(438,145),(438,272)],BLUE,4);line([(417,236),(430,236)],INK,3);line([(446,236),(459,236)],INK,3)
+        arrow(286,208,359,208)
+    elif id=="core65-need-01":
+        # Heavy box at staircase; the person requests assistance, not completed help.
+        line([(35,330),(605,330)],GRAY,3)
+        line([(400,330),(400,288),(440,288),(440,246),(480,246),(480,204),(520,204),(520,162),(560,162),(560,120),(605,120)],INK,6)
+        circle(143,150,23);line([(143,173),(165,234),(137,330)]);line([(165,234),(198,330)])
+        box(205,228,155,102,PALE);line([(282,228),(282,330)],BLUE,4);line([(205,250),(360,250)],BLUE,3)
+        line([(151,190),(181,215),(205,239)]);line([(157,201),(182,242),(205,262)])
+        for x,y in ((183,152),(191,169)):line([(x,y),(x+10,y-9)],BLUE,3)
+        circle(105,70,22,'white',GRAY);line([(105,92),(105,106),(126,121)],GRAY,3)
+        line([(96,65),(100,57),(112,57),(117,65),(111,73),(105,77)],BLUE,3);circle(105,84,2,BLUE,BLUE)
+        # Question symbol is pictorial punctuation, not answer text.
+    elif id=="core65-out-01":
+        # Blue stock slot is empty; identical black jackets remain on adjacent rack.
+        for x in (45,330):
+            box(x,88,265,232,'white',GRAY);line([(x+22,135),(x+243,135)],INK,4)
+            line([(x+18,290),(x+247,290)],GRAY,3)
+        box(141,51,70,23,'#2679B5','#2679B5');box(426,51,70,23,'#273746','#273746')
+        for x in (102,177,252,385,460,535):
+            line([(x,135),(x,150),(x+8,155)],GRAY,3)
+            line([(x+8,155),(x-28,177),(x+28,177),(x+8,155)],GRAY,3)
+        for x in (385,460,535):
+            d.polygon([(x-22,179),(x-13,165),(x,180),(x+13,165),(x+22,179),(x+35,217),(x+22,224),(x+18,210),(x+18,270),(x-18,270),(x-18,210),(x-22,224),(x-35,217)],fill=INK,outline=INK)
+            line([(x,182),(x,269)],GRAY,2)
     else:
         return False
     path.parent.mkdir(parents=True,exist_ok=True); im.save(path,format='PNG',compress_level=9)
