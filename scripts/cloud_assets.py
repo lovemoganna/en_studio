@@ -1550,8 +1550,37 @@ def image_production_order(d, ready_ids, reviewable_ids, eligible_ids):
     rank={word:i for i,word in enumerate(core)}
     return first+sorted((a for a in pool if a["id"] not in used),key=lambda a:(rank.get(a["word"],len(core)),len(a["sentence"].split()),a["id"]))
 
+def approval_records(d, root=None):
+    """Merge individual and batch approvals; reject conflicts instead of overriding."""
+    root=C if root is None else root
+    known={a["id"]:a for a in d["assets"]}
+    records={}
+    def add(ap,origin):
+        if not isinstance(ap,dict): raise ValueError("invalid approval record "+origin)
+        id=ap.get("id")
+        if not safeid(id) or id not in known or known[id].get("cue_image"):
+            raise ValueError("invalid approval target "+str(id))
+        if id in records: raise ValueError("duplicate approval "+id)
+        if ap.get("approved") is not True or ap.get("image_key")!=image_key(known[id]):
+            raise ValueError("invalid approval identity "+id)
+        if not isinstance(ap.get("sha256"),str) or not re.fullmatch(r"[0-9a-f]{64}",ap["sha256"]):
+            raise ValueError("invalid approval digest "+id)
+        if ap.get("source") not in ("candidate","import"): raise ValueError("invalid approval source "+id)
+        records[id]=ap
+    for f in sorted((root/"approvals").glob("*.json")):
+        ap=read(f)
+        if not isinstance(ap,dict) or ap.get("id")!=f.stem: raise ValueError("approval filename mismatch "+f.name)
+        add(ap,f.name)
+    for f in sorted((root/"approval-batches").glob("*.json")):
+        batch=read(f)
+        if not isinstance(batch,dict) or batch.get("schema")!=1 or not isinstance(batch.get("approvals"),list) or not batch["approvals"]:
+            raise ValueError("invalid approval batch "+f.name)
+        for ap in batch["approvals"]: add(ap,f.name)
+    return records
+
 def build(dest):
     d=library()
+    approvals=approval_records(d)
     if dest.exists(): shutil.rmtree(dest)
     (dest/"media").mkdir(parents=True)
     shutil.copyfile(ROOT/"index.html",dest/"index.html")
@@ -1579,10 +1608,9 @@ def build(dest):
             image_bytes(diagram)
             if not candidate_url:
                 candidate=diagram;candidate_url=rel;candidate_sha=sha(diagram.read_bytes())
-        approval=C/"approvals"/(id+".json")
-        if approval.exists():
+        if id in approvals:
             # Approval binds the specific content ID, semantic prompt and exact bytes.
-            ap=read(approval)
+            ap=approvals[id]
             if ap.get("id")!=id or ap.get("image_key")!=ik or ap.get("approved") is not True: raise ValueError("invalid approval: "+id)
             if ap.get("source")=="candidate":
                 if diagram is not None and ap.get("sha256")==sha(diagram.read_bytes()): src=diagram
@@ -1673,7 +1701,8 @@ def generate_images(d,limit):
     if not key: raise ValueError("OPENAI_API_KEY is not configured; no paid request made")
     n=0;folder=OUT/"images";folder.mkdir(parents=True,exist_ok=True)
     # Prefer a first scene for every uncovered core word, not more senses of get/take.
-    ready_ids={a["id"] for a in d["assets"] if a.get("cue_image") or (C/"approvals"/(a["id"]+".json")).exists()}
+    approvals=approval_records(d)
+    ready_ids={a["id"] for a in d["assets"] if a.get("cue_image") or a["id"] in approvals}
     reviewable_ids=set()
     eligible_ids=set()
     for a in d["assets"]:
@@ -1691,7 +1720,7 @@ def generate_images(d,limit):
         eligible_ids.add(id)
     for a in image_production_order(d,ready_ids,reviewable_ids,eligible_ids):
         if n>=limit: return
-        if a.get("cue_image") or (C/"approvals"/(a["id"]+".json")).exists(): continue
+        if a.get("cue_image") or a["id"] in approvals: continue
         ik=image_key(a);j=folder/(ik+".json");p=folder/(ik+".png")
         if j.exists(): continue # Never automatically repeat an uncertain or completed paid request.
         write(j,{"id":a["id"],"image_key":ik,"status":"submitted_unknown","model":"gpt-image-1.5"})
