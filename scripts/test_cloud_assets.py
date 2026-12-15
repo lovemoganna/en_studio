@@ -64,7 +64,8 @@ for(const [word,rows] of groups){
  const all=flat(E('ww4Works')), images=all.filter(n=>n.tag==='img');
  const posters=[...new Set(rows.filter(a=>a.poster&&D.pictures[a.poster]).map(a=>D.pictures[a.poster]))];
  for(const p of posters)assert(images.filter(i=>i.src===p).length===1,word+': original full work missing or duplicated');
- const sentences=all.filter(n=>n.className==='ww-reference').map(n=>flat(n).filter(x=>typeof x==='string').join('')||n.textContent);
+ const content=n=>typeof n==='string'?n:n.children.length?n.children.map(content).join(''):n.textContent;
+ const sentences=all.filter(n=>n.className==='ww-reference').map(content);
  for(const a of rows)assert(sentences.includes(a.sentence),word+': original sentence changed or absent');
 }
 asset=groups.get('get')[0];renderReading();
