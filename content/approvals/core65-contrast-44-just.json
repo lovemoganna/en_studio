@@ -1,0 +1,10 @@
+{
+  "id": "core65-contrast-44-just",
+  "image_key": "be3ba90da5bb598c812d10110c4f2dac45e38eeabeeccb1cd5080c1c26ff7b3b",
+  "source": "candidate",
+  "sha256": "0965ced780150a70696e7ddadbad304aea897cd335e51377e03c12ad72ccf334",
+  "approved": true,
+  "reviewer": "model-visual-qa",
+  "review_scope": "semantic diagram only; model inspection, not human or learning-effect validation",
+  "review_note": "Only one form is selected from multiple available copies."
+}
