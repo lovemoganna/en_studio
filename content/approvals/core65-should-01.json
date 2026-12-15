@@ -1,0 +1,10 @@
+{
+  "id": "core65-should-01",
+  "image_key": "caeef5d854a01b09a5605adff4930e45b8e7ad4b8fc9b59d9b6ad499768ff264",
+  "source": "candidate",
+  "sha256": "73ae5d79eea1a2e4f933954028f7bcbfc2ae8582736ba0477d390e58cec33abe",
+  "approved": true,
+  "reviewer": "model-visual-qa",
+  "review_scope": "semantic diagram only; model inspection, not human or learning-effect validation",
+  "review_note": "Speech bubble represents advice to compare address and destination before leaving."
+}
