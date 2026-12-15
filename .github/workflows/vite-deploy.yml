@@ -22,7 +22,7 @@ on:
         default: 0
         required: true
   schedule:
-    - cron: '23 4 * * *'
+    - cron: '23 */2 * * *'
 permissions:
   contents: read
 concurrency:
@@ -109,16 +109,43 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
       - name: Generate missing audio and persist each result
+        id: audio
         continue-on-error: true
         env:
-          AUDIO_LIMIT: ${{ github.event_name == 'workflow_dispatch' && inputs.audio_limit || (github.event_name == 'schedule' && 30 || 9) }}
+          AUDIO_LIMIT: ${{ github.event_name == 'workflow_dispatch' && inputs.audio_limit || (github.event_name == 'schedule' && 60 || 30) }}
           VOICE: ${{ inputs.voice || 'en-US-AvaNeural' }}
           EVENT: ${{ github.event_name }}
           MANUAL_LIMIT: ${{ inputs.audio_limit }}
         run: |
-          if [ "$EVENT" = workflow_dispatch ]; then AUDIO_LIMIT="$MANUAL_LIMIT"; fi
+          if [ "$EVENT" = workflow_dispatch ]; then
+            AUDIO_LIMIT="$MANUAL_LIMIT"
+          else
+            # Finish the default voice first, then fill other voices in order.
+            VOICE=$(python - <<'PY'
+          import sys
+          sys.path.insert(0, 'scripts')
+          import cloud_assets as c
+          d = c.library()
+          for v in c.VOICES:
+              missing = False
+              for a in d['assets']:
+                  for role in c.ROLES:
+                      k = c.audio_key(a[role], v)
+                      p = c.OUT / 'audio' / (k + '.mp3')
+                      if not c.checked_audio(p, p.with_suffix('.json'), k):
+                          missing = True
+                          break
+                  if missing: break
+              if missing:
+                  print(v)
+                  break
+          PY
+            )
+            if [ -z "$VOICE" ]; then echo 'All voice resources ready'; exit 0; fi
+          fi
           python scripts/cloud_assets.py audio --voice "$VOICE" --limit "$AUDIO_LIMIT"
       - name: Generate explicitly requested image candidates
+        id: images
         if: github.event_name == 'workflow_dispatch' && github.actor == 'lovemoganna' && inputs.image_limit > 0
         continue-on-error: true
         env:
@@ -127,6 +154,17 @@ jobs:
         run: python scripts/cloud_assets.py images --limit "$IMAGE_LIMIT"
       - name: Build from persistent resources (including this run's successful generation)
         run: python scripts/cloud_assets.py build
+      - name: Report actual resource coverage
+        run: |
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          d=json.load(open('dist/resource-index.json'))
+          print('## Resource coverage')
+          print(f"- Images: {d['images_ready']}/{d['courses']}")
+          print(f"- Audio: {d['audio_ready']}/{d['audio_capacity']}")
+          for v in d['voices']:
+              print(f"- {v}: {sum(r['audio'].get(v,0) for r in d['rows'])}/{d['courses']*3}")
+          PY
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -134,3 +172,6 @@ jobs:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
+      - name: Flag failed production after partial publication
+        if: steps.audio.outcome == 'failure' || steps.images.outcome == 'failure'
+        run: exit 1
