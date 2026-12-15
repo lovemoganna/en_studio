@@ -1,0 +1,12 @@
+{
+  "id": "take-04",
+  "image_key": "904ee352c8327d7518015ac317404c27ffcfbf02982d61f718adeb6ad26c42c1",
+  "source": "candidate",
+  "sha256": "714a6697c651c2ed1eea153c5b6fb6560a89cc7a85032bb7b0d59251ea947a57",
+  "approved": true,
+  "review": {
+    "method": "model visual inspection of locally reproduced revised PNG; exact SHA-256 equals published candidate index",
+    "date": "2026-12-15",
+    "reason": "Seated screen work, pause glyph, walking figure and retained workstation; interruption rather than termination."
+  }
+}

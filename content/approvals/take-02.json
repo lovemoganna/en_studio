@@ -1,0 +1,12 @@
+{
+  "id": "take-02",
+  "image_key": "2d4276930e251ceb7b32037026ab3db4a48e7b774e737e03d71a85fd842a9e12",
+  "source": "candidate",
+  "sha256": "a733ce2ce1a533fc1461c5827896450ec4abce925111a86653120dc2e40e6fc5",
+  "approved": true,
+  "review": {
+    "method": "model visual inspection of locally reproduced revised PNG; exact SHA-256 equals published candidate index",
+    "date": "2026-12-15",
+    "reason": "Passengers inside a bus, destination is airport terminal with aircraft icon."
+  }
+}

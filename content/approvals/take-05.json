@@ -1,0 +1,12 @@
+{
+  "id": "take-05",
+  "image_key": "5427b5ab57538f700bce8bd4e531d9c5a0135b5b1c71f2d23d41578ce92f2257",
+  "source": "candidate",
+  "sha256": "02dbb3cffdfbece423d9c7296f3044f07be1b013552e0909a1965e738197f017",
+  "approved": true,
+  "review": {
+    "method": "model visual inspection of locally reproduced revised PNG; exact SHA-256 equals published candidate index",
+    "date": "2026-12-15",
+    "reason": "Speech bubble proposes application; receiver considers same document; no submission or completion."
+  }
+}
