@@ -1,0 +1,8 @@
+{
+  "key": "28b4a67d861e8889bd0c610c8972d2786259a79f4916a558343916a6871c45ad",
+  "voice": "en-US-AvaNeural",
+  "text_sha256": "6797f78561db48220b92b0bbe083535e2cdebd879db79dfc3f332e0c93c992fd",
+  "audio_sha256": "97465228fff81122dc732f518622cb43afe3a480bd72cc1616cefaffd7d6545b",
+  "duration_seconds": 2.4,
+  "quality": "decoded; human listening pending"
+}
