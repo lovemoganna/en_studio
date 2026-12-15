@@ -141,7 +141,7 @@ ok(learningTarget(rows,new Map(),100).a.id==='text','default order stable');
         d=c.library()
         # Execute the actual renderer with a small DOM harness, not a reimplementation.
         code=src[src.index("function highlight("):src.index("const relationTargets=")]
-        code+=src[src.index("function renderReading()"):src.index("function render(){if(!asset)")]
+        code+=src[src.index("const semanticDepth="):src.index("function render(){if(!asset)")]
         code+=src[src.index("function voiceCoverage("):src.index("function activeVoiceRole(")]
         code+=src[src.index("function latestPracticeAudio("):src.index("function button(label,fn") ]
         harness=r"""
@@ -154,7 +154,7 @@ class Element {
 }
 const nodes=new Map(), E=id=>{if(!nodes.has(id))nodes.set(id,new Element('root'));return nodes.get(id)};
 const document={createElement:t=>new Element(t),createTextNode:t=>t};
-const D=DATA, groups=new Map();for(const a of D.assets){if(!groups.has(a.word))groups.set(a.word,[]);groups.get(a.word).push(a)}
+const D=DATA, byId=new Map(D.assets.map(a=>[a.id,a])), groups=new Map();for(const a of D.assets){if(!groups.has(a.word))groups.set(a.word,[]);groups.get(a.word).push(a)}
 let asset;
 const opt=(select,value,label)=>{const o=document.createElement('option');o.value=value;o.textContent=label;select.append(o)};
 const safeLocal=()=>null, currentVoice=()=> 'Jenny',neuralRoles={Ava:'Ava · US',Jenny:'Jenny · US'};
@@ -175,6 +175,21 @@ for(const [word,rows] of groups){
 }
 asset=groups.get('get')[0];renderReading();
 const getAll=flat(E('ww4Works'));
+assert(semanticDepth.get.groups.length===6&&semanticDepth.take.groups.length===5,'semantic coverage');
+for(const [word,lesson] of Object.entries(semanticDepth)){
+ const ids=lesson.groups.flatMap(g=>g[2]);
+ assert(new Set(ids).size===ids.length,'duplicate reference '+word);
+ assert(ids.every(id=>byId.get(id)?.word===word),'broken semantic reference '+word);
+ assert(lesson.checks.every(q=>q.answer>=0&&q.answer<q.options.length&&new Set(q.options).size===q.options.length),'invalid comprehension check');
+}
+assert(!E('wwSemanticMap').hidden&&!E('wwDepth').hidden,'GET depth unavailable');
+const testRows=[{word:'a',id:'a1'},{word:'b',id:'b1'},{word:'c',id:'c1'}];
+const ready=a=>a.word!=='b';
+assert(nextIllustratedWord(testRows,'a',ready).id==='c1','skip incomplete reading group');
+assert(nextIllustratedWord(testRows,'c',ready).id==='a1','cycle illustrated groups');
+assert(nextIllustratedWord(testRows,'b',ready).id==='a1','leave text-only group');
+assert(nextIllustratedWord(testRows,'a',a=>a.word==='a')===null,'no other group');
+assert(nextIllustratedWord(testRows,'a',()=>false)===null,'no resources');
 assert(getAll.some(i=>i.tag==='a'&&i.href===D.pictures['get_three_everyday_meanings.png']),'GET complete original link missing');
 const first=flat(getAll.find(n=>n.id==='ww-read-poster-get-01'));
 assert(first.some(n=>n.textContent==='▶ Ava 朗读')&&first.some(n=>n.textContent==='0.75× 慢读')&&first.some(n=>n.textContent?.includes('Jenny 尚未发布')),'explicit alternate voice missing');
@@ -229,6 +244,34 @@ assert(flat(E('ww4Works')).find(n=>n.id==='ww-read-poster-get-02')['aria-current
                         self.assertTrue(first.locator("img").is_visible())
                         self.assertGreaterEqual(first.locator("img").evaluate("(e)=>e.getBoundingClientRect().width"),180)
                         page.screenshot(path=str(out/f"immersion-{width}.png"),full_page=True)
+                        semantic=page.locator("#wwSemanticMap details")
+                        self.assertFalse(semantic.evaluate("(e)=>e.open"))
+                        semantic.locator("summary").click()
+                        self.assertEqual(semantic.locator(".ww-depth-entry").count(),6)
+                        self.assertTrue(semantic.get_by_role("button",name="get someone to do something").is_visible())
+                        semantic.locator("summary").click()
+                        story=page.locator("#wwDepth details").nth(0)
+                        story.locator("summary").click()
+                        self.assertEqual(story.locator(".ww-story-sentence").count(),4)
+                        self.assertIn("audio not yet published",story.inner_text())
+                        story.locator("summary").click()
+                        checks=page.locator("#wwDepth details").nth(1)
+                        checks.locator("summary").click()
+                        first_question=checks.locator(".ww-depth-entry").first
+                        first_question.get_by_role("button",name="The mechanic or another repairer.").click()
+                        self.assertIn("Correct.",first_question.locator(".ww-check-feedback").inner_text())
+                        self.assertTrue(first_question.get_by_role("button").first.is_disabled())
+                        self.assertTrue(page.locator("#ww4Practice").is_hidden())
+                        self.assertEqual(page.locator("#ww4Done").inner_text(),"0")
+                        self.assertTrue(page.evaluate("JSON.parse(localStorage.getItem('ww:reading-check:v1:get'))[0].correct"))
+                        checks.locator("summary").click()
+                        if page.evaluate("()=>new Set(WW4_DATA.assets.filter(a=>a.cue_image&&WW4_DATA.pictures[a.cue_image]&&(a.poster||a.art_status==='approved'||a.art_status==='existing')&&Object.keys(window.WW_AUDIO||{}).some(k=>k.startsWith(a.id+'|sentence|'))).map(a=>a.word)).size>1"):
+                            page.locator("#wwReadNext").click()
+                            page.wait_for_function("document.getElementById('ww4ReadingTitle').textContent!=='GET'&&!document.getElementById('ww4ReadWord').disabled")
+                            self.assertTrue(practice.is_hidden())
+                            page.locator("#ww4ReadWord").select_option("get")
+                            first.wait_for(state="visible")
+                            page.wait_for_function("!document.getElementById('ww4ReadWord').disabled")
                         toggle.click()
                         self.assertTrue(practice.is_visible())
                         self.assertEqual(toggle.get_attribute("aria-expanded"),"true")
