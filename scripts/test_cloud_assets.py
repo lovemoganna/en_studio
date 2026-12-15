@@ -36,7 +36,7 @@ class ContractTests(unittest.TestCase):
     def test_reading_default_and_original_artwork(self):
         import subprocess
         src=(c.ROOT/"index.html").read_text(encoding="utf-8")
-        self.assertIn("let readingMode=true;",src)
+        self.assertIn("let readingMode=true,",src)
         self.assertIn('id="ww4Practice" hidden',src)
         self.assertIn('id="ww4ReadMode" type="button" aria-pressed="true"',src)
         self.assertIn("if(!readingMode&&asset?.id===id",src)
@@ -56,6 +56,9 @@ const nodes=new Map(), E=id=>{if(!nodes.has(id))nodes.set(id,new Element('root')
 const document={createElement:t=>new Element(t),createTextNode:t=>t};
 const D=DATA, groups=new Map();for(const a of D.assets){if(!groups.has(a.word))groups.set(a.word,[]);groups.get(a.word).push(a)}
 let readingMode=true,asset;
+const opt=(select,value,label)=>{const o=document.createElement('option');o.value=value;o.textContent=label;select.append(o)};
+const safeLocal=()=>null, currentVoice=()=> 'Jenny',neuralRoles={Ava:'Ava · US',Jenny:'Jenny · US'};
+const voiceURL=(id,role,v)=>id==='poster-get-01'&&v==='Ava'?'media/audio/test.mp3':'';
 function flat(n){return [n,...(n.children||[]).flatMap(flat)]}
 function assert(ok,msg){if(!ok)throw Error(msg)}
 for(const [word,rows] of groups){
@@ -63,20 +66,77 @@ for(const [word,rows] of groups){
  assert(!E('ww4Reading').hidden&&E('ww4Practice').hidden,word+': reading must be default');
  const all=flat(E('ww4Works')), images=all.filter(n=>n.tag==='img');
  const posters=[...new Set(rows.filter(a=>a.poster&&D.pictures[a.poster]).map(a=>D.pictures[a.poster]))];
- for(const p of posters)assert(images.filter(i=>i.src===p).length===1,word+': original full work missing or duplicated');
+ for(const p of posters)assert(all.filter(i=>i.tag==='a'&&i.href===p).length===1,word+': original full work link missing or duplicated');
+ assert(!images.some(i=>posters.includes(i.src)),word+': full poster must not be the reading body');
+ for(const a of rows.filter(a=>a.poster&&a.cue_image&&D.pictures[a.cue_image])){const card=all.find(n=>n.id==='ww-read-'+a.id);assert(card&&flat(card).some(n=>n.tag==='img'&&n.src===D.pictures[a.cue_image]),a.id+': semantic illustration missing');}
  const content=n=>typeof n==='string'?n:n.children.length?n.children.map(content).join(''):n.textContent;
  const sentences=all.filter(n=>n.className==='ww-reference').map(content);
  for(const a of rows)assert(sentences.includes(a.sentence),word+': original sentence changed or absent');
 }
 asset=groups.get('get')[0];renderReading();
-const getImages=flat(E('ww4Works')).filter(n=>n.tag==='img');
-assert(getImages.some(i=>i.src===D.pictures['get_three_everyday_meanings.png']),'GET complete original missing');
+const getAll=flat(E('ww4Works'));
+assert(getAll.some(i=>i.tag==='a'&&i.href===D.pictures['get_three_everyday_meanings.png']),'GET complete original link missing');
+const first=flat(getAll.find(n=>n.id==='ww-read-poster-get-01'));
+assert(first.some(n=>n.textContent==='▶ Ava 朗读')&&first.some(n=>n.textContent==='0.75× 慢读')&&first.some(n=>n.textContent?.includes('Jenny 尚未发布')),'explicit alternate voice missing');
+const second=flat(getAll.find(n=>n.id==='ww-read-poster-get-02'));
+assert(second.some(n=>n.textContent==='原句语音尚未发布。')&&!second.some(n=>n.textContent==='▶ 朗读'),'missing audio must not be advertised');
+assert(E('ww4Works')['data-size']==='normal','reading font default');
 readingMode=false;renderReading();assert(E('ww4Reading').hidden&&!E('ww4Practice').hidden,'practice toggle failed');
 """
         js="const DATA="+json.dumps(d,ensure_ascii=True)+";\n"+code+"\n"+harness
         with tempfile.TemporaryDirectory() as t:
             p=Path(t)/"reading.js";p.write_text(js,encoding="utf-8")
             subprocess.run(["node",str(p)],check=True)
+    @unittest.skipUnless(__import__("os").environ.get("WW_BROWSER_TEST")=="1","browser QA only")
+    def test_browser_reading_layout(self):
+        from functools import partial
+        from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
+        from threading import Thread
+        from playwright.sync_api import sync_playwright
+        with tempfile.TemporaryDirectory() as t:
+            dest=Path(t)/"dist";c.build(dest)
+            server=ThreadingHTTPServer(("127.0.0.1",0),partial(SimpleHTTPRequestHandler,directory=str(dest)))
+            thread=Thread(target=server.serve_forever,daemon=True);thread.start()
+            try:
+                with sync_playwright() as p:
+                    browser=p.chromium.launch(headless=True,args=["--no-sandbox"])
+                    out=c.ROOT/"reading-qa";out.mkdir(exist_ok=True)
+                    for width,height in [(1280,900),(390,844)]:
+                        page=browser.new_page(viewport={"width":width,"height":height})
+                        page.goto(f"http://127.0.0.1:{server.server_port}/",wait_until="domcontentloaded")
+                        first=page.locator("#ww-read-poster-get-01")
+                        first.wait_for(state="visible",timeout=30000)
+                        self.assertTrue(page.locator("#ww4Practice").is_hidden())
+                        self.assertEqual(page.locator("#ww4ReadingTitle").inner_text(),"GET")
+                        rows=page.locator("#ww4Works article:visible")
+                        self.assertEqual(rows.count(),3)
+                        for i in range(3):
+                            row=rows.nth(i);text=row.locator(".ww-reference")
+                            self.assertGreaterEqual(float(text.evaluate("(e)=>parseFloat(getComputedStyle(e).fontSize)")),19)
+                            img=row.locator("img");img.scroll_into_view_if_needed();img.evaluate("(e)=>e.decode()")
+                            self.assertTrue(img.evaluate("(e)=>e.complete&&e.naturalWidth>0"))
+                            self.assertLessEqual(text.evaluate("(e)=>e.scrollWidth-e.clientWidth"),1)
+                            self.assertTrue(row.get_by_role("button",name="练这句").is_visible())
+                        self.assertLessEqual(page.locator("#ww4Works").evaluate("(e)=>e.scrollWidth-e.clientWidth"),1)
+                        page.locator("#ww4ReadSize").select_option("xlarge")
+                        self.assertEqual(first.locator(".ww-reference").evaluate("(e)=>parseFloat(getComputedStyle(e).fontSize)"),30)
+                        page.locator("#ww4ReadSize").select_option("normal")
+                        page.evaluate("window.scrollTo(0,0)")
+                        page.screenshot(path=str(out/f"get-{width}.png"),full_page=True)
+                        page.locator("#ww4ReadWord").select_option("take")
+                        page.locator("#ww-read-art-take-1").wait_for(state="visible")
+                        self.assertEqual(page.locator("#ww4ReadingTitle").inner_text(),"TAKE")
+                        page.locator("#ww4ReadWord").select_option("get")
+                        first.wait_for(state="visible")
+                        page.wait_for_function("!document.getElementById('ww4ReadWord').disabled")
+                        first.get_by_role("button",name="练这句").click()
+                        page.locator("#ww4Practice").wait_for(state="visible")
+                        page.locator("#ww4ReadMode").click()
+                        first.wait_for(state="visible")
+                        page.close()
+                    browser.close()
+            finally:
+                server.shutdown();server.server_close();thread.join(timeout=5)
     def test_no_paid_default(self):
         c.generate_images({},0)
     def test_build(self):
