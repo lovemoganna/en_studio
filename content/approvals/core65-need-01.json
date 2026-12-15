@@ -1,0 +1,10 @@
+{
+  "id": "core65-need-01",
+  "image_key": "5beb7ee8d5216ff668baa7e10df07279bd09c62b2321ba4e12a8c9763e79908b",
+  "source": "candidate",
+  "sha256": "75ce85958c5001b2aaf9022947bfd708df11df5d2b13d9d2654d046117e451bb",
+  "approved": true,
+  "reviewer": "model-visual-qa",
+  "review_scope": "semantic diagram only; model inspection, not human or learning-effect validation",
+  "review_note": "Person struggles with box at staircase; question symbol signals a request, not help already received."
+}
