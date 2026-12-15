@@ -150,14 +150,12 @@ jobs:
           d = c.library()
           for v in c.VOICES[:1]:
               missing = False
-              for a in d['assets']:
-                  for role in c.ROLES:
-                      k = c.audio_key(a[role], v)
-                      p = c.OUT / 'audio' / (k + '.mp3')
-                      if not c.checked_audio(p, p.with_suffix('.json'), k):
-                          missing = True
-                          break
-                  if missing: break
+              for _, _, passage in c.audio_tasks(d):
+                  k = c.audio_key(passage, v)
+                  p = c.OUT / 'audio' / (k + '.mp3')
+                  if not c.checked_audio(p, p.with_suffix('.json'), k):
+                      missing = True
+                      break
               if missing:
                   print(v)
                   break
