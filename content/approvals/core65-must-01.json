@@ -1,0 +1,10 @@
+{
+  "id": "core65-must-01",
+  "image_key": "3a0253f4aab83465415a83321b0f87a62d403c2b0268fd60d4ce8c1ef4d0278e",
+  "source": "candidate",
+  "sha256": "a005390d3fe7d6b475868ce934da2693540c55c2932664c5ac57f7d018e2ff0c",
+  "approved": true,
+  "reviewer": "model-visual-qa",
+  "review_scope": "semantic diagram only; model inspection, not human or learning-effect validation",
+  "review_note": "Time pressure and imminent train departure motivate necessary immediate action; no invented departure time."
+}
