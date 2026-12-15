@@ -1,0 +1,12 @@
+{
+  "id": "get-01",
+  "image_key": "378ac869fc82d9e8df47ce1c2a5f171ff7b1716f53597bcdada14fb5809cba91",
+  "source": "candidate",
+  "sha256": "bac66ca6760c47b5275ef7ce60471bd171e4d734dea3f79350b60d8b5ad590c2",
+  "approved": true,
+  "review": {
+    "method": "model visual inspection of locally reproduced original PNG; exact SHA-256 equals published candidate index",
+    "date": "2026-12-15",
+    "reason": "Company to applicant, message and direction explicit."
+  }
+}
