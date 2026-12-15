@@ -1,0 +1,10 @@
+{
+  "id": "core65-contrast-26-over",
+  "image_key": "98bc76bceb0b6a7690abdebe9c1a11687e7abc5e318fa8c47e99c9a313cff1ad",
+  "source": "candidate",
+  "sha256": "1c1eecc063035bdbf57411066c3d32a9b91f9eb23dd0df2031ec20e9458e58c2",
+  "approved": true,
+  "reviewer": "model-visual-qa",
+  "review_scope": "semantic diagram only; model inspection, not human or learning-effect validation",
+  "review_note": "Feet meet the bridge deck above water; arrow marks movement to the opposite side."
+}
