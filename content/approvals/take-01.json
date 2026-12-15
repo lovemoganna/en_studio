@@ -1,0 +1,12 @@
+{
+  "id": "take-01",
+  "image_key": "3bf0aa5ba28f5d894e885e520974c7963028032029afe32489df04e8841ed7ae",
+  "source": "candidate",
+  "sha256": "8211cbbfdcdb748acec8fd6d166df4ebcb4699e70e48acd4e960cdfde6ee58d5",
+  "approved": true,
+  "review": {
+    "method": "model visual inspection of locally reproduced original PNG; exact SHA-256 equals published candidate index",
+    "date": "2026-12-15",
+    "reason": "The carried water bottle remains with the same traveller along the path."
+  }
+}
