@@ -86,6 +86,8 @@ DIAGRAM_KEYS.update({"core65-contrast-09-let":"1dec36ace9742f2137b9d35f6d86727c5
 
 DIAGRAM_KEYS.update({"core65-tell-01":"e8d2ca7e0659ebd47aa7a35ad6653ce7bc92dfeebf758622bd68d3c7e5ffacb3","core65-ask-01":"49aacd66b29ab65a2a3821e85546d6e60baecee76efa4e95f51b3023dc7192e9","core65-contrast-28-for":"c13ad0f5248b307619770f4b9fd3d6de3e27e09c8d090a76217a52a0cf71e64b","core65-like-01":"8fe7113ee9e54aa15277ed6c0a4111cf52de94e4dc7e10fb43b1cb981f9f0cf8","core65-contrast-17-look":"53b1b689187938a4faebb9693eb32044bbe74cbcc24778d638474312b2fb0b76","core65-if-01":"4f181fd04731e61f966aca7b2ac36fe375711317c752e9eadda28b9bd263465c"})
 
+DIAGRAM_KEYS.update({"core65-want-01":"85321bf1cc39fa7a84b3d0cca158b3ef671c7b0f2bb4a1f2e7d04160fa7e7fdc","core65-say-01":"3b6b0925ff142b82f9d988e2bb17066e314e43a7756eb048b65cda5d7c4d0ae6","core65-talk-01":"78d56f8e441de4c9213b8cd43fd85c8b87d47bb205add8c42d2993f3f99b012d","core65-call-01":"cf105ddbe65e1f6cd7c69603e3b2aa66a4f9e7dd4c6fbe7a14d743b562838327","core65-but-01":"0a2454c3d8946d03e7b6b39b097c69e113b1cf61189ccd51b6f62852c9670c6c","core65-so-01":"26f6c94d1b14acb30da0f35c26979b1c41d1b6a726c7ff63b646a0251c1854a8","core65-contrast-34-while":"7b893a674143a0ece0a037b4b2937324539efd79194c34ca1c9a242bd10a0343","core65-contrast-36-until":"c32486a17e3015c276d2741106e878e0c18a66c0d0c4ed313450e1bb562df628"})
+
 def render_diagram(id, key, path):
     if DIAGRAM_KEYS.get(id)!=key: return False
     from PIL import Image, ImageDraw
@@ -622,6 +624,89 @@ def render_diagram(id, key, path):
         d.polygon([(375,154),(478,85),(581,154)],fill=PALE,outline=INK);box(389,154,178,160,'white',INK)
         circle(478,199,19);line([(478,219),(478,253),(456,290)]);line([(478,253),(500,290)])
         line([(454,235),(478,225),(502,235)]);line([(410,290),(546,290)],GRAY,3)
+    elif id=="core65-want-01":
+        # Current intention to leave before anticipated congestion, not a completed departure.
+        person(116,233);box(151,246,61,52,PALE);line([(167,246),(167,235),(196,235),(196,246)],INK,3)
+        box(55,60,240,102,'white',BLUE);line([(106,162),(117,166),(138,162)],BLUE,3)
+        for x in (78,143,208):
+            box(x,96,43,26,PALE);circle(x+9,123,5);circle(x+34,123,5)
+        line([(70,137),(276,137)],GRAY,3)
+        box(389,116,113,184,PALE);box(405,132,80,168,'white',INK);circle(470,222,4,BLUE,BLUE)
+        arrow(235,267,376,267);line([(42,300),(591,300)],GRAY,3)
+    elif id=="core65-say-01":
+        # The speech content is a shop closing at six; no time of day asserted.
+        person(121,241);person(526,241)
+        box(185,52,270,148,'white',BLUE);line([(206,200),(159,221),(248,200)],BLUE,3)
+        box(208,104,104,74,PALE);box(246,132,28,46,'white',INK)
+        line([(204,104),(218,81),(302,81),(316,104)],INK,4)
+        for x in (218,240,262,284,306):line([(x,84),(x-6,103)],GRAY,3)
+        circle(382,119,39,'white',INK);line([(382,119),(382,85)],INK,4);line([(382,119),(382,141)],BLUE,6);circle(382,119,4,BLUE,BLUE)
+        box(249,151,16,14,PALE,INK);d.arc((252,141,263,154),180,360,fill=INK,width=3)
+        line([(60,308),(587,308)],GRAY,3)
+    elif id=="core65-talk-01":
+        # Lunch precedes a proposed conversation; a question does not imply agreement.
+        box(35,129,155,132,PALE);circle(111,195,37,'white',INK);circle(111,195,24,'white',GRAY)
+        line([(58,158),(58,232)],INK,4);line([(165,158),(165,232)],INK,4)
+        arrow(203,195,267,195)
+        person(330,249);person(541,249)
+        box(347,75,157,82,'white',BLUE);line([(362,157),(340,178),(393,157)],BLUE,3)
+        d.arc((408,88,442,122),180,480,fill=BLUE,width=4);line([(425,119),(425,130)],BLUE,3);circle(425,140,3,BLUE,BLUE)
+        line([(275,316),(599,316)],GRAY,3)
+    elif id=="core65-call-01":
+        # Meeting and incoming call; later return call is intended, not completed.
+        box(37,110,204,157,PALE);box(77,168,123,61,'white',GRAY)
+        for x in (104,169):circle(x,141,14,'white',INK)
+        box(214,187,40,65,'white',INK);box(221,196,26,43,PALE,GRAY)
+        for x in (202,265):d.arc((x-9,196,x+9,232),270,90,fill=BLUE,width=3)
+        arrow(268,267,363,267)
+        circle(320,134,47,'white',INK)
+        for j in range(12):
+            from math import sin,cos,pi
+            a=j*pi/6;line([(320+37*sin(a),134-37*cos(a)),(320+43*sin(a),134-43*cos(a))],GRAY,3)
+        d.arc((283,97,357,171),270,330,fill=BLUE,width=6)
+        box(386,84,204,235,'white',BLUE);line([(400,84),(378,67),(438,84)],BLUE,3)
+        person(453,231);box(479,170,38,61,PALE,INK);line([(477,211),(460,202)],INK,4)
+        d.arc((527,155,571,199),100,280,fill=BLUE,width=4);arrow(557,196,542,205)
+    elif id=="core65-but-01":
+        # Desired ticket contrasted with unaffordable cost; no numerical price implied.
+        person(119,243);box(50,47,149,79,'white',BLUE);line([(100,126),(119,174),(143,126)],BLUE,3)
+        box(76,68,98,38,PALE,INK);line([(99,68),(99,106)],GRAY,3)
+        arrow(164,248,267,248)
+        circle(320,248,25,'#FFF1EE','#B54C3D');line([(306,234),(334,262)],'#B54C3D',5)
+        box(390,97,193,205,PALE);box(410,120,151,49,'white',INK);line([(437,120),(437,169)],GRAY,3)
+        for x in (434,468,502,536):
+            circle(x,205,12,PALE,BLUE);line([(x,198),(x,212)],BLUE,2)
+        box(435,251,99,35,'white',INK);circle(450,268,9,PALE,BLUE)
+        line([(450,262),(450,274)],BLUE,2);line([(421,237),(551,237)],GRAY,3)
+        line([(37,310),(603,310)],GRAY,3)
+    elif id=="core65-so-01":
+        # Closed restaurant leads to customers leaving, without suggesting a new destination.
+        box(43,104,234,186,PALE);line([(37,104),(57,70),(263,70),(283,104)],INK,4)
+        box(74,133,76,75,'white',GRAY);circle(112,170,24,'white',INK)
+        line([(84,144),(84,193)],GRAY,3);line([(139,144),(139,193)],GRAY,3)
+        box(174,146,70,144,'white',INK);line([(181,152),(237,284)],GRAY,3);line([(237,152),(181,284)],GRAY,3)
+        box(194,211,30,26,PALE,INK);d.arc((199,194,219,218),180,360,fill=INK,width=4)
+        arrow(291,260,390,260);person(451,223);person(552,223)
+        line([(31,290),(607,290)],GRAY,3)
+    elif id=="core65-contrast-34-while":
+        # Opposing groups respond to the same plan, rather than different proposals.
+        box(258,120,124,143,PALE);box(273,136,94,109,'white',GRAY)
+        for y in (156,180,204,228):line([(285,y),(350,y)],GRAY,3)
+        for x in (88,180,460,552):person(x,242)
+        circle(134,98,30,'white','#4C8D6B');line([(119,98),(129,109),(150,85)],'#4C8D6B',6)
+        circle(506,98,30,'white','#B54C3D');line([(493,85),(519,111)],'#B54C3D',6);line([(519,85),(493,111)],'#B54C3D',6)
+        line([(228,195),(258,195)],BLUE,3);line([(382,195),(412,195)],BLUE,3)
+        line([(32,309),(608,309)],GRAY,3)
+    elif id=="core65-contrast-36-until":
+        # Stay indoors throughout rain; stopping rain is the endpoint, no departure asserted.
+        for x in (45,365):
+            d.polygon([(x,160),(x+115,95),(x+230,160)],fill=PALE,outline=INK);box(x+12,160,206,142,'white',INK)
+            person(x+76,220);person(x+154,220);line([(x+30,287),(x+200,287)],GRAY,3)
+        for x in (44,92,140,188,236):line([(x,65),(x-9,88)],BLUE,4)
+        # Clear precipitation, not an assertion of sunshine.
+        for x in (47,262):line([(x,181),(x-8,202)],BLUE,3)
+        line([(160,330),(480,330)],BLUE,5);circle(160,330,5,BLUE,BLUE);circle(480,330,7,'white',BLUE)
+        line([(480,308),(480,350)],GRAY,3)
     else:
         return False
     path.parent.mkdir(parents=True,exist_ok=True); im.save(path,format='PNG',compress_level=9)
