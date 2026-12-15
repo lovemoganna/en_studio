@@ -77,7 +77,7 @@ asset=groups.get('get')[0];renderReading();
 const getAll=flat(E('ww4Works'));
 assert(getAll.some(i=>i.tag==='a'&&i.href===D.pictures['get_three_everyday_meanings.png']),'GET complete original link missing');
 const first=flat(getAll.find(n=>n.id==='ww-read-poster-get-01'));
-assert(first.some(n=>n.textContent==='▶ Ava 朗读')&&first.some(n=>n.textContent==='0.75× 慢读')&&first.some(n=>n.textContent.includes('Jenny 尚未发布')),'explicit alternate voice missing');
+assert(first.some(n=>n.textContent==='▶ Ava 朗读')&&first.some(n=>n.textContent==='0.75× 慢读')&&first.some(n=>n.textContent?.includes('Jenny 尚未发布')),'explicit alternate voice missing');
 const second=flat(getAll.find(n=>n.id==='ww-read-poster-get-02'));
 assert(second.some(n=>n.textContent==='原句语音尚未发布。')&&!second.some(n=>n.textContent==='▶ 朗读'),'missing audio must not be advertised');
 assert(E('ww4Works')['data-size']==='normal','reading font default');
@@ -87,6 +87,53 @@ readingMode=false;renderReading();assert(E('ww4Reading').hidden&&!E('ww4Practice
         with tempfile.TemporaryDirectory() as t:
             p=Path(t)/"reading.js";p.write_text(js,encoding="utf-8")
             subprocess.run(["node",str(p)],check=True)
+    @unittest.skipUnless(__import__("os").environ.get("WW_BROWSER_TEST")=="1","browser QA only")
+    def test_browser_reading_layout(self):
+        from functools import partial
+        from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
+        from threading import Thread
+        from playwright.sync_api import sync_playwright
+        with tempfile.TemporaryDirectory() as t:
+            dest=Path(t)/"dist";c.build(dest)
+            server=ThreadingHTTPServer(("127.0.0.1",0),partial(SimpleHTTPRequestHandler,directory=str(dest)))
+            thread=Thread(target=server.serve_forever,daemon=True);thread.start()
+            try:
+                with sync_playwright() as p:
+                    browser=p.chromium.launch(headless=True,args=["--no-sandbox"])
+                    out=c.ROOT/"reading-qa";out.mkdir(exist_ok=True)
+                    for width,height in [(1280,900),(390,844)]:
+                        page=browser.new_page(viewport={"width":width,"height":height})
+                        page.goto(f"http://127.0.0.1:{server.server_port}/",wait_until="domcontentloaded")
+                        first=page.locator("#ww-read-poster-get-01")
+                        first.wait_for(state="visible",timeout=30000)
+                        self.assertTrue(page.locator("#ww4Practice").is_hidden())
+                        self.assertEqual(page.locator("#ww4ReadingTitle").inner_text(),"GET")
+                        rows=page.locator("#ww4Works article:visible")
+                        self.assertEqual(rows.count(),3)
+                        for i in range(3):
+                            row=rows.nth(i);text=row.locator(".ww-reference")
+                            self.assertGreaterEqual(float(text.evaluate("(e)=>parseFloat(getComputedStyle(e).fontSize)")),19)
+                            self.assertTrue(row.locator("img").evaluate("(e)=>e.complete&&e.naturalWidth>0"))
+                            self.assertLessEqual(text.evaluate("(e)=>e.scrollWidth-e.clientWidth"),1)
+                            self.assertTrue(row.get_by_role("button",name="练这句").is_visible())
+                        self.assertLessEqual(page.locator("#ww4Works").evaluate("(e)=>e.scrollWidth-e.clientWidth"),1)
+                        page.locator("#ww4ReadSize").select_option("xlarge")
+                        self.assertEqual(first.locator(".ww-reference").evaluate("(e)=>parseFloat(getComputedStyle(e).fontSize)"),30)
+                        page.locator("#ww4ReadSize").select_option("normal")
+                        page.screenshot(path=str(out/f"get-{width}.png"),full_page=True)
+                        page.locator("#ww4ReadWord").select_option("take")
+                        page.locator("#ww-read-art-take-1").wait_for(state="visible")
+                        self.assertEqual(page.locator("#ww4ReadingTitle").inner_text(),"TAKE")
+                        page.locator("#ww4ReadWord").select_option("get")
+                        first.wait_for(state="visible")
+                        first.get_by_role("button",name="练这句").click()
+                        page.locator("#ww4Practice").wait_for(state="visible")
+                        page.locator("#ww4ReadMode").click()
+                        first.wait_for(state="visible")
+                        page.close()
+                    browser.close()
+            finally:
+                server.shutdown();server.server_close();thread.join(timeout=5)
     def test_no_paid_default(self):
         c.generate_images({},0)
     def test_build(self):
