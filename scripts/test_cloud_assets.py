@@ -139,6 +139,43 @@ ok(learningTarget(rows,new Map(),100).a.id==='text','default order stable');
         with tempfile.TemporaryDirectory() as t:
             p=Path(t)/"readiness.js";p.write_text(js,encoding="utf-8")
             subprocess.run(["node",str(p)],check=True)
+    def test_batch_approval_records(self):
+        d=c.library()
+        choices=[a for a in d["assets"] if a["id"] in c.BATCH_RECIPES]
+        self.assertEqual(len(choices),72)
+        with tempfile.TemporaryDirectory() as t:
+            root=Path(t)
+            a,b=choices[:2]
+            def rec(a):
+                return {"id":a["id"],"image_key":c.image_key(a),"source":"candidate","sha256":"a"*64,"approved":True}
+            single=root/"approvals"/(a["id"]+".json")
+            batch=root/"approval-batches"/"checked.json"
+            c.write(single,rec(a))
+            c.write(batch,{"schema":1,"approvals":[rec(b)]})
+            self.assertEqual(c.approval_records(d,root),{a["id"]:rec(a),b["id"]:rec(b)})
+            for bad in ([rec(a)],[rec(b),rec(b)],[dict(rec(b),approved=False)],[dict(rec(b),sha256="invalid")],[dict(rec(b),image_key="wrong")],[dict(rec(b),id="unknown-id")],[dict(rec(b),source="unknown")],[]):
+                c.write(batch,{"schema":1,"approvals":bad})
+                with self.assertRaises(ValueError):
+                    c.approval_records(d,root)
+            c.write(batch,{"schema":2,"approvals":[rec(b)]})
+            with self.assertRaises(ValueError):
+                c.approval_records(d,root)
+    def test_remaining_candidates_have_unique_renders(self):
+        d=c.library()
+        ids={a["id"] for a in d["assets"]}
+        self.assertEqual(len(c.BATCH_RECIPES),72)
+        self.assertTrue(set(c.BATCH_RECIPES)<=ids)
+        digests=set()
+        from PIL import Image
+        with tempfile.TemporaryDirectory() as t:
+            for id in c.BATCH_RECIPES:
+                file=Path(t)/(id+".png")
+                self.assertTrue(c.render_diagram(id,c.DIAGRAM_KEYS[id],file))
+                with Image.open(file) as im:
+                    self.assertEqual(im.size,(640,400))
+                    self.assertNotEqual(im.getextrema(),((255,255),(255,255),(255,255)))
+                digests.add(c.sha(file.read_bytes()))
+        self.assertEqual(len(digests),72)
     def test_invalid_cache(self):
         with tempfile.TemporaryDirectory() as t:
             p=Path(t)/"x.mp3";m=p.with_suffix(".json");p.write_bytes(b"fake")
@@ -543,11 +580,24 @@ assert(flat(E('ww4Works')).find(n=>n.id==='ww-read-poster-get-02')['aria-current
                             approval=page.locator("#pending .item").filter(has_text=candidate["id"]+" ·").get_by_role("button",name="下载此图验收记录")
                             page.wait_for_function("()=>[...document.querySelectorAll('#pending button')].some(b=>!b.disabled)")
                             self.assertTrue(approval.is_enabled())
+                            checkbox=page.locator("#pending .item").filter(has_text=candidate["id"]+" ·").get_by_role("checkbox")
+                            checkbox.wait_for(state="visible")
+                            page.wait_for_function("()=>[...document.querySelectorAll('#pending input[type=checkbox]')].some(b=>!b.disabled)")
+                            checkbox.check()
+                            self.assertTrue(page.locator("#batchExport").is_enabled())
+                            self.assertIn("1 张",page.locator("#batchCount").inner_text())
+                            page.once("dialog",lambda dialog:dialog.accept())
+                            with page.expect_download() as download:
+                                page.locator("#batchExport").click()
+                            exported=c.read(Path(download.value.path()))
+                            self.assertEqual(exported,{"schema":1,"approvals":[{"id":candidate["id"],"image_key":candidate["image_key"],"source":"candidate","sha256":candidate["sha256"],"approved":True}]})
                             pattern="**/"+candidate["candidate"]
                             page.route(pattern,lambda route:route.fulfill(status=200,content_type="image/png",body=b"invalid image bytes"))
                             page.locator("#reload").click()
                             page.wait_for_function("()=>document.querySelector('#pending').textContent.includes('图片哈希不一致')")
                             self.assertTrue(approval.is_disabled())
+                            page.wait_for_function("document.getElementById('batchExport').disabled")
+                            self.assertTrue(checkbox.is_disabled())
                             page.unroute(pattern)
                             page.locator("#find").fill("")
                         for mode,count in [("ready",idx["readiness"]["illustrated_all_roles"]),("image",idx["courses"]-idx["images_ready"]),("audio",idx["courses"]-idx["readiness"]["all_roles"])]:
@@ -644,8 +694,9 @@ for(const voice of Object.keys(neuralRoles)){
             self.assertTrue((dest/"audio-index.js").is_file())
             self.assertTrue((dest/"resources.html").is_file())
             tasks={a["id"]:a for a in idx["image_tasks"]}
+            approved=c.approval_records(c.library())
             for id,k in c.DIAGRAM_KEYS.items():
-                if (c.C/"approvals"/(id+".json")).exists() or (c.OUT/"images"/(k+".json")).exists(): continue
+                if id in approved or (c.OUT/"images"/(k+".json")).exists(): continue
                 a=tasks[id]
                 self.assertEqual(a["status"],"candidate")
                 self.assertTrue(a["candidate"].endswith("-diagram.png"))
