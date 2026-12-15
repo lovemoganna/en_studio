@@ -175,10 +175,14 @@ assert(flat(E('ww4Works')).find(n=>n.id==='ww-read-poster-get-02')['aria-current
                         page.locator("#ww4AllCategories").click()
                         self.assertEqual(page.locator("#ww4Catalog button:disabled").count(),0)
                         planned=page.locator("#ww4Planned")
-                        self.assertTrue(planned.is_visible())
+                        expected_pending=page.evaluate("()=>WW4_DATA.index.filter(x=>!WW4_DATA.assets.some(a=>a.word===x.word)).length")
+                        self.assertEqual(planned.is_visible(),expected_pending>0)
                         self.assertFalse(planned.evaluate("(e)=>e.open"))
-                        planned.locator("summary").click()
-                        self.assertGreater(page.locator("#ww4PlannedWords button:disabled").count(),0)
+                        if expected_pending:
+                            planned.locator("summary").click()
+                            self.assertEqual(page.locator("#ww4PlannedWords button:disabled").count(),expected_pending)
+                        else:
+                            self.assertEqual(page.locator("#ww4PlannedWords button").count(),0)
                         page.locator("#ww4Catalog button[data-word='get']").click()
                         page.wait_for_function("!document.getElementById('ww4CategoryDetails').open&&!document.getElementById('ww4Asset').disabled")
                         self.assertTrue(first.is_visible())
