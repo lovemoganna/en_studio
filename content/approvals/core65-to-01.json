@@ -1,0 +1,10 @@
+{
+  "id": "core65-to-01",
+  "image_key": "7ea86ece2658bac3e3a49d3baa87289ceb312bfe45d23c44d72943ad178697c6",
+  "source": "candidate",
+  "sha256": "97e34b380537d0bcb25b4fc504c020673d78abb90c8b429732f1945092116d7f",
+  "approved": true,
+  "reviewer": "model-visual-qa",
+  "review_scope": "semantic diagram only; model inspection, not human or learning-effect validation",
+  "review_note": "Both people reach toward the same receipt; arrow distinguishes sender and recipient."
+}
