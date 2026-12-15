@@ -90,8 +90,639 @@ DIAGRAM_KEYS.update({"core65-want-01":"85321bf1cc39fa7a84b3d0cca158b3ef671c7b0f2
 
 DIAGRAM_KEYS.update({"core65-think-01":"9373985ce0c406475e3516fab4dc64995cce4986dc8096d47e4e4d1931d6063e","core65-contrast-14-mean":"abdb4a4c983dd2463d8ca17750c4523b0225094f464610996f24b5be4fbd2e2e","core65-believe-01":"73fceebd2c5a14dd616b568553d6a44021fa7e8f0f4e516eca8f4b862bc81a9c","core65-contrast-22-on":"7d4ba130642e12058078670e3aecb3562c1728dc9b1c2187cb161f7b78d17329","core65-contrast-35-since":"3516477dac1b5185b23f3643c393e1bc10691bcea34415e255986feca11e7245","core65-whether-01":"0127dbbab73fc5a8557dd31b0959d12b8010ce0531e70261b7f2fb9945f500d5","core65-contrast-38-can":"9497bc58e2874d1a49401584b75a06c6943f3a261feaa1ca00f3dc8d065b3733","core65-could-01":"d9afa1404ef873211968a50c98595503d7325a28dbbd4913f6efda67e7fc33c3","core65-contrast-40-will":"2b977a5f1f5eb419131c369f800c87c860fe490e7ca7080d6b6cd287958bdbde","core65-contrast-41-would":"8d9d2b7fd34b4757b54dd95b05dee8e04619a3c31db43ef8b2ec57d783bcd476","core65-should-01":"caeef5d854a01b09a5605adff4930e45b8e7ad4b8fc9b59d9b6ad499768ff264","core65-must-01":"3a0253f4aab83465415a83321b0f87a62d403c2b0268fd60d4ce8c1ef4d0278e","core65-contrast-44-just":"be3ba90da5bb598c812d10110c4f2dac45e38eeabeeccb1cd5080c1c26ff7b3b","core65-still-01":"3950f0f924ed7fe3ba1f091e1ef8c8c9c2c2a50772d8273e4fe1926d839ebaca","core65-contrast-46-even":"10879a35822256b845b244ecdf8518dc870a347fd5f0b3dfefeb59d1c62a0686"})
 
+
+# A compact, deterministic pictogram grammar for the remaining constructions.
+# The recipes specify distinct objects, panels and relations; no text is drawn.
+BATCH_RECIPES = {
+  "core65-contrast-01-get": [
+    "room,bag,scatter",
+    "room,bag,check",
+    "door,people",
+    "sequence"
+  ],
+  "go-01": [
+    "home,person",
+    "train,rails",
+    "office,person",
+    "sequence"
+  ],
+  "go-04": [
+    "people,doc",
+    "person,alert,doc",
+    "people,doc,check",
+    "sequence"
+  ],
+  "go-02": [
+    "office,person,stress",
+    "park,walker",
+    "home,calm",
+    "sequence"
+  ],
+  "go-05": [
+    "calendar,people,check",
+    "booking,doc",
+    "check",
+    "condition"
+  ],
+  "make-02": [
+    "home,home2",
+    "person,question",
+    "home,check",
+    "choice"
+  ],
+  "make-04": [
+    "person,sad",
+    "mail,heart",
+    "person,happy",
+    "sequence"
+  ],
+  "make-05": [
+    "train,delay",
+    "station,people,clock",
+    "train,rails",
+    "sequence"
+  ],
+  "make-03": [
+    "person,book",
+    "book,person,progress",
+    "goal,progress",
+    "sequence"
+  ],
+  "make-01": [
+    "vegetables,pot",
+    "cook,pot",
+    "meal,people",
+    "sequence"
+  ],
+  "do-05": [
+    "person,key",
+    "question,person",
+    "key,home",
+    "question"
+  ],
+  "do-02": [
+    "computer,computer2",
+    "person,magnifier,doc",
+    "question,computer",
+    "sequence"
+  ],
+  "do-04": [
+    "mail,alert,mail",
+    "person,doc,alert",
+    "person,tools",
+    "sequence"
+  ],
+  "do-01": [
+    "office,person",
+    "cart,food",
+    "home,people",
+    "sequence"
+  ],
+  "do-03": [
+    "person,interview",
+    "person,doc,speech",
+    "goal,question",
+    "sequence"
+  ],
+  "have-05": [
+    "person,doc",
+    "doc,check",
+    "people,doc",
+    "sequence"
+  ],
+  "have-01": [
+    "person,bag,key",
+    "bag,key",
+    "home,person",
+    "contain"
+  ],
+  "have-02": [
+    "person,speech",
+    "people,speech",
+    "people,doc",
+    "sequence"
+  ],
+  "have-03": [
+    "person,card,alert",
+    "phone,person",
+    "card,question",
+    "sequence"
+  ],
+  "give-05": [
+    "car,alert",
+    "person,sad,person",
+    "car,person,question",
+    "sequence"
+  ],
+  "give-04": [
+    "person,doc",
+    "speaker,board",
+    "people,question",
+    "sequence"
+  ],
+  "give-01": [
+    "person,key",
+    "key,person",
+    "plant,home",
+    "sequence"
+  ],
+  "give-03": [
+    "person,office",
+    "door,question",
+    "person,doc",
+    "thought"
+  ],
+  "set-04": [
+    "calendar,question",
+    "people,calendar",
+    "calendar,question",
+    "condition"
+  ],
+  "set-05": [
+    "person,phone",
+    "calendar,people",
+    "computer,alert",
+    "question"
+  ],
+  "set-01": [
+    "person,speech",
+    "calendar,speech",
+    "goal",
+    "sequence"
+  ],
+  "set-02": [
+    "coin,calendar",
+    "budget,coin",
+    "bag,train",
+    "sequence"
+  ],
+  "put-01": [
+    "person,doc",
+    "doc,desk",
+    "person,desk",
+    "sequence"
+  ],
+  "put-03": [
+    "person,speech",
+    "doc,complex",
+    "doc,simple",
+    "sequence"
+  ],
+  "put-04": [
+    "calendar,bag",
+    "rain,people,alert",
+    "calendar2,bag",
+    "sequence"
+  ],
+  "put-02": [
+    "calendar,clock",
+    "people,doc,stress",
+    "rocket,question",
+    "sequence"
+  ],
+  "core65-contrast-04-be": [
+    "school",
+    "teacher,board",
+    "people,book",
+    "scene"
+  ],
+  "core65-be-01": [
+    "bag,person",
+    "door,people",
+    "clock7",
+    "scene"
+  ],
+  "core65-contrast-06-come": [
+    "shop,person",
+    "walker",
+    "shop,people",
+    "return"
+  ],
+  "core65-contrast-07-come": [
+    "person,goal",
+    "book,progress",
+    "goal,check",
+    "sequence"
+  ],
+  "core65-let-01": [
+    "plane,station",
+    "person,phone",
+    "mail,person",
+    "sequence"
+  ],
+  "core65-contrast-08-let": [
+    "person,door",
+    "dooropen,person",
+    "people,home",
+    "sequence"
+  ],
+  "core65-try-01": [
+    "lock,alert",
+    "person,computer",
+    "lock,question",
+    "sequence"
+  ],
+  "core65-contrast-10-try": [
+    "doc,moon",
+    "person,doc",
+    "doc,question",
+    "thought"
+  ],
+  "core65-know-01": [
+    "person,doc,check",
+    "person,speech",
+    "person,listen",
+    "scene"
+  ],
+  "core65-contrast-13-think": [
+    "person,doc",
+    "clock,progress",
+    "question",
+    "thought"
+  ],
+  "core65-mean-01": [
+    "person,speech,person",
+    "speech,alert",
+    "person,listen,speech",
+    "sequence"
+  ],
+  "core65-contrast-15-believe": [
+    "person,alert",
+    "person,heart",
+    "person,goal",
+    "sequence"
+  ],
+  "core65-see-01": [
+    "person,receipt",
+    "receipt,coin",
+    "person,check",
+    "sequence"
+  ],
+  "core65-look-01": [
+    "person,bag",
+    "desk,magnifier",
+    "key,question",
+    "question"
+  ],
+  "core65-contrast-18-find": [
+    "person,stress",
+    "speech,alert",
+    "person,question",
+    "scene"
+  ],
+  "core65-contrast-19-feel": [
+    "meal,person",
+    "walker,moon",
+    "heart",
+    "thought"
+  ],
+  "core65-contrast-20-like": [
+    "person,phone",
+    "table,people",
+    "calendar,question",
+    "question"
+  ],
+  "core65-contrast-21-in": [
+    "calendar,clock",
+    "people,doc",
+    "alert",
+    "condition"
+  ],
+  "core65-on-01": [
+    "calendarMon",
+    "people,table",
+    "calendarMon",
+    "scene"
+  ],
+  "core65-contrast-23-off": [
+    "calendar,office",
+    "calendar2,office,ban",
+    "people,speech",
+    "sequence"
+  ],
+  "core65-contrast-25-down": [
+    "person,speech",
+    "pen,doc",
+    "doc,pin",
+    "sequence"
+  ],
+  "core65-over-01": [
+    "people,doc",
+    "magnifier,doc",
+    "people,table",
+    "sequence"
+  ],
+  "core65-contrast-27-across": [
+    "person,desk",
+    "desk,scatter",
+    "photo,magnifier",
+    "sequence"
+  ],
+  "core65-for-01": [
+    "people,station",
+    "clockHour",
+    "bus,people",
+    "sequence"
+  ],
+  "core65-with-01": [
+    "person,meal",
+    "table,people",
+    "person,meal",
+    "scene"
+  ],
+  "core65-from-01": [
+    "office,person",
+    "mail",
+    "person,happy",
+    "sequence"
+  ],
+  "core65-by-01": [
+    "calendarFri,doc",
+    "doc,mail",
+    "calendarFri,check",
+    "deadline"
+  ],
+  "core65-contrast-33-so": [
+    "doc,complex",
+    "person,stress",
+    "person,question,person",
+    "sequence"
+  ],
+  "core65-while-01": [
+    "station,person",
+    "person,book",
+    "bus,question",
+    "duration"
+  ],
+  "core65-since-01": [
+    "calendarMon,doc",
+    "person,doc",
+    "doc,progress",
+    "duration"
+  ],
+  "core65-until-01": [
+    "person,clock",
+    "clockNoon",
+    "person,door",
+    "deadline"
+  ],
+  "core65-contrast-37-whether": [
+    "charger,phone",
+    "person,question",
+    "battery,question",
+    "choice"
+  ],
+  "core65-can-01": [
+    "meal",
+    "computer,alert",
+    "person,tools,person",
+    "thought"
+  ],
+  "core65-contrast-39-could": [
+    "rain,cloud",
+    "train,clock",
+    "delay,question",
+    "condition"
+  ],
+  "core65-will-01": [
+    "station,people",
+    "clockTen",
+    "train,rails",
+    "thought"
+  ],
+  "core65-would-01": [
+    "person,window",
+    "person,speech",
+    "windowclosed,question",
+    "question"
+  ],
+  "core65-contrast-42-should": [
+    "truck",
+    "home,pin",
+    "truck,question",
+    "thought"
+  ],
+  "core65-contrast-43-must": [
+    "moon,person,computer",
+    "person,doc",
+    "person,tired",
+    "thought"
+  ],
+  "core65-just-01": [
+    "bag,hotel",
+    "person,hotel",
+    "person,phone",
+    "sequence"
+  ],
+  "core65-contrast-45-still": [
+    "rain,people",
+    "rain,walker",
+    "walker",
+    "sequence"
+  ],
+  "core65-even-01": [
+    "doc,check",
+    "doc,progress",
+    "doc,star",
+    "sequence"
+  ]
+}
+DIAGRAM_KEYS.update({"core65-contrast-01-get":"72d3812616a2cf63ddfa0e48773728a69b35b681c057e0c7f0c06b638c51b60a","go-01":"153570e49bb161615be723205037d6161253a5c76159f8775dca126f0a33c397","go-04":"c5d729780dc97ee3841b8e868eb76fc2278088b6e2ec6a2a137d846ac66a904d","go-02":"b6b414e1ec83c7fc1d15347a8b6db815f33dd0b73d41bc99adac19a3ad00ab9d","go-05":"18c7820b284bc4de43faa8d60a58fd07b55b7784ded3b11edb5bb1cd213866f3","make-02":"600e1490697b7f7a8021fedaad3f39370ba5b0247169b06f32f6d3518d76c08a","make-04":"f1f21209289b10642b2f21e3d4d558efd135fe378c54c34cff6d2a82fc8b7e20","make-05":"2dc6918e6818a4f31954daf65ba68932029b78ed3e5a326313b7ae864646f472","make-03":"6d4013fafb982716fdd8cc8cb2001e678cc07f1e06abc68505318ae4a011b4e2","make-01":"f744f10204ab13ba885946e5cdf5561aa8ac9ee1eee8cf82efc07ef8b33618c4","do-05":"02856ae6f82245fa72b1aece34dddc60a29010d517bb5490971947caa7567634","do-02":"4ddf1c8d329155971bfd5ae57a656368bfb8fe381317cb059b35afe5ab696f1a","do-04":"2c3e5b8fb8960054a17ab0622853513ada755cc78c65cc9883980393b8d92dca","do-01":"61cecc66f3bfa5e3ce5117927203ff42b0bc46c4464adf326535acc0d51f4a85","do-03":"eb4e85c311c5c5d72f5e4040bb3d607af2981d698b803029f78070ecb54f3504","have-05":"6b42e0a1ad69cbb726810783168be32665aa0bc8003061c31297daf64cb7b78a","have-01":"44084f7ca63f1fd32c986b8ccc02bf0ef9ec085b57360480893ee3221ebbd35a","have-02":"dd28ccb67a7ac9cc1fbff78a00f440c2fbd1faf824c08f9ff8f05a21534eb603","have-03":"d116c8f7282ec87311253c14375c121051e137257fb4dd8db0451339b361d41e","give-05":"9d96a4040f0bac9f0624825df3ca3a9df03a0117c281bf1f5463ddc7a8ea8958","give-04":"82c30648dbdc15b9bc5cd1b9907aa41770c15f416003c52c372d6deb1c0d5f3d","give-01":"0d0e25ca8fdce0bbbe4dc792b0750ad819d5f7be4e8a216fd4b9af96d3a0684a","give-03":"45957d05f26927b0448acec0165071d0147fc9c89c663cf14082c6f3d9239ce3","set-04":"89f3c6f13c6d46eefb9edc674e699cd2aa1b9d34406363f40e3a4cbb3891937c","set-05":"114b7b26a9f5fe98dbe4d9d19ae94ffc3c29dc9becfeaed310d2fedb95b8b268","set-01":"fb68856371e0cccee7b9d20e79b65135cff4b2282953a54d6a80e1b67f424637","set-02":"a027da7766233306bdf2c60e92d9e814d4f973100ebc18160147951af5b3ea8e","put-01":"3159d854be3563de32f5e1d3d57b389b21ae1a0e4e7fea6ff3076c1787635646","put-03":"95da33aac67d0c62d8647c6944c445613c6d236316a0155c65bf5f4a6501b751","put-04":"b7c4de6d0c72fefbb56823c4f87ea111509b90cac6de8f578de8c2f7bbc2bceb","put-02":"3360e678022871a1dbd55be5cbc54bc55eb8ef9d9521e0888c6f9b5ac63e2580","core65-contrast-04-be":"86534f0ea5c521b12aa07abf8974489e1df987b8fe6ff38eb8cb01ed171f247f","core65-be-01":"df9c6462c1298ba7eb927ad187a887abaddafc88110f314a1d5d56e4ace1c4e2","core65-contrast-06-come":"639a74ba57b690de79ea23bce28dad37b480baefc07b5e021ab9a9a606551dfb","core65-contrast-07-come":"bd5ef2f3db4a0a4835c964fad27b63b38004bde3d0765d51836c6730f23ed232","core65-let-01":"aba5680a2cb52dd963e31e56d40c76206e2f7ef207c737aadf8bae0d9f777d24","core65-contrast-08-let":"8c9f3ecaecd9af718abbfaaa110a88f8d5d90f4c0e633fbd5b3b4d736d6f9cd9","core65-try-01":"03929307b32e146cfbe945d1eb61810488832c01c0ea4df30acf1110c0706c09","core65-contrast-10-try":"9f5089b6f5d69b23a1e776a6f7a7bc14941d1d8155cfa4df9d0f14b2e01d47a9","core65-know-01":"99456bc9c14cce85361d5c3c538ebeecfc281a4672efd2e1f998d4d97564d7f5","core65-contrast-13-think":"fe288b27ab27de7f1d2937abcf891cdf41cd4c3f3116c38c09e41bb2e91df1ad","core65-mean-01":"d94668ac4b7683c5d96bb177020a7feb772114477b44ca8ce54a94796a09a1dc","core65-contrast-15-believe":"74ca4a4eaf92280191e62280399f1b7248747336ee61aebe38ca36213f9f4ddc","core65-see-01":"12ab6794a45fbc3c40a634abc4c8bf5e5d77031e864f4f1da059895a363d6c91","core65-look-01":"195f3e7734cbf28a926bf83255c9aaa9cb62be9b481d9e5c7ca4caeb757dfe94","core65-contrast-18-find":"01d52557da5fafd1c8ac416db1924a04238fae3222913dba8cda837d88144006","core65-contrast-19-feel":"6f7ffbd9ea0599f9350002e1b73466426f135e9994fbbeaa4b6cc0a07b1257ed","core65-contrast-20-like":"3397e6e4e44186a2d10701e6de0e36ed3506db1928ade1adbda46504005543aa","core65-contrast-21-in":"3945aa74a34b2d4db4d43129b3132225f0812a133a1c48f5ac8bcd0ab3697210","core65-on-01":"6ce25b406685b92e2c3abbbadb4c200e21607f89cfe75fdd8357435b14f58b9c","core65-contrast-23-off":"e16f4c8f7376e88bcec9fef616b622a27c22e0882908bb56c87f97575a0022ea","core65-contrast-25-down":"8858ddcb0545c4fbfd4ebd2f3427c6c5d7d0de5b3e90bb82df9e75c8a999aead","core65-over-01":"4ac50d5e54495cc696e56ae2fbbed4a51702ff01972ed2bd8e28e52149017be0","core65-contrast-27-across":"ca01d0b7ad711fb88a257db9f9b4cc1ce3768af432cde83d7f6fd9377f034093","core65-for-01":"8399031a20c4c9ec62c0fc56d79b970db4708ba23631958f7bcdcb8769dc1e8b","core65-with-01":"abc7a3ddb8ecf8cf6492acb198319d64881dd973e6a86ea2c2add4b613246075","core65-from-01":"ab6bec759f772a27cd29bef9b520666f84ff370918e9699183201d45557352f5","core65-by-01":"ae4fa2f3b99daa78ebef237ec01a8c4c1517feb1d1c7534c8ac340544b3f64fa","core65-contrast-33-so":"35decd9444cec70b341044d3e7c11ceaa894e14647f50d5e5aaad0b0cde7b27d","core65-while-01":"46a3bb162b33af16615625663cf6a7b87bbf1bf60b62898c5c0321c896037be2","core65-since-01":"2cbc63ad63e5a94d9a5ac8a3cd3a998ae58cf26ed9cf3166988c45463d53e9f6","core65-until-01":"0570de2decf437c69f881ecca012e5654e83c8638daaad398d1b06d3ff7ca34a","core65-contrast-37-whether":"bc3829870341c356c3bdf9e4dbfe01bc920a364e00912b7ea5c03e631ff0df06","core65-can-01":"5dccee89405424c388690fc40ca762daf8d0bbf2def4ce8eb83fb4e679881fb6","core65-contrast-39-could":"e8c4f37102edf3aeb394460c2f7e68110b03ee1e04a372234459ac1e673d11c7","core65-will-01":"ecb2999018c12fa2a526d48263f58f4155d1f678d9e83cb8ed63017bb5044623","core65-would-01":"4175bfb00a21977f45488eee54c044f8a9f3df2eaea10500417a0fa3cae90993","core65-contrast-42-should":"d0d6877efec9c957a6ba7e86857ed924fa3dd80b914eeadec34ea9c07117a270","core65-contrast-43-must":"9a3c41911d7f0353f39e0c98b7d1ca30c4a1c4eb729b55e651f269a803c51039","core65-just-01":"7c0c501271c5c884cad92dc9bbcce51668e27cf007d7983b8b90bb5bed71eaa7","core65-contrast-45-still":"0e5f676a9fbaa9b7b5a4df896183713f241d481ee2b53bb65b6556999c5e9860","core65-even-01":"83569ab5aae3768829987fe615254e7356aaee7f8d52f77d3b60e8ec3717edf1"})
+
+def render_batch_diagram(id,path):
+    from PIL import Image, ImageDraw
+    from math import sin,cos,pi,atan2
+    im=Image.new("RGB",(640,400),"white");d=ImageDraw.Draw(im)
+    ink="#273746"; blue="#2679B5"; pale="#EAF3FA"; gray="#AAB8C3"; green="#4C8D6B"; red="#B54C3D"; gold="#C18B25"
+    def draw_icon(name,x,y,s=1.0):
+        def pt(a,b):return (round(x+a*s),round(y+b*s))
+        def line(points,c=ink,w=3):d.line([pt(*p) for p in points],fill=c,width=max(1,round(w*s)),joint="curve")
+        def rect(a,b,c,e,fill="white",outline=ink,w=2):d.rounded_rectangle((*pt(a,b),*pt(c,e)),radius=max(1,round(4*s)),fill=fill,outline=outline,width=max(1,round(w*s)))
+        def ell(a,b,c,e,fill="white",outline=ink,w=2):d.ellipse((*pt(a,b),*pt(c,e)),fill=fill,outline=outline,width=max(1,round(w*s)))
+        def poly(points,fill=pale,outline=ink):d.polygon([pt(*p) for p in points],fill=fill,outline=outline)
+        def arc(a,b,c,e,start,end,col=ink,w=3):d.arc((*pt(a,b),*pt(c,e)),start,end,fill=col,width=max(1,round(w*s)))
+        def tick(cx,cy,c=green):line([(cx-10,cy),(cx-3,cy+7),(cx+12,cy-10)],c,4)
+        def cross(cx,cy,c=red):line([(cx-9,cy-9),(cx+9,cy+9)],c,4);line([(cx+9,cy-9),(cx-9,cy+9)],c,4)
+        def person(cx=45,cy=42,mood=0,walk=False):
+            ell(cx-10,cy-29,cx+10,cy-9,pale)
+            if mood:arc(cx-5,cy-21,cx+5,cy-13,0 if mood>0 else 180,180 if mood>0 else 360,ink,2)
+            line([(cx,cy-9),(cx,cy+20),(cx-13,cy+42)])
+            line([(cx,cy+20),(cx+16,cy+35 if walk else cy+42)])
+            line([(cx-15,cy+7),(cx,cy-3),(cx+15,cy+7)])
+        def doc(a=20,b=12,c=70,e=76):
+            rect(a,b,c,e,pale)
+            for h in (b+15,b+27,b+39,b+51):
+                if h<e-5:line([(a+8,h),(c-8,h)],gray,2)
+        def home(a=9,b=30,c=81,e=84):
+            poly([(a-5,b),(45,b-23),(c+5,b)])
+            rect(a,b,c,e)
+            rect(38,e-28,53,e,pale);rect(a+8,b+10,a+24,b+26,pale)
+        if name in ("person","walker","happy","sad","tired","stress","calm","listen"):
+            person(mood=1 if name in ("happy","calm") else -1 if name in ("sad","tired","stress") else 0,walk=name=="walker")
+            if name=="stress":
+                for a,b in ((17,11),(73,12),(10,31)):line([(a,b),(a-5,b-7)],red,3)
+            if name=="listen":arc(55,17,76,40,270,90,blue,3)
+        elif name=="people":
+            person(24,42);person(66,42)
+        elif name in ("home","home2","room"):
+            home()
+            if name=="home2":rect(57,42,72,58,pale,blue)
+            if name=="room":line([(12,69),(79,69)],gray,2)
+        elif name in ("office","school","hotel","station","shop"):
+            rect(9,13,81,84,pale);rect(37,60,54,84)
+            for a in (18,56):
+                for b in (23,43):rect(a,b,a+16,b+13)
+            if name=="school":poly([(8,13),(45,1),(82,13)])
+            elif name=="hotel":rect(21,7,69,16,pale,blue)
+            elif name=="station":line([(3,86),(87,86)],blue,4)
+            elif name=="shop":poly([(4,27),(16,12),(74,12),(86,27)],pale)
+        elif name in ("train","bus","truck","car"):
+            rect(5,31,85,69,pale);rect(14,38,35,52);rect(41,38,63,52)
+            if name=="truck":rect(5,17,57,62,pale)
+            if name=="train":line([(4,83),(86,83)],gray,3);line([(13,76),(77,76)],gray,2)
+            ell(16,62,29,75,pale);ell(62,62,75,75,pale)
+        elif name=="rails":
+            line([(22,10),(8,85)],gray,4);line([(68,10),(82,85)],gray,4)
+            for a in (22,39,56,73):line([(18,a),(72,a)],ink,2)
+        elif name=="plane":
+            poly([(4,42),(39,37),(65,16),(74,17),(64,37),(84,39),(87,47),(61,51),(48,74),(39,74),(42,52),(5,50)])
+        elif name in ("doc","receipt","booking","simple","complex","progress","budget"):
+            doc()
+            if name=="receipt":line([(28,59),(62,59)],blue,3)
+            if name=="booking":tick(58,64)
+            if name=="simple":line([(28,41),(62,41)],blue,4)
+            if name=="complex":
+                for a,b in ((29,27),(49,43),(35,60),(60,66)):ell(a-5,b-5,a+5,b+5,pale,blue);line([(29,27),(49,43),(35,60),(60,66)],blue,2)
+            if name=="progress":
+                for j,h in enumerate((14,26,42)):rect(23+16*j,68-h,34+16*j,68,pale,blue)
+            if name=="budget":line([(12,30),(78,30)],red,3)
+        elif name in ("computer","computer2","board"):
+            rect(8,14,82,66,pale);rect(15,21,75,58)
+            for h in (30,40,50):line([(23,h),(66,h)],gray,2)
+            line([(45,66),(45,80),(23,80),(67,80)])
+            if name=="computer2":rect(24,27,66,52,pale,blue)
+        elif name in ("clock","clock7","clockHour","clockNoon","clockTen","delay"):
+            ell(12,9,78,75)
+            for j in range(12):
+                a=j*pi/6;line([(45+26*sin(a),42-26*cos(a)),(45+30*sin(a),42-30*cos(a))],gray,1)
+            if name in ("clock7","clockNoon"):
+                line([(45,42),(45,14)],blue,3)
+                a=7*pi/6 if name=="clock7" else 0
+                line([(45,42),(45+18*sin(a),42-18*cos(a))],ink,3)
+            elif name=="clockTen":arc(20,17,70,67,270,330,blue,5)
+            elif name=="clockHour":arc(20,17,70,67,270,629,blue,3)
+            else:arc(20,17,70,67,270,400,red if name=="delay" else blue,4)
+            ell(43,40,47,44,blue,blue)
+            if name=="clockNoon":ell(66,4,84,22,"#FFF3C6",gold)
+        elif name in ("calendar","calendar2","calendarMon","calendarFri"):
+            rect(4,12,86,76);line([(4,27),(86,27)],ink,3);line([(21,7),(21,17)],blue,4);line([(69,7),(69,17)],blue,4)
+            for j in range(7):
+                for k in range(3):
+                    a=8+j*11;b=31+k*13
+                    chosen=(j==0 and k==1 and name=="calendarMon") or (j==4 and k==1 and name=="calendarFri") or (j==2 and k==(2 if name=="calendar2" else 0) and name in ("calendar","calendar2"))
+                    rect(a,b,a+8,b+9,blue if chosen else "white",blue if chosen else gray,1)
+        elif name in ("mail","speech","question","alert","check","ban","heart","star","goal"):
+            if name=="mail":rect(7,22,83,66,pale);line([(9,25),(45,48),(81,25)],blue,3)
+            elif name=="speech":rect(7,15,83,60,pale,blue);line([(25,60),(19,75),(40,60)],blue,2);[ell(a,35,a+5,40,blue,blue,1) for a in (26,42,58)]
+            elif name=="question":ell(18,13,72,67,pale,blue);arc(32,24,58,47,180,480,blue,4);line([(45,45),(45,50)],blue,3);ell(43,55,47,59,blue,blue)
+            elif name=="alert":poly([(45,9),(82,77),(8,77)],"#FFF1EE",red);line([(45,30),(45,52)],red,4);ell(42,60,48,66,red,red)
+            elif name=="check":ell(15,15,75,75,"white",green);tick(45,45)
+            elif name=="ban":ell(15,15,75,75,"white",red);line([(24,24),(66,66)],red,5)
+            elif name=="heart":poly([(45,78),(13,45),(12,28),(25,17),(45,30),(65,17),(78,28),(77,45)],"#FFF1EE",red)
+            elif name=="star":poly([(45+ (34 if j%2==0 else 14)*sin(j*pi/5),45-(34 if j%2==0 else 14)*cos(j*pi/5)) for j in range(10)],"#FFF3C6",gold)
+            else:
+                for r in (34,23,11):ell(45-r,45-r,45+r,45+r,"white",blue)
+                ell(41,41,49,49,blue,blue)
+        elif name in ("bag","cart","key","lock","coin","card","phone","charger","battery","pen","tools","magnifier","pin"):
+            if name=="bag":rect(13,29,77,79,pale);arc(28,10,62,43,180,360,ink,4)
+            elif name=="cart":poly([(8,24),(80,24),(67,64),(23,64)]);line([(8,24),(3,13),(0,13)]);ell(25,69,37,81);ell(62,69,74,81)
+            elif name=="key":ell(6,18,39,51,pale);ell(17,29,28,40);line([(37,40),(79,76),(79,65),(67,65),(67,54)],blue,6)
+            elif name=="lock":rect(15,39,75,79,pale);arc(25,8,65,55,180,360,ink,4);ell(41,50,49,58,blue,blue);line([(45,58),(45,66)],blue,3)
+            elif name=="coin":ell(14,14,76,76,pale,blue);ell(23,23,67,67,"white",blue);line([(45,32),(45,58)],blue,4)
+            elif name=="card":rect(7,23,83,68,pale);line([(7,35),(83,35)],ink,5);line([(17,55),(36,55)],gray,3)
+            elif name=="phone":rect(25,4,65,85,pale);rect(30,13,60,70);ell(42,76,48,82,blue,blue)
+            elif name=="charger":rect(8,25,37,62,pale);line([(18,25),(18,14)],ink,3);line([(28,25),(28,14)],ink,3);line([(37,44),(52,44),(52,69),(75,69)],blue,3);rect(75,63,85,75,pale)
+            elif name=="battery":rect(7,28,77,63);rect(77,39,84,52,pale);rect(12,34,44,57,pale,blue)
+            elif name=="pen":poly([(10,74),(18,56),(65,10),(79,24),(32,71)]);line([(18,56),(32,71)],blue,3)
+            elif name=="tools":line([(15,76),(71,20)],blue,8);arc(51,3,85,37,0,265,ink,5);line([(18,15),(72,69)],ink,6)
+            elif name=="magnifier":ell(10,9,60,59,pale,blue,3);line([(52,52),(79,79)],blue,6)
+            else:ell(23,9,67,53,pale,blue);poly([(25,42),(65,42),(45,81)],pale,blue);ell(37,20,53,36)
+        elif name in ("desk","table","door","dooropen","window","windowclosed"):
+            if name in ("desk","table"):rect(7,35,83,47,pale);line([(16,47),(16,82)],ink,4);line([(74,47),(74,82)],ink,4)
+            elif name in ("door","dooropen"):
+                rect(18,5,72,85,pale)
+                if name=="dooropen":poly([(18,5),(47,16),(47,77),(18,85)])
+                ell(36 if name=="dooropen" else 58,46,42 if name=="dooropen" else 64,52,blue,blue)
+            else:
+                rect(6,12,84,76,pale);line([(45,12),(45,76)],gray,3);line([(6,44),(84,44)],gray,3)
+                if name=="window":poly([(6,12),(31,22),(31,67),(6,76)])
+        elif name in ("meal","food","vegetables","pot","cook"):
+            if name=="cook":person(26,42);rect(50,50,85,79,pale);line([(40,45),(66,60)],blue,4)
+            elif name=="pot":rect(13,35,77,74,pale);line([(6,35),(84,35)],ink,5);line([(36,27),(54,27)],ink,3)
+            elif name=="vegetables":
+                for a,b,c in ((25,43,green),(50,27,gold),(66,55,red)):ell(a-15,b-15,a+15,b+15,pale,c);line([(a,b-14),(a+7,b-23)],c,3)
+            else:ell(7,9,83,85);ell(20,22,70,72,pale,gray);ell(29,30,46,47,pale,green);ell(48,45,65,62,pale,gold)
+        elif name in ("rain","cloud","moon","park","plant","photo","book","scatter","rocket","teacher","speaker","interview"):
+            if name in ("rain","cloud"):
+                ell(10,18,53,48,pale);ell(35,12,76,48,pale)
+                if name=="rain":
+                    for a in (20,38,56,74):line([(a,54),(a-7,70)],blue,3)
+            elif name=="moon":ell(17,11,73,67,pale,blue);ell(37,5,78,53,"white","white",1)
+            elif name in ("park","plant"):
+                for a in ((25,65) if name=="park" else (45,)):
+                    line([(a,40),(a,75)],ink,4);ell(a-17,12,a+17,49,pale,green)
+                if name=="plant":poly([(26,69),(64,69),(58,85),(32,85)])
+            elif name=="photo":rect(5,14,85,76,pale);poly([(13,68),(34,36),(53,55),(66,40),(78,68)]);ell(57,21,69,33,"#FFF3C6",gold)
+            elif name=="book":poly([(5,17),(45,25),(85,17),(85,72),(45,80),(5,72)]);line([(45,25),(45,80)],ink,3)
+            elif name=="scatter":
+                for a,b in ((14,19),(51,12),(29,51)):rect(a,b,a+27,b+19,pale,gray)
+            elif name=="rocket":poly([(45,5),(64,45),(54,70),(36,70),(26,45)]);ell(36,28,54,46);line([(38,74),(45,86),(52,74)],gold,4)
+            else:person(23,42);rect(46,10,86,52,pale);line([(37,45),(57,31)],blue,3);line([(54,23),(77,23)],gray,2)
+        else:raise ValueError("unknown batch pictogram: "+name)
+    a,b,c,mode=BATCH_RECIPES[id]
+    for i,items in enumerate((a,b,c)):
+        x=14+i*211
+        # Different semantics receive different frames; each panel has a separate composition.
+        outline=blue if (mode in ("thought","question","choice","condition") and i>0) else gray
+        d.rounded_rectangle((x,65,x+190,321),radius=12,fill="white",outline=outline,width=3)
+        icons=items.split(",")
+        # Spread adjacent objects horizontally rather than stacking over each other.
+        if len(icons)==1:placements=[(x+42,137,1.18)]
+        elif len(icons)==2:placements=[(x+12,126,.88),(x+96,194,.88)]
+        elif len(icons)==3:placements=[(x+9,100,.86),(x+103,100,.86),(x+58,213,.9)]
+        else:raise ValueError("bad composition "+id)
+        for name,(ix,iy,scale) in zip(icons,placements):draw_icon(name,ix,iy,scale)
+    def arrow(x,y,u,v,color=blue):
+        d.line((x,y,u,v),fill=color,width=4);a=atan2(v-y,u-x)
+        d.polygon([(u,v),(u-11*cos(a-.5),v-11*sin(a-.5)),(u-11*cos(a+.5),v-11*sin(a+.5))],fill=color)
+    if mode=="scene":
+        d.line((109,343,531,343),fill=gray,width=3)
+        for x in (109,320,531):d.ellipse((x-4,339,x+4,347),fill=blue)
+    elif mode=="choice":
+        arrow(109,345,320,345);arrow(109,345,531,345)
+        draw_icon("question",293,5,.48)
+    elif mode=="return":
+        arrow(109,345,531,345);d.arc((109,6,531,61),180,360,fill=blue,width=4);arrow(130,33,109,33)
+    elif mode=="contain":
+        d.rounded_rectangle((25,74,405,312),radius=13,outline=blue,width=3)
+        arrow(320,345,531,345)
+    elif mode=="duration":
+        d.line((109,346,531,346),fill=blue,width=5)
+        for x in (109,531):d.ellipse((x-5,341,x+5,351),fill=blue)
+    elif mode=="deadline":
+        arrow(109,345,531,345);d.line((531,330,531,363),fill=red,width=4)
+    else:
+        arrow(109,345,320,345);arrow(320,345,531,345)
+        if mode=="condition":d.polygon([(109,332),(122,345),(109,358),(96,345)],fill=pale,outline=blue)
+        if mode=="question":draw_icon("question",296,3,.47)
+        if mode=="thought":
+            for x,y,r in ((220,45,3),(232,37,5),(248,27,8)):d.ellipse((x-r,y-r,x+r,y+r),outline=blue,width=2)
+    path.parent.mkdir(parents=True,exist_ok=True);im.save(path,format="PNG",compress_level=9)
+    return True
+
 def render_diagram(id, key, path):
     if DIAGRAM_KEYS.get(id)!=key: return False
+    if id in BATCH_RECIPES: return render_batch_diagram(id,path)
     from PIL import Image, ImageDraw
     INK='#273746'; BLUE='#2679B5'; PALE='#EAF3FA'; GRAY='#AAB8C3'
     im = Image.new('RGB', (640,400), 'white'); d = ImageDraw.Draw(im)
