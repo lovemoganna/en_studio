@@ -1,0 +1,10 @@
+{
+  "id": "core65-want-01",
+  "image_key": "85321bf1cc39fa7a84b3d0cca158b3ef671c7b0f2bb4a1f2e7d04160fa7e7fdc",
+  "source": "candidate",
+  "sha256": "e43af4a220a51c84af0fbd6422dbdfd07c26572d8fa3b2438416f67a5cc4ba66",
+  "approved": true,
+  "reviewer": "model-visual-qa",
+  "review_scope": "semantic diagram only; model inspection, not human or learning-effect validation",
+  "review_note": "Traffic shown as anticipated context; person prepares to leave."
+}
