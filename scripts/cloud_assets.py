@@ -529,6 +529,64 @@ BATCH_RECIPES = {
 }
 DIAGRAM_KEYS.update({"core65-contrast-01-get":"72d3812616a2cf63ddfa0e48773728a69b35b681c057e0c7f0c06b638c51b60a","go-01":"153570e49bb161615be723205037d6161253a5c76159f8775dca126f0a33c397","go-04":"c5d729780dc97ee3841b8e868eb76fc2278088b6e2ec6a2a137d846ac66a904d","go-02":"b6b414e1ec83c7fc1d15347a8b6db815f33dd0b73d41bc99adac19a3ad00ab9d","go-05":"18c7820b284bc4de43faa8d60a58fd07b55b7784ded3b11edb5bb1cd213866f3","make-02":"600e1490697b7f7a8021fedaad3f39370ba5b0247169b06f32f6d3518d76c08a","make-04":"f1f21209289b10642b2f21e3d4d558efd135fe378c54c34cff6d2a82fc8b7e20","make-05":"2dc6918e6818a4f31954daf65ba68932029b78ed3e5a326313b7ae864646f472","make-03":"6d4013fafb982716fdd8cc8cb2001e678cc07f1e06abc68505318ae4a011b4e2","make-01":"f744f10204ab13ba885946e5cdf5561aa8ac9ee1eee8cf82efc07ef8b33618c4","do-05":"02856ae6f82245fa72b1aece34dddc60a29010d517bb5490971947caa7567634","do-02":"4ddf1c8d329155971bfd5ae57a656368bfb8fe381317cb059b35afe5ab696f1a","do-04":"2c3e5b8fb8960054a17ab0622853513ada755cc78c65cc9883980393b8d92dca","do-01":"61cecc66f3bfa5e3ce5117927203ff42b0bc46c4464adf326535acc0d51f4a85","do-03":"eb4e85c311c5c5d72f5e4040bb3d607af2981d698b803029f78070ecb54f3504","have-05":"6b42e0a1ad69cbb726810783168be32665aa0bc8003061c31297daf64cb7b78a","have-01":"44084f7ca63f1fd32c986b8ccc02bf0ef9ec085b57360480893ee3221ebbd35a","have-02":"dd28ccb67a7ac9cc1fbff78a00f440c2fbd1faf824c08f9ff8f05a21534eb603","have-03":"d116c8f7282ec87311253c14375c121051e137257fb4dd8db0451339b361d41e","give-05":"9d96a4040f0bac9f0624825df3ca3a9df03a0117c281bf1f5463ddc7a8ea8958","give-04":"82c30648dbdc15b9bc5cd1b9907aa41770c15f416003c52c372d6deb1c0d5f3d","give-01":"0d0e25ca8fdce0bbbe4dc792b0750ad819d5f7be4e8a216fd4b9af96d3a0684a","give-03":"45957d05f26927b0448acec0165071d0147fc9c89c663cf14082c6f3d9239ce3","set-04":"89f3c6f13c6d46eefb9edc674e699cd2aa1b9d34406363f40e3a4cbb3891937c","set-05":"114b7b26a9f5fe98dbe4d9d19ae94ffc3c29dc9becfeaed310d2fedb95b8b268","set-01":"fb68856371e0cccee7b9d20e79b65135cff4b2282953a54d6a80e1b67f424637","set-02":"a027da7766233306bdf2c60e92d9e814d4f973100ebc18160147951af5b3ea8e","put-01":"3159d854be3563de32f5e1d3d57b389b21ae1a0e4e7fea6ff3076c1787635646","put-03":"95da33aac67d0c62d8647c6944c445613c6d236316a0155c65bf5f4a6501b751","put-04":"b7c4de6d0c72fefbb56823c4f87ea111509b90cac6de8f578de8c2f7bbc2bceb","put-02":"3360e678022871a1dbd55be5cbc54bc55eb8ef9d9521e0888c6f9b5ac63e2580","core65-contrast-04-be":"86534f0ea5c521b12aa07abf8974489e1df987b8fe6ff38eb8cb01ed171f247f","core65-be-01":"df9c6462c1298ba7eb927ad187a887abaddafc88110f314a1d5d56e4ace1c4e2","core65-contrast-06-come":"639a74ba57b690de79ea23bce28dad37b480baefc07b5e021ab9a9a606551dfb","core65-contrast-07-come":"bd5ef2f3db4a0a4835c964fad27b63b38004bde3d0765d51836c6730f23ed232","core65-let-01":"aba5680a2cb52dd963e31e56d40c76206e2f7ef207c737aadf8bae0d9f777d24","core65-contrast-08-let":"8c9f3ecaecd9af718abbfaaa110a88f8d5d90f4c0e633fbd5b3b4d736d6f9cd9","core65-try-01":"03929307b32e146cfbe945d1eb61810488832c01c0ea4df30acf1110c0706c09","core65-contrast-10-try":"9f5089b6f5d69b23a1e776a6f7a7bc14941d1d8155cfa4df9d0f14b2e01d47a9","core65-know-01":"99456bc9c14cce85361d5c3c538ebeecfc281a4672efd2e1f998d4d97564d7f5","core65-contrast-13-think":"fe288b27ab27de7f1d2937abcf891cdf41cd4c3f3116c38c09e41bb2e91df1ad","core65-mean-01":"d94668ac4b7683c5d96bb177020a7feb772114477b44ca8ce54a94796a09a1dc","core65-contrast-15-believe":"74ca4a4eaf92280191e62280399f1b7248747336ee61aebe38ca36213f9f4ddc","core65-see-01":"12ab6794a45fbc3c40a634abc4c8bf5e5d77031e864f4f1da059895a363d6c91","core65-look-01":"195f3e7734cbf28a926bf83255c9aaa9cb62be9b481d9e5c7ca4caeb757dfe94","core65-contrast-18-find":"01d52557da5fafd1c8ac416db1924a04238fae3222913dba8cda837d88144006","core65-contrast-19-feel":"6f7ffbd9ea0599f9350002e1b73466426f135e9994fbbeaa4b6cc0a07b1257ed","core65-contrast-20-like":"3397e6e4e44186a2d10701e6de0e36ed3506db1928ade1adbda46504005543aa","core65-contrast-21-in":"3945aa74a34b2d4db4d43129b3132225f0812a133a1c48f5ac8bcd0ab3697210","core65-on-01":"6ce25b406685b92e2c3abbbadb4c200e21607f89cfe75fdd8357435b14f58b9c","core65-contrast-23-off":"e16f4c8f7376e88bcec9fef616b622a27c22e0882908bb56c87f97575a0022ea","core65-contrast-25-down":"8858ddcb0545c4fbfd4ebd2f3427c6c5d7d0de5b3e90bb82df9e75c8a999aead","core65-over-01":"4ac50d5e54495cc696e56ae2fbbed4a51702ff01972ed2bd8e28e52149017be0","core65-contrast-27-across":"ca01d0b7ad711fb88a257db9f9b4cc1ce3768af432cde83d7f6fd9377f034093","core65-for-01":"8399031a20c4c9ec62c0fc56d79b970db4708ba23631958f7bcdcb8769dc1e8b","core65-with-01":"abc7a3ddb8ecf8cf6492acb198319d64881dd973e6a86ea2c2add4b613246075","core65-from-01":"ab6bec759f772a27cd29bef9b520666f84ff370918e9699183201d45557352f5","core65-by-01":"ae4fa2f3b99daa78ebef237ec01a8c4c1517feb1d1c7534c8ac340544b3f64fa","core65-contrast-33-so":"35decd9444cec70b341044d3e7c11ceaa894e14647f50d5e5aaad0b0cde7b27d","core65-while-01":"46a3bb162b33af16615625663cf6a7b87bbf1bf60b62898c5c0321c896037be2","core65-since-01":"2cbc63ad63e5a94d9a5ac8a3cd3a998ae58cf26ed9cf3166988c45463d53e9f6","core65-until-01":"0570de2decf437c69f881ecca012e5654e83c8638daaad398d1b06d3ff7ca34a","core65-contrast-37-whether":"bc3829870341c356c3bdf9e4dbfe01bc920a364e00912b7ea5c03e631ff0df06","core65-can-01":"5dccee89405424c388690fc40ca762daf8d0bbf2def4ce8eb83fb4e679881fb6","core65-contrast-39-could":"e8c4f37102edf3aeb394460c2f7e68110b03ee1e04a372234459ac1e673d11c7","core65-will-01":"ecb2999018c12fa2a526d48263f58f4155d1f678d9e83cb8ed63017bb5044623","core65-would-01":"4175bfb00a21977f45488eee54c044f8a9f3df2eaea10500417a0fa3cae90993","core65-contrast-42-should":"d0d6877efec9c957a6ba7e86857ed924fa3dd80b914eeadec34ea9c07117a270","core65-contrast-43-must":"9a3c41911d7f0353f39e0c98b7d1ca30c4a1c4eb729b55e651f269a803c51039","core65-just-01":"7c0c501271c5c884cad92dc9bbcce51668e27cf007d7983b8b90bb5bed71eaa7","core65-contrast-45-still":"0e5f676a9fbaa9b7b5a4df896183713f241d481ee2b53bb65b6556999c5e9860","core65-even-01":"83569ab5aae3768829987fe615254e7356aaee7f8d52f77d3b60e8ec3717edf1"})
 
+# Explicit semantic geometry for previously unapproved diagrams only.
+BATCH_RELATIONAL_LAYOUTS = {
+  "go-02": "office,81,108,1.15;park,322,163,2.1;walker,321,248,1.55;home,557,108,1.1;stress,81,237,1.1|a,140,224,231,224;l,205,318,450,318",
+  "go-04": "teamdoc,109,201,2.0;alert,318,101,.9;walker,318,243,1.3;teamdoc,531,201,2.0|a,210,205,254,205;a,380,205,430,205;d,317,230,317,135",
+  "go-05": "calendar,125,164,1.6;people,125,277,1.0;check,255,178,.8;booking,493,207,1.7|t,393,86,594,312;a,290,183,390,183",
+  "make-02": "home,118,137,1.45;home2,118,282,1.45;person,325,218,1.65;question,511,218,1.1|l,190,137,233,137;l,190,282,233,282;l,233,137,233,282;a,233,210,260,210;d,398,210,453,210",
+  "make-03": "workdesk,105,208,1.85;goaltrack,412,218,3.25;book,105,67,.9|a,205,208,250,208",
+  "make-04": "sad,116,205,1.8;mail,320,184,1.55;heart,320,277,.75;happy,525,205,1.8|a,185,200,235,200;a,402,200,451,200;l,55,285,585,285",
+  "do-01": "office,79,167,1.1;shopping,321,215,2.45;home,561,167,1.1|a,136,212,205,212;a,435,212,502,212;l,213,313,429,313",
+  "do-03": "interviewpair,230,215,3.0;goal,521,145,1.2;question,521,261,.8|d,379,210,447,210;t,450,66,593,331",
+  "do-05": "talkpair,310,224,3.0;key,264,75,1.0;question,368,75,.8|t,199,19,429,131;l,305,131,263,169",
+  "have-01": "person,143,221,1.9;bagkey,429,212,2.65|l,173,214,301,214;l,71,306,555,306",
+  "give-01": "handoff,285,215,3.35;plant,542,238,1.15|l,120,330,605,330",
+  "give-03": "person,118,219,1.65;opportunity,442,209,2.55;question,560,77,.75|t,302,56,602,332;d,193,213,302,213",
+  "give-04": "presentation,328,212,3.65;calendarFri,90,87,.9|t,142,54,589,362;d,124,103,166,121",
+  "give-05": "driving,113,220,1.75;alert,113,87,.8;supportpair,320,215,1.8;driving,530,220,1.6;question,547,88,.7|a,196,215,225,215;d,411,215,453,215;t,446,38,612,320",
+  "set-01": "talkpair,125,212,2.05;calendar,319,111,1.1;goaltrack,450,248,2.85|a,226,205,276,205;l,318,166,318,200",
+  "set-02": "budgetcap,255,210,3.4;bag,530,192,1.5;train,530,287,.85|a,421,210,462,210",
+  "set-04": "people,115,187,1.6;calendar,115,295,1.0;calendar,460,215,2.45;question,553,111,.8|d,211,218,332,218;t,328,62,608,346",
+  "set-05": "phoneperson,135,214,2.0;meeting,435,202,2.55;calendar,436,63,.9;alert,565,304,.7|t,306,24,601,337;d,226,206,307,206",
+  "put-01": "person,106,208,1.7;doc,263,136,1.15;docdesk,467,238,2.35|a,316,154,414,198;l,367,331,582,331",
+  "put-02": "calendar,110,110,1.45;clock,110,255,1.35;pressuredteam,446,211,2.8|a,192,172,300,200;a,186,246,300,223",
+  "put-04": "calendar,126,172,1.7;bag,126,285,.9;rain,320,106,1.25;people,320,225,.95;calendar2,528,172,1.7;bag,528,285,.9|a,213,197,438,197",
+  "core65-contrast-01-get": "unpacked,116,213,1.8;packed,345,213,2.0;people,552,204,1.4|a,203,214,244,214;l,439,86,439,332;d,485,211,441,211",
+  "core65-contrast-04-be": "presentation,328,218,3.65;school,88,107,1.0|l,146,335,579,335",
+  "core65-contrast-08-let": "doorentry,320,214,3.5|l,122,339,519,339",
+  "core65-contrast-13-think": "person,130,232,1.8;doc,355,172,1.25;clock,516,172,1.25;question,437,280,.8|t,271,57,603,336;d,198,220,270,220;a,417,170,452,170",
+  "core65-contrast-15-believe": "practiceerror,118,202,1.85;supportpair,410,218,2.65|a,212,207,273,207;l,275,325,557,325",
+  "core65-contrast-18-find": "nervousspeech,318,210,3.4|l,131,340,509,340",
+  "core65-contrast-19-feel": "lunchpair,125,214,2.05;park,446,150,1.8;walker,440,254,1.45;moon,554,91,.65;heart,552,284,.65|t,306,35,608,334;d,221,210,304,210",
+  "core65-contrast-21-in": "calendar,105,125,1.5;clock,105,260,1.4;teamdoc,365,211,2.15;alert,554,208,1.15|d,180,210,256,210;d,465,210,494,210;t,490,125,617,288",
+  "core65-contrast-23-off": "calendar2,116,136,1.65;office,116,278,1.15;ban,116,276,.85;talkpair,463,218,2.45|a,205,213,339,213;t,337,65,595,339",
+  "core65-contrast-27-across": "photoDesk,318,216,3.3|l,148,335,491,335",
+  "core65-contrast-33-so": "complex,125,208,1.95;nervousspeech,445,215,2.55|a,223,209,315,209",
+  "core65-contrast-37-whether": "charging,174,210,2.65;batteryfull,505,111,1.3;batteryempty,505,287,1.3;question,364,207,.8|d,300,204,433,112;d,300,217,433,284;t,430,40,591,177;t,430,219,591,355",
+  "core65-contrast-39-could": "rain,126,188,1.7;train,455,193,1.7;delay,455,295,1.0;question,565,99,.75|d,212,192,332,192;t,330,43,609,355",
+  "core65-contrast-42-should": "truck,171,210,2.15;home,470,210,2.0;clockTen,330,80,.95|d,274,210,367,210;t,366,107,576,327",
+  "core65-contrast-43-must": "workdesk,140,225,2.15;moon,113,84,.9;person,359,231,1.45;tired,532,135,1.35|t,453,43,606,228;d,409,204,454,166;l,56,316,433,316",
+  "core65-contrast-45-still": "rain,111,105,1.5;walkrain,395,223,3.2|a,192,207,231,207;l,229,345,570,345",
+  "core65-be-01": "packed,210,225,2.9;clock7,508,144,1.6|l,408,76,408,318;a,367,205,400,205;l,85,345,560,345",
+  "core65-know-01": "solvedstudent,153,218,2.45;talkpair,468,218,2.45|l,299,64,299,337;d,264,218,320,218",
+  "core65-mean-01": "interruptpair,140,214,2.35;talkpair,476,214,2.35|a,259,214,355,214",
+  "core65-see-01": "receiptpair,317,210,3.5|l,132,340,511,340",
+  "core65-look-01": "searchdesk,315,224,3.4;key,531,74,.9;question,584,74,.55|t,471,21,617,127",
+  "core65-on-01": "calendarMon,140,202,2.6;meeting,470,216,2.6|a,276,205,335,205",
+  "core65-over-01": "teamdoc,184,210,3.0;meeting,510,214,1.9|a,333,208,414,208",
+  "core65-for-01": "waiting,124,208,2.05;clockHour,320,136,1.6;bus,526,212,1.8|l,126,315,526,315;e,126,315,526,315;a,240,208,253,208;a,390,208,433,208",
+  "core65-with-01": "lunchpair,320,216,3.5|l,133,342,507,342",
+  "core65-from-01": "office,90,105,1.1;phoneperson,105,235,1.55;mail,321,195,1.4;phoneperson,535,235,1.55|a,179,207,246,207;a,391,207,465,207;l,43,317,604,317",
+  "core65-by-01": "doc,102,185,1.55;mail,305,185,1.3;calendarFri,520,185,1.75|a,179,185,234,185;a,373,185,423,185;e,95,310,520,310;v,520,289,520,331",
+  "core65-while-01": "readwait,250,215,3.0;bus,528,145,1.4|t,448,68,607,236;e,104,341,415,341;d,401,210,449,210",
+  "core65-since-01": "calendarMon,111,147,1.6;workdesk,351,207,2.5;doc,565,205,1.15|e,111,331,552,331;a,552,331,614,331;l,111,302,111,351",
+  "core65-until-01": "waiting,130,209,2.0;clockNoon,324,159,1.6;walker,528,216,1.7;door,582,116,.8|e,105,320,324,320;v,324,296,324,342;a,405,211,454,211",
+  "core65-can-01": "meal,111,210,1.55;helpdesk,445,220,2.75|a,189,208,298,208;t,299,58,602,348",
+  "core65-just-01": "hotel,190,188,2.55;phoneperson,448,223,2.3;bag,536,284,.9|a,320,222,348,222;l,54,337,592,337",
+  "core65-even-01": "qualitygood,155,215,2.7;qualitybetter,488,215,2.7|a,292,215,350,215"
+}
+
 def render_batch_diagram(id,path):
     from PIL import Image, ImageDraw
     from math import sin,cos,pi,atan2
@@ -678,6 +736,144 @@ def render_batch_diagram(id,path):
                 for a,b in ((14,19),(51,12),(29,51)):rect(a,b,a+27,b+19,pale,gray)
             elif name=="rocket":poly([(45,5),(64,45),(54,70),(36,70),(26,45)]);ell(36,28,54,46);line([(38,74),(45,86),(52,74)],gold,4)
             else:person(23,42);rect(46,10,86,52,pale);line([(37,45),(57,31)],blue,3);line([(54,23),(77,23)],gray,2)
+        elif name in ("bagkey","docdesk","handoff","teamdoc","talkpair","lunchpair","workdesk","helpdesk","shopping","waiting","readwait","presentation","packed","unpacked","doorentry","driving","receiptpair","searchdesk","photoDesk","walkrain","supportpair","nervousspeech","interviewpair","practiceerror","phoneperson","goaltrack","budgetcap","opportunity","pressuredteam","charging","batteryfull","batteryempty","solvedstudent","interruptpair","qualitygood","qualitybetter"):
+            def sub(n,a,b,z):
+                draw_icon(n,*pt(a,b),s*z)
+            def ground(): line([(4,84),(86,84)],gray,1)
+            def desk(a=27,b=48,c=64):
+                rect(a,b,c,b+7,pale);line([(a+4,b+7),(a+4,82)]);line([(c-4,b+7),(c-4,82)])
+            def note(a,b,w=22):
+                poly([(a,b),(a+w,b),(a+w-5,b+11),(a-5,b+11)],"white")
+                line([(a+2,b+3),(a+w-3,b+3)],gray,1);line([(a,b+6),(a+w-5,b+6)],gray,1)
+            def speech(a,b,c,e,tail):
+                rect(a,b,c,e,"white",blue)
+                line([(tail,e),(tail-4,e+7),(tail+8,e)],blue,2)
+                for k in (a+8,(a+c)/2,c-8):ell(k-1,(b+e)/2-1,k+1,(b+e)/2+1,blue,blue,1)
+            if name=="bagkey":
+                rect(9,24,81,84,pale);poly([(9,24),(21,13),(69,13),(81,24)],"white")
+                arc(26,3,64,35,180,360,ink,3);rect(15,31,75,76,"white",blue)
+                sub("key",21,30,.53);line([(9,24),(81,24)],blue,3)
+            elif name=="docdesk":
+                desk(6,43,84);note(27,29,37);line([(27,44),(60,44)],blue,2)
+            elif name=="handoff":
+                person(16,42);person(74,42)
+                line([(30,42),(38,40)],ink,3);line([(59,41),(52,40)],ink,3)
+                sub("key",34,23,.27);line([(35,55),(55,55)],blue,3);poly([(55,55),(49,52),(49,58)],blue,blue);ground()
+            elif name in ("teamdoc","talkpair","lunchpair","interviewpair","receiptpair","pressuredteam","solvedstudent","interruptpair","nervousspeech","supportpair"):
+                person(16,42,mood=-1 if name in ("pressuredteam","nervousspeech") else 0)
+                person(74,42,mood=1 if name in ("supportpair","receiptpair") else 0)
+                if name in ("teamdoc","lunchpair","interviewpair","receiptpair","pressuredteam","solvedstudent"):
+                    desk(26,48,64)
+                    line([(30,45),(37,42)]);line([(60,45),(53,42)])
+                    if name=="lunchpair":
+                        ell(30,40,43,48,"white",gray);ell(48,40,61,48,"white",gray);ell(33,41,40,45,pale,green);ell(51,41,58,45,pale,gold)
+                    elif name=="receiptpair":
+                        note(34,32,23);line([(35,39),(54,39)],blue,3);tick(74,12,green)
+                    else:
+                        note(36,35,23)
+                        if name=="solvedstudent":tick(24,14);speech(45,0,86,20,66)
+                        elif name=="pressuredteam":
+                            for a,b in ((4,20),(23,4),(83,18)):line([(a,b),(a+4,b-5)],red,3)
+                        elif name=="interviewpair":speech(21,1,52,19,27);speech(58,1,88,19,69)
+                elif name=="supportpair":
+                    line([(31,42),(40,36),(60,42)],blue,3);sub("heart",33,3,.26)
+                elif name=="nervousspeech":
+                    for a,b in ((3,18),(24,3),(1,39)):line([(a,b),(a+4,b-5)],red,2)
+                    rect(27,9,61,31,"white",blue);line([(31,30),(24,36),(43,30)],blue,2)
+                    for a in (33,45,57):line([(a,19),(a+3,15)],gray,2)
+                elif name=="interruptpair":
+                    speech(1,0,44,21,18);speech(45,0,89,21,72);cross(45,27,red)
+                else:
+                    speech(27,4,65,26,32)
+                ground()
+            elif name in ("workdesk","helpdesk"):
+                person(16,42);desk(30,49,76)
+                rect(34,18,73,44,pale);rect(38,22,69,39)
+                for a in (27,32,36):line([(41,a),(65,a)],gray,1)
+                line([(53,44),(53,49)]);line([(30,45),(39,46),(46,48)])
+                if name=="helpdesk":
+                    circle_x=82;ell(74,13,88,27,pale);line([(82,27),(82,53),(76,80)]);line([(82,53),(88,80)]);line([(82,34),(72,42),(66,42)])
+                    cross(56,30,red)
+                ground()
+            elif name=="shopping":
+                person(16,42);poly([(37,40),(86,40),(78,66),(47,66)])
+                line([(30,43),(37,40),(33,33)]);ell(46,68,55,77);ell(72,68,81,77)
+                for a,b,col in ((50,32,green),(63,30,gold),(75,32,red)):ell(a-5,b-4,a+5,b+8,pale,col)
+                ground()
+            elif name in ("waiting","readwait"):
+                rect(9,58,81,65,pale);line([(15,65),(15,83)]);line([(75,65),(75,83)])
+                for cx in ((25,65) if name=="waiting" else (44,)):
+                    ell(cx-10,13,cx+10,33,pale)
+                    line([(cx,33),(cx,55),(cx+13,55),(cx+13,83)])
+                    line([(cx,42),(cx+13,47)])
+                if name=="readwait":poly([(45,43),(57,38),(68,43),(57,50)],"white");line([(57,38),(57,50)],blue,2)
+                ground()
+            elif name=="presentation":
+                rect(36,5,86,39,pale);line([(43,13),(79,13)],gray,2);line([(43,20),(74,20)],gray,2);line([(43,27),(80,27)],gray,2)
+                person(17,35);line([(29,33),(43,20)],blue,3)
+                for a in (45,69):
+                    ell(a-7,50,a+7,64,pale);line([(a,64),(a,78)]);line([(a-9,78),(a+9,78)])
+                ground()
+            elif name in ("packed","unpacked"):
+                person(15,42);rect(55,6,87,84,pale);ell(79,45,83,49,blue,blue)
+                if name=="packed":
+                    rect(33,45,57,79,pale);arc(40,37,50,51,180,360);line([(42,47),(42,77)],blue,2);tick(45,25)
+                else:
+                    rect(32,58,57,79,pale);poly([(32,58),(41,45),(61,45),(57,58)],"white")
+                    for a,b in ((35,19),(52,29),(43,40)):rect(a,b,a+10,b+7,pale,gray)
+                ground()
+            elif name=="doorentry":
+                person(13,42);rect(34,4,62,84,pale);poly([(34,4),(51,13),(51,74),(34,84)],"white")
+                person(77,42);line([(62,42),(55,39),(50,41)]);line([(22,68),(65,68)],blue,3);poly([(65,68),(59,64),(59,72)],blue,blue);ground()
+            elif name=="driving":
+                poly([(5,42),(19,23),(61,23),(77,38),(86,44),(86,65),(5,65)])
+                rect(22,28,45,41,"white");rect(48,28,65,41,"white")
+                ell(30,28,39,37,pale);ell(12,59,27,74);ell(65,59,80,74);ground()
+            elif name=="photoDesk":
+                person(14,42);desk(30,53,87)
+                poly([(40,35),(75,35),(83,53),(32,53)],"white")
+                poly([(49,38),(59,38),(63,46),(45,46)],pale,blue)
+                poly([(47,44),(52,40),(57,44)],pale,ink)
+                note(30,31,23);line([(27,42),(43,43)],ink,3)
+                for a,b in ((56,23),(64,20),(70,26)):line([(a,b),(a+1,b-5)],gold,2)
+                ground()
+            elif name=="searchdesk":
+                person(16,42);desk(34,45,85)
+                rect(48,25,71,45,pale);poly([(48,25),(55,15),(76,15),(71,25)],"white")
+                line([(29,42),(47,31)],ink,3);arc(30,25,77,73,25,140,blue,3);ground()
+            elif name=="walkrain":
+                person(25,42,walk=True);person(65,42,walk=True)
+                for a,b in ((5,4),(26,3),(48,4),(72,3),(83,13),(10,42),(83,46)):line([(a,b),(a-4,b+10)],blue,2)
+                ground()
+            elif name=="phoneperson":
+                person(37,42);rect(54,23,67,48,pale);rect(57,27,64,42);line([(52,42),(55,42)],ink,3);ground()
+            elif name=="practiceerror":
+                doc(10,8,80,77);cross(60,26);cross(60,49);line([(19,26),(43,26)],gray,2);line([(19,49),(43,49)],gray,2)
+            elif name=="goaltrack":
+                line([(8,57),(82,57)],gray,3)
+                for a in (8,26,44,62,82):line([(a,52),(a,62)],gray,2)
+                line([(8,57),(44,57)],blue,5);ell(40,53,48,61,blue,blue)
+                for r in (15,10,5):ell(76-r,29-r,76+r,29+r,"white",blue,2)
+                line([(76,44),(76,57)],blue,2)
+            elif name=="budgetcap":
+                for j,h in enumerate((17,30,48)):rect(14+21*j,76-h,29+21*j,76,pale,blue)
+                line([(6,22),(84,22)],red,3);line([(7,76),(84,76)],gray,2)
+                ell(7,3,21,17,pale,blue);line([(14,6),(14,14)],blue,2)
+            elif name=="opportunity":
+                person(18,42);rect(45,8,81,84,pale);poly([(45,8),(62,16),(62,75),(45,84)],"white")
+                line([(33,43),(54,43)],blue,3);poly([(54,43),(48,39),(48,47)],blue,blue);ground()
+            elif name=="charging":
+                rect(5,18,29,50,pale);line([(12,18),(12,9)]);line([(22,18),(22,9)])
+                rect(57,9,83,81,pale);rect(61,14,79,71);line([(29,34),(42,34),(42,76),(70,76)],blue,3);ell(68,72,72,76,blue,blue)
+            elif name in ("batteryfull","batteryempty"):
+                rect(6,28,76,64);rect(76,39,85,53,pale)
+                if name=="batteryfull":rect(12,34,70,58,pale,blue);tick(45,18)
+                else:rect(12,34,20,58,"#FFF1EE",red);cross(45,18)
+            else:
+                doc(16,5,74,78)
+                for j,h in enumerate((13,20,30) if name=="qualitygood" else (25,36,49)):
+                    rect(24+14*j,69-h,35+14*j,69,pale,blue)
+                tick(72,14)
         else:raise ValueError("unknown batch pictogram: "+name)
 
     # Explicit compositions for held scenes. Only unapproved scene IDs are revised.
@@ -765,6 +961,38 @@ def render_batch_diagram(id,path):
                 x,y,s=nums
                 if x<0 or y<0 or x+90*s>640 or y+90*s>400:raise ValueError("icon outside canvas "+id+" "+name)
                 draw_icon(name,x,y,s)
+        path.parent.mkdir(parents=True,exist_ok=True);im.save(path,format="PNG",compress_level=9)
+        return True
+    if id in BATCH_RELATIONAL_LAYOUTS:
+        nodes,marks=BATCH_RELATIONAL_LAYOUTS[id].split("|")
+        def arr(x,y,u,v,dashed=False):
+            dist=((u-x)**2+(v-y)**2)**.5
+            if not dist:return
+            angle=atan2(v-y,u-x)
+            if dashed:
+                for step in range(0,int(dist)-10,18):
+                    end=min(step+10,dist-10)
+                    d.line((x+step*cos(angle),y+step*sin(angle),x+end*cos(angle),y+end*sin(angle)),fill=blue,width=4)
+            else:d.line((x,y,u,v),fill=blue,width=4)
+            d.polygon([(u,v),(u-13*cos(angle-.5),v-13*sin(angle-.5)),(u-13*cos(angle+.5),v-13*sin(angle+.5))],fill=blue)
+        for mark in filter(None,marks.split(";")):
+            mode,*values=mark.split(",");x,y,u,v=map(int,values)
+            if mode=="t":
+                d.rounded_rectangle((x,y,u,v),radius=18,fill="#F4F9FC",outline=blue,width=2)
+                for j,r in ((0,3),(1,5),(2,7)):
+                    cx=x-18+j*7;cy=(y+v)//2-8+j*7
+                    d.ellipse((cx-r,cy-r,cx+r,cy+r),fill="white",outline=blue,width=2)
+            elif mode=="a":arr(x,y,u,v)
+            elif mode=="d":arr(x,y,u,v,True)
+            elif mode=="e":
+                d.line((x,y,u,v),fill=blue,width=5)
+                for cx,cy in ((x,y),(u,v)):d.ellipse((cx-5,cy-5,cx+5,cy+5),fill="white",outline=blue,width=3)
+            elif mode=="v":d.line((x,y,u,v),fill=red,width=4)
+            elif mode=="l":d.line((x,y,u,v),fill=gray,width=3)
+            else:raise ValueError("unknown relation "+mode)
+        for spec in nodes.split(";"):
+            name,cx,cy,scale=spec.split(",");cx,cy,scale=map(float,(cx,cy,scale))
+            draw_icon(name,cx-45*scale,cy-45*scale,scale)
         path.parent.mkdir(parents=True,exist_ok=True);im.save(path,format="PNG",compress_level=9)
         return True
     a,b,c,mode=BATCH_RECIPES[id]
