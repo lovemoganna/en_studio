@@ -1,0 +1,10 @@
+{
+  "id": "core65-up-01",
+  "image_key": "83693c2f22d060e95970a144e2123bf95ebda0e1b6c63e72fd63d1cbf360c73f",
+  "source": "candidate",
+  "sha256": "d09d5880afd1ba43bd1fbb8eab853870a39146c6e454d989eeff048f827209db",
+  "approved": true,
+  "reviewer": "model-visual-qa",
+  "review_scope": "semantic diagram only; model inspection, not human or learning-effect validation",
+  "review_note": "Same parcel moves from pickup counter to the person's hands on the route home."
+}
