@@ -1,0 +1,10 @@
+{
+  "id": "core65-but-01",
+  "image_key": "0a2454c3d8946d03e7b6b39b097c69e113b1cf61189ccd51b6f62852c9670c6c",
+  "source": "candidate",
+  "sha256": "e0c56ae7252ece96f0ec21150604d124376e58f97210c4b696682c4a1df7714f",
+  "approved": true,
+  "reviewer": "model-visual-qa",
+  "review_scope": "semantic diagram only; model inspection, not human or learning-effect validation",
+  "review_note": "Desired ticket conflicts with unaffordable price; no numerical price invented."
+}
