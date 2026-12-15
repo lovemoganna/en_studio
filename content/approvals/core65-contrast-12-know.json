@@ -1,0 +1,10 @@
+{
+  "id": "core65-contrast-12-know",
+  "image_key": "9c634c24a625752f29cefdf5b43b24114fe8f645fc4c6e3571dbeafc56e6e084",
+  "source": "candidate",
+  "sha256": "550ed4a46378e806b84aad41ce682e08b94fc87969df726fc464c52a4f8b6285",
+  "approved": true,
+  "reviewer": "model-visual-qa",
+  "review_scope": "semantic diagram only; model inspection, not human or learning-effect validation",
+  "review_note": "Question about changing a bicycle tire uses wheel and tool; no answer asserted."
+}
