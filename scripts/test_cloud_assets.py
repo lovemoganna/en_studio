@@ -45,7 +45,7 @@ class ContractTests(unittest.TestCase):
         # Execute the actual renderer with a small DOM harness, not a reimplementation.
         code=src[src.index("function highlight("):src.index("const relationTargets=")]
         code+=src[src.index("function renderReading()"):src.index("function render(){if(!asset)")]
-        code+=src[src.index("function resolvePublishedVoice("):src.index("function activeVoiceRole(")]
+        code+=src[src.index("function voiceCoverage("):src.index("function activeVoiceRole(")]
         code+=src[src.index("function latestPracticeAudio("):src.index("function button(label,fn") ]
         harness=r"""
 class Element {
@@ -86,6 +86,9 @@ assert(second.some(n=>n.textContent==='原句语音尚未发布。')&&!second.so
 assert(E('ww4Works')['data-size']==='normal','reading font default');
 assert(resolvePublishedVoice('poster-get-01','sentence','Jenny')==='Ava','missing preferred voice should resolve to published voice');
 assert(resolvePublishedVoice('poster-get-02','sentence','Jenny')===null,'no published audio must remain unavailable');
+assert(voiceCoverage('Ava')===1&&voiceCoverage('Jenny')===0,'voice coverage must count real role paths');
+assert(effectiveVoicePlan('poster-get-01','Jenny')[0].voice==='Ava','cache plan must match fallback');
+assert(effectiveVoicePlan('poster-get-02','Jenny').length===0,'unpublished files excluded');
 const recording=new Blob(['sample']), empty=new Blob([]);
 assert(latestPracticeAudio({phase:1,cycle:[{audio:recording},{kind:'self'}]})===recording,'self attempt must not erase earlier recording');
 assert(latestPracticeAudio({phase:3,pendingAssessment:true,cycle:[{audio:recording},{kind:'self'}]})===null,'old recording must not be treated as current transfer');
@@ -160,6 +163,18 @@ assert(flat(E('ww4Works')).find(n=>n.id==='ww-read-poster-get-02')['aria-current
                         self.assertTrue(first.is_visible())
                         self.assertTrue(practice.is_visible())
                         self.assertEqual(page.locator("#ww4Heading").inner_text(),"看图说英语")
+                        self.assertTrue(page.locator("#ww4Question").is_visible())
+                        if width==1280 and first.get_by_role("button",name="朗读",exact=False).count():
+                            page.wait_for_function("!document.getElementById('ww4Asset').disabled")
+                            first.get_by_role("button",name="朗读",exact=False).click()
+                            page.wait_for_function("document.getElementById('ww4Asset').value==='poster-get-01'")
+                            page.locator("#wwNowPlaying").wait_for(state="visible")
+                            self.assertIn("get a job",page.locator("#wwNowPlaying").inner_text())
+                            self.assertEqual(first.get_attribute("aria-current"),"true")
+                            self.assertLessEqual(page.locator('[data-playing="true"]').count(),1)
+                            page.locator("#wwSharedStop").click()
+                            self.assertTrue(page.locator("#wwNowPlaying").is_hidden())
+                            self.assertEqual(page.locator('[data-playing="true"]').count(),0)
                         page.wait_for_function("!document.getElementById('ww4Asset').disabled")
                         page.locator("#ww4Asset").select_option("poster-get-03")
                         page.wait_for_function("document.getElementById('ww-read-poster-get-03').getAttribute('aria-current')==='true'")
