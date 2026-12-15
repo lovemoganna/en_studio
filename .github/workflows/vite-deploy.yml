@@ -1,53 +1,132 @@
-name: Deploy Vite App to GitHub Pages
-
+name: Word & World Cloud
 on:
   push:
-    branches: ["main"]
+    branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
-
+    inputs:
+      audio_limit:
+        description: 'Generate at most this many missing audio files (0-60)'
+        type: number
+        default: 30
+        required: true
+      voice:
+        description: 'Neural voice'
+        type: choice
+        options: [en-US-AvaNeural, en-US-JennyNeural, en-US-AriaNeural, en-US-AndrewNeural, en-GB-SoniaNeural]
+        default: en-US-AvaNeural
+      image_limit:
+        description: 'Paid image requests (0-10); 0 makes no requests'
+        type: number
+        default: 0
+        required: true
+  schedule:
+    - cron: '23 4 * * *'
 permissions:
   contents: read
-  pages: write
-  id-token: write
-
 concurrency:
-  group: "pages"
+  group: word-world-pages
   cancel-in-progress: false
-
 jobs:
-  build:
+  validate:
     runs-on: ubuntu-latest
+    timeout-minutes: 12
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-        
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
         with:
-          node-version: '18'
-          cache: 'npm'
-          
-      - name: Install dependencies
-        run: npm install
-        
-      - name: Build Vite project
-        run: npm run build
-        
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
-        
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+          persist-credentials: false
+      - uses: actions/setup-python@v5
         with:
-          path: './dist'
-
-  deploy:
+          python-version: '3.12'
+      - run: python -m pip install Pillow
+      - run: python -m unittest discover -s scripts -p 'test_cloud_assets.py' -v
+      - run: python scripts/cloud_assets.py build
+      - name: Check inline JavaScript
+        run: |
+          python - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          import subprocess, tempfile
+          class Parser(HTMLParser):
+              def __init__(self):
+                  super().__init__(); self.active=False; self.body=[]; self.scripts=[]
+              def handle_starttag(self,tag,attrs):
+                  if tag=='script':
+                      a=dict(attrs); self.active=not a.get('src') and a.get('type','text/javascript') in ('text/javascript','module')
+                      self.body=[]
+              def handle_data(self,s):
+                  if self.active: self.body.append(s)
+              def handle_endtag(self,tag):
+                  if tag=='script' and self.active:
+                      self.scripts.append(''.join(self.body)); self.active=False
+          for name in ['index.html','resources.html']:
+              p=Parser();p.feed(Path(name).read_text(encoding='utf-8'))
+              for s in p.scripts:
+                  with tempfile.NamedTemporaryFile(suffix='.js',mode='w',encoding='utf-8') as f:
+                      f.write(s); f.flush();subprocess.run(['node','--check',f.name],check=True)
+          PY
+  publish:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    needs: build
     steps:
-      - name: Deploy to GitHub Pages
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow
+      - name: Reuse Edge-TTS-Studio pinned audio checks
+        uses: actions/checkout@v4
+        continue-on-error: true
+        with:
+          repository: lovemoganna/Edge-TTS-Studio
+          ref: e475d91f973e3b6d15f5d085cf7c8b7421c0dcfa
+          path: _edge
+          persist-credentials: false
+      - name: Install neural speech dependencies
+        continue-on-error: true
+        run: |
+          python -m pip install -r _edge/requirements.txt
+          ffprobe -version
+          ffmpeg -version
+      - name: Configure resource commits
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+      - name: Generate missing audio and persist each result
+        continue-on-error: true
+        env:
+          AUDIO_LIMIT: ${{ github.event_name == 'workflow_dispatch' && inputs.audio_limit || (github.event_name == 'schedule' && 30 || 9) }}
+          VOICE: ${{ inputs.voice || 'en-US-AvaNeural' }}
+          EVENT: ${{ github.event_name }}
+          MANUAL_LIMIT: ${{ inputs.audio_limit }}
+        run: |
+          if [ "$EVENT" = workflow_dispatch ]; then AUDIO_LIMIT="$MANUAL_LIMIT"; fi
+          python scripts/cloud_assets.py audio --voice "$VOICE" --limit "$AUDIO_LIMIT"
+      - name: Generate explicitly requested image candidates
+        if: github.event_name == 'workflow_dispatch' && github.actor == 'lovemoganna' && inputs.image_limit > 0
+        continue-on-error: true
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          IMAGE_LIMIT: ${{ inputs.image_limit }}
+        run: python scripts/cloud_assets.py images --limit "$IMAGE_LIMIT"
+      - name: Build from persistent resources (including this run's successful generation)
+        run: python scripts/cloud_assets.py build
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4

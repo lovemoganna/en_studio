@@ -1,0 +1,2426 @@
+{
+  "assets": [
+    {
+      "id": "get-01",
+      "pattern": "get a reply",
+      "meaning": "receive something",
+      "sentence": "I finally got a reply from the company after I sent them a second email asking about my application.",
+      "visual_contract": "Message moves from company to applicant.",
+      "status": "authored_candidate",
+      "word": "get",
+      "source": "https://dictionary.cambridge.org/dictionary/english/get",
+      "boundary": "Do not reduce every sense to obtain; get + adjective, get + object + to-infinitive and idiomatic combinations differ.",
+      "cue": "A company answers your second email about an application. What happened?",
+      "transfer": "You wrote to a landlord twice. Today she answers. Tell a friend what happened.",
+      "nodes": [
+        [
+          "building",
+          "Company"
+        ],
+        [
+          "mail",
+          "Reply"
+        ],
+        [
+          "person",
+          "Applicant"
+        ]
+      ],
+      "origin": "core9",
+      "art_status": "candidate",
+      "focus": "get a reply"
+    },
+    {
+      "id": "get-02",
+      "pattern": "get home",
+      "meaning": "arrive at a place",
+      "sentence": "By the time I got home from work, the children had already finished their dinner and started getting ready for bed.",
+      "visual_contract": "Person reaches home; destination endpoint.",
+      "status": "authored_candidate",
+      "word": "get",
+      "source": "https://dictionary.cambridge.org/dictionary/english/get",
+      "boundary": "Do not reduce every sense to obtain; get + adjective, get + object + to-infinitive and idiomatic combinations differ.",
+      "cue": "You arrive home after work. The children have eaten and are preparing for bed. Describe the evening.",
+      "transfer": "Your train arrives late. Your friends are already at the restaurant. Tell them when you arrived.",
+      "nodes": [
+        [
+          "work",
+          "Work"
+        ],
+        [
+          "house",
+          "Home"
+        ],
+        [
+          "person",
+          "Children"
+        ]
+      ],
+      "origin": "core9",
+      "art_status": "candidate",
+      "focus": "get home"
+    },
+    {
+      "id": "get-03",
+      "pattern": "get better",
+      "meaning": "change into a new state",
+      "sentence": "My English started to get better when I began talking to people every day instead of only reading textbooks.",
+      "visual_contract": "Same speaker, two points on a skill timeline.",
+      "status": "authored_candidate",
+      "word": "get",
+      "source": "https://dictionary.cambridge.org/dictionary/english/get",
+      "boundary": "Do not reduce every sense to obtain; get + adjective, get + object + to-infinitive and idiomatic combinations differ.",
+      "cue": "You used to read textbooks. Daily conversations improve your English. Describe the change.",
+      "transfer": "Your cooking improves after a month of practice. Tell a friend about the change.",
+      "nodes": [
+        [
+          "book",
+          "Reading"
+        ],
+        [
+          "chat",
+          "Daily talks"
+        ],
+        [
+          "up",
+          "Improvement"
+        ]
+      ],
+      "origin": "core9",
+      "art_status": "candidate",
+      "focus": "get better"
+    },
+    {
+      "id": "get-04",
+      "pattern": "get someone to do something",
+      "meaning": "persuade or arrange for someone to act",
+      "sentence": "We managed to get the landlord to fix the heating after we explained how cold the apartment had become.",
+      "visual_contract": "Request from tenant; landlord acts; heating restored.",
+      "status": "authored_candidate",
+      "word": "get",
+      "source": "https://dictionary.cambridge.org/dictionary/english/get",
+      "boundary": "Do not reduce every sense to obtain; get + adjective, get + object + to-infinitive and idiomatic combinations differ.",
+      "cue": "The flat was cold. You explained the problem and the landlord fixed the heating. What did you manage to do?",
+      "transfer": "A printer is broken. You persuaded a colleague to repair it. Explain what happened.",
+      "nodes": [
+        [
+          "house",
+          "Cold flat"
+        ],
+        [
+          "chat",
+          "Request"
+        ],
+        [
+          "tool",
+          "Heating fixed"
+        ]
+      ],
+      "origin": "core9",
+      "art_status": "candidate",
+      "focus": "get someone to do something"
+    },
+    {
+      "id": "get-05",
+      "pattern": "get something done",
+      "meaning": "cause or arrange completion",
+      "sentence": "I need to get my passport renewed before the end of the month because I am travelling abroad for work.",
+      "visual_contract": "Planned renewal process before deadline; do not imply renewal already happened.",
+      "status": "authored_candidate",
+      "word": "get",
+      "source": "https://dictionary.cambridge.org/dictionary/english/get",
+      "boundary": "Do not reduce every sense to obtain; get + adjective, get + object + to-infinitive and idiomatic combinations differ.",
+      "cue": "You need a renewed passport before a work trip at the end of the month. Explain your plan.",
+      "transfer": "Your bicycle needs a repair before a weekend trip. Explain what you need to arrange.",
+      "nodes": [
+        [
+          "doc",
+          "Passport"
+        ],
+        [
+          "tool",
+          "Renewal needed"
+        ],
+        [
+          "clock",
+          "Deadline"
+        ]
+      ],
+      "origin": "core9",
+      "art_status": "candidate",
+      "focus": "get something done"
+    },
+    {
+      "id": "get-06",
+      "pattern": "get over a problem",
+      "meaning": "recover from a difficulty",
+      "sentence": "It took her several months to get over the disappointment of losing the job she had worked so hard to keep.",
+      "visual_contract": "Recovery curve over time; not physical crossing.",
+      "status": "authored_candidate",
+      "word": "get",
+      "source": "https://dictionary.cambridge.org/dictionary/english/get",
+      "boundary": "Do not reduce every sense to obtain; get + adjective, get + object + to-infinitive and idiomatic combinations differ.",
+      "cue": "She lost a job she cared about. After several months she recovered from the disappointment. Describe this.",
+      "transfer": "A friend is recovering after a failed exam. Explain how things have changed.",
+      "nodes": [
+        [
+          "down",
+          "Job loss"
+        ],
+        [
+          "clock",
+          "Months"
+        ],
+        [
+          "up",
+          "Recovery"
+        ]
+      ],
+      "origin": "core9",
+      "art_status": "candidate",
+      "focus": "get over a problem"
+    },
+    {
+      "id": "go-01",
+      "pattern": "go to work",
+      "meaning": "move to a destination",
+      "sentence": "I usually go to work by train because driving through the city during the morning rush hour takes much longer.",
+      "visual_contract": "Person moves to workplace.",
+      "status": "authored_candidate",
+      "word": "go",
+      "source": "https://dictionary.cambridge.org/dictionary/english/go",
+      "boundary": "go to + place vs go + adjective in certain collocations; not every adjective naturally follows go.",
+      "cue": "You travel to work by train because driving in rush hour is slower. Explain your usual journey.",
+      "transfer": "A friend asks how you travel to class and why. Tell them.",
+      "nodes": [
+        [
+          "train",
+          "Train"
+        ],
+        [
+          "building",
+          "Work"
+        ]
+      ],
+      "origin": "core9",
+      "art_status": "candidate",
+      "focus": "go to work"
+    },
+    {
+      "id": "go-02",
+      "pattern": "go for a walk",
+      "meaning": "do a recreational activity",
+      "sentence": "Whenever I feel stressed after a long day at work, I go for a walk around the park near my apartment.",
+      "visual_contract": "Person follows walking route in park.",
+      "status": "authored_candidate",
+      "word": "go",
+      "source": "https://dictionary.cambridge.org/dictionary/english/go",
+      "boundary": "go to + place vs go + adjective in certain collocations; not every adjective naturally follows go.",
+      "cue": "After a stressful day, you walk in the park near your home. Tell a friend what helps.",
+      "transfer": "You feel tense after studying. Tell a friend what you do to relax.",
+      "nodes": [
+        [
+          "down",
+          "Stress"
+        ],
+        [
+          "person",
+          "Walking"
+        ],
+        [
+          "tree",
+          "Park"
+        ]
+      ],
+      "origin": "core9",
+      "art_status": "candidate",
+      "focus": "go for a walk"
+    },
+    {
+      "id": "go-03",
+      "pattern": "go wrong",
+      "meaning": "develop a problem",
+      "sentence": "Something went wrong with the payment while I was booking my flight, so I had to contact customer support.",
+      "visual_contract": "Expected process interrupted by error.",
+      "status": "authored_candidate",
+      "word": "go",
+      "source": "https://dictionary.cambridge.org/dictionary/english/go",
+      "boundary": "go to + place vs go + adjective in certain collocations; not every adjective naturally follows go.",
+      "cue": "A flight payment failed and you contacted customer support. Explain the issue.",
+      "transfer": "Your online shopping payment fails. Explain what happened to the support agent.",
+      "nodes": [
+        [
+          "card",
+          "Payment"
+        ],
+        [
+          "cross",
+          "Failure"
+        ],
+        [
+          "chat",
+          "Support"
+        ]
+      ],
+      "origin": "core9",
+      "art_status": "candidate",
+      "focus": "go wrong"
+    },
+    {
+      "id": "go-04",
+      "pattern": "go through",
+      "meaning": "experience a difficult period",
+      "sentence": "Our team went through a difficult period when several people left, but we managed to keep the project on track.",
+      "visual_contract": "Timeline spanning hardship, continuing project.",
+      "status": "authored_candidate",
+      "word": "go",
+      "source": "https://dictionary.cambridge.org/dictionary/english/go",
+      "boundary": "go to + place vs go + adjective in certain collocations; not every adjective naturally follows go.",
+      "cue": "Several team members left. The team faced a difficult period but kept the project on track. Describe it.",
+      "transfer": "A sports team loses several players but keeps training. Describe their experience.",
+      "nodes": [
+        [
+          "group",
+          "Team"
+        ],
+        [
+          "down",
+          "Hard period"
+        ],
+        [
+          "up",
+          "Project continues"
+        ]
+      ],
+      "origin": "core9",
+      "art_status": "candidate",
+      "focus": "go through"
+    },
+    {
+      "id": "go-05",
+      "pattern": "go ahead",
+      "meaning": "proceed",
+      "sentence": "You can go ahead with the booking as soon as you have checked that everyone is available on the same day.",
+      "visual_contract": "Check complete then action proceeds.",
+      "status": "authored_candidate",
+      "word": "go",
+      "source": "https://dictionary.cambridge.org/dictionary/english/go",
+      "boundary": "go to + place vs go + adjective in certain collocations; not every adjective naturally follows go.",
+      "cue": "A booking can proceed after everyone's availability is confirmed. Tell a colleague what to do.",
+      "transfer": "A meeting can proceed once the room is confirmed. Tell your colleague.",
+      "nodes": [
+        [
+          "check",
+          "Availability"
+        ],
+        [
+          "calendar",
+          "Booking"
+        ]
+      ],
+      "origin": "core9",
+      "art_status": "candidate",
+      "focus": "go ahead"
+    },
+    {
+      "id": "take-01",
+      "pattern": "take something with you",
+      "meaning": "carry it when going somewhere",
+      "sentence": "I always take a bottle of water with me when I go hiking because there are no shops along the route.",
+      "visual_contract": "Person moves with bottle.",
+      "status": "authored_candidate",
+      "word": "take",
+      "source": "https://dictionary.cambridge.org/dictionary/english/take",
+      "boundary": "take a bus, take time, and carry an object are different constructions; have/take a break may overlap.",
+      "cue": "You carry water when hiking because there are no shops on the route. Explain your habit.",
+      "transfer": "You are going on a long train trip with no food service. Explain what you will bring.",
+      "nodes": [
+        [
+          "person",
+          "Hiker"
+        ],
+        [
+          "bag",
+          "Water"
+        ],
+        [
+          "tree",
+          "Trail"
+        ]
+      ],
+      "origin": "core9",
+      "art_status": "candidate",
+      "focus": "take something with you"
+    },
+    {
+      "id": "take-02",
+      "pattern": "take the bus",
+      "meaning": "use transport",
+      "sentence": "We decided to take the bus to the airport because it was much cheaper than paying for a taxi that early in the morning.",
+      "visual_contract": "People inside bus, then airport.",
+      "status": "authored_candidate",
+      "word": "take",
+      "source": "https://dictionary.cambridge.org/dictionary/english/take",
+      "boundary": "take a bus, take time, and carry an object are different constructions; have/take a break may overlap.",
+      "cue": "You chose a bus to the airport instead of an expensive taxi. Explain your choice.",
+      "transfer": "The subway is closed and a bus is available. Tell a friend how you will travel.",
+      "nodes": [
+        [
+          "bus",
+          "Bus"
+        ],
+        [
+          "plane",
+          "Airport"
+        ]
+      ],
+      "origin": "core9",
+      "art_status": "candidate",
+      "focus": "take the bus"
+    },
+    {
+      "id": "take-03",
+      "pattern": "it takes time",
+      "meaning": "require time",
+      "sentence": "It takes about forty minutes to get from my apartment to the office when the trains are running on schedule.",
+      "visual_contract": "Departure and arrival on 40-minute timeline.",
+      "status": "authored_candidate",
+      "word": "take",
+      "source": "https://dictionary.cambridge.org/dictionary/english/take",
+      "boundary": "take a bus, take time, and carry an object are different constructions; have/take a break may overlap.",
+      "cue": "The journey from your apartment to the office lasts about forty minutes when trains run normally. Explain.",
+      "transfer": "A friend asks how long it takes to walk from your home to the shop. Answer naturally.",
+      "nodes": [
+        [
+          "house",
+          "Home"
+        ],
+        [
+          "clock",
+          "40 min"
+        ],
+        [
+          "building",
+          "Office"
+        ]
+      ],
+      "origin": "core9",
+      "art_status": "candidate",
+      "focus": "it takes time"
+    },
+    {
+      "id": "take-04",
+      "pattern": "take a break",
+      "meaning": "stop an activity briefly",
+      "sentence": "If you have been staring at the same screen for several hours, you should take a break and walk around for a few minutes.",
+      "visual_contract": "Work pauses, person walks.",
+      "status": "authored_candidate",
+      "word": "take",
+      "source": "https://dictionary.cambridge.org/dictionary/english/take",
+      "boundary": "take a bus, take time, and carry an object are different constructions; have/take a break may overlap.",
+      "cue": "Someone has stared at a screen for hours. Suggest a short rest and a walk.",
+      "transfer": "A colleague has worked without resting all morning. Suggest something helpful.",
+      "nodes": [
+        [
+          "work",
+          "Screen"
+        ],
+        [
+          "pause",
+          "Pause"
+        ],
+        [
+          "person",
+          "Walk"
+        ]
+      ],
+      "origin": "core9",
+      "art_status": "candidate",
+      "focus": "take a break"
+    },
+    {
+      "id": "take-05",
+      "pattern": "take advice",
+      "meaning": "act on advice",
+      "sentence": "I decided to take her advice and apply for the position even though I was not sure I had enough experience.",
+      "visual_contract": "Advice leads to the decision to apply; do not show a completed application.",
+      "status": "authored_candidate",
+      "word": "take",
+      "source": "https://dictionary.cambridge.org/dictionary/english/take",
+      "boundary": "take a bus, take time, and carry an object are different constructions; have/take a break may overlap.",
+      "cue": "You followed her advice and decided to apply for a job despite uncertainty. Describe the decision.",
+      "transfer": "A friend suggests joining a course. You decide to follow the suggestion. Explain.",
+      "nodes": [
+        [
+          "chat",
+          "Advice"
+        ],
+        [
+          "check",
+          "Decision"
+        ],
+        [
+          "doc",
+          "Application planned"
+        ]
+      ],
+      "origin": "core9",
+      "art_status": "candidate",
+      "focus": "take advice"
+    },
+    {
+      "id": "make-01",
+      "pattern": "make dinner",
+      "meaning": "prepare or create",
+      "sentence": "I offered to make dinner for everyone because my parents had spent most of the afternoon helping me move into my new place.",
+      "visual_contract": "Ingredients become meal.",
+      "status": "authored_candidate",
+      "word": "make",
+      "source": "https://dictionary.cambridge.org/dictionary/english/make",
+      "boundary": "make a decision vs do research; activity/result is a helpful tendency, not a universal selection rule.",
+      "cue": "Your parents helped you move. You offer to prepare dinner for everyone. Tell them.",
+      "transfer": "Your friends helped clean your flat. Offer to prepare lunch.",
+      "nodes": [
+        [
+          "bag",
+          "Ingredients"
+        ],
+        [
+          "food",
+          "Dinner"
+        ]
+      ],
+      "origin": "core9",
+      "art_status": "candidate",
+      "focus": "make dinner"
+    },
+    {
+      "id": "make-02",
+      "pattern": "make a decision",
+      "meaning": "choose after considering",
+      "sentence": "We need to make a decision about which apartment to rent before the landlord offers it to someone else.",
+      "visual_contract": "Two options, selected one.",
+      "status": "authored_candidate",
+      "word": "make",
+      "source": "https://dictionary.cambridge.org/dictionary/english/make",
+      "boundary": "make a decision vs do research; activity/result is a helpful tendency, not a universal selection rule.",
+      "cue": "You must choose an apartment before someone else rents it. Explain the urgency.",
+      "transfer": "You must choose between two train tickets before they sell out. Explain your decision.",
+      "nodes": [
+        [
+          "house",
+          "Option A"
+        ],
+        [
+          "check",
+          "Choose"
+        ],
+        [
+          "house",
+          "Option B"
+        ]
+      ],
+      "origin": "core9",
+      "art_status": "candidate",
+      "focus": "make a decision"
+    },
+    {
+      "id": "make-03",
+      "pattern": "make progress",
+      "meaning": "advance toward a goal",
+      "sentence": "Although the first few weeks were difficult, I made real progress once I started practising a little English every morning.",
+      "visual_contract": "Same goal, distance decreases.",
+      "status": "authored_candidate",
+      "word": "make",
+      "source": "https://dictionary.cambridge.org/dictionary/english/make",
+      "boundary": "make a decision vs do research; activity/result is a helpful tendency, not a universal selection rule.",
+      "cue": "The first weeks were hard. Daily English practice led to improvement. Describe your progress.",
+      "transfer": "You practised swimming every morning and improved. Tell a friend.",
+      "nodes": [
+        [
+          "down",
+          "Early difficulty"
+        ],
+        [
+          "clock",
+          "Daily practice"
+        ],
+        [
+          "up",
+          "Improvement"
+        ]
+      ],
+      "origin": "core9",
+      "art_status": "candidate",
+      "focus": "make progress"
+    },
+    {
+      "id": "make-04",
+      "pattern": "make someone feel better",
+      "meaning": "cause a state",
+      "sentence": "Her message made me feel much better because I finally knew that someone understood what I was going through.",
+      "visual_contract": "Message triggers improved feeling.",
+      "status": "authored_candidate",
+      "word": "make",
+      "source": "https://dictionary.cambridge.org/dictionary/english/make",
+      "boundary": "make a decision vs do research; activity/result is a helpful tendency, not a universal selection rule.",
+      "cue": "A message shows someone understands your problem. It improves how you feel. Explain.",
+      "transfer": "Your friend sends a kind message when you feel worried. Describe the effect.",
+      "nodes": [
+        [
+          "mail",
+          "Message"
+        ],
+        [
+          "person",
+          "Feeling better"
+        ]
+      ],
+      "origin": "core9",
+      "art_status": "candidate",
+      "focus": "make someone feel better"
+    },
+    {
+      "id": "make-05",
+      "pattern": "make someone wait",
+      "meaning": "cause an action",
+      "sentence": "The delayed train made us wait outside the station for almost an hour before we could continue our journey.",
+      "visual_contract": "Delay causes waiting; active make + object + bare verb.",
+      "status": "authored_candidate",
+      "word": "make",
+      "source": "https://dictionary.cambridge.org/dictionary/english/make",
+      "boundary": "make a decision vs do research; activity/result is a helpful tendency, not a universal selection rule.",
+      "cue": "A delayed train caused you to wait outside for nearly an hour. Explain what happened.",
+      "transfer": "A late delivery causes your team to wait. Explain the situation.",
+      "nodes": [
+        [
+          "train",
+          "Delay"
+        ],
+        [
+          "clock",
+          "Nearly 1 hour"
+        ],
+        [
+          "person",
+          "Waiting"
+        ]
+      ],
+      "origin": "core9",
+      "art_status": "candidate",
+      "focus": "make someone wait"
+    },
+    {
+      "id": "do-01",
+      "pattern": "do the shopping",
+      "meaning": "perform a task",
+      "sentence": "I usually do the shopping on my way home from work so that I can spend more time with my family at the weekend.",
+      "visual_contract": "Person completes shopping task.",
+      "status": "authored_candidate",
+      "word": "do",
+      "source": "https://dictionary.cambridge.org/dictionary/english/do",
+      "boundary": "do is also an auxiliary; do a task and make a result are tendencies with conventional exceptions.",
+      "cue": "You buy groceries on your way home to free up your weekend. Explain your routine.",
+      "transfer": "You buy food after class to keep Saturday free. Tell a friend.",
+      "nodes": [
+        [
+          "work",
+          "Work"
+        ],
+        [
+          "bag",
+          "Groceries"
+        ],
+        [
+          "house",
+          "Home"
+        ]
+      ],
+      "origin": "core9",
+      "art_status": "candidate",
+      "focus": "do the shopping"
+    },
+    {
+      "id": "do-02",
+      "pattern": "do research",
+      "meaning": "investigate",
+      "sentence": "Before we choose a new computer, we should do some research to find out which model offers the best value for money.",
+      "visual_contract": "Compare evidence before decision.",
+      "status": "authored_candidate",
+      "word": "do",
+      "source": "https://dictionary.cambridge.org/dictionary/english/do",
+      "boundary": "do is also an auxiliary; do a task and make a result are tendencies with conventional exceptions.",
+      "cue": "Before choosing a computer, you want to compare information about value. Tell your friend.",
+      "transfer": "You need a new phone. Explain what you will investigate before buying.",
+      "nodes": [
+        [
+          "doc",
+          "Information"
+        ],
+        [
+          "search",
+          "Compare"
+        ],
+        [
+          "check",
+          "Choice"
+        ]
+      ],
+      "origin": "core9",
+      "art_status": "candidate",
+      "focus": "do research"
+    },
+    {
+      "id": "do-03",
+      "pattern": "do your best",
+      "meaning": "make your greatest effort",
+      "sentence": "You may not be able to answer every question in the interview, but you can still do your best to explain your experience clearly.",
+      "visual_contract": "Effort toward goal; no guaranteed outcome.",
+      "status": "authored_candidate",
+      "word": "do",
+      "source": "https://dictionary.cambridge.org/dictionary/english/do",
+      "boundary": "do is also an auxiliary; do a task and make a result are tendencies with conventional exceptions.",
+      "cue": "A friend may not answer every interview question. Encourage them to explain their experience clearly.",
+      "transfer": "Your friend worries about an exam. Encourage them to give their best effort.",
+      "nodes": [
+        [
+          "person",
+          "Candidate"
+        ],
+        [
+          "up",
+          "Effort"
+        ],
+        [
+          "doc",
+          "Interview"
+        ]
+      ],
+      "origin": "core9",
+      "art_status": "candidate",
+      "focus": "do your best"
+    },
+    {
+      "id": "do-04",
+      "pattern": "do something about",
+      "meaning": "take action on a problem",
+      "sentence": "We have been getting the same complaints for weeks, so it is time to do something about the problem instead of ignoring it.",
+      "visual_contract": "Repeated issue → action.",
+      "status": "authored_candidate",
+      "word": "do",
+      "source": "https://dictionary.cambridge.org/dictionary/english/do",
+      "boundary": "do is also an auxiliary; do a task and make a result are tendencies with conventional exceptions.",
+      "cue": "The same complaints have continued for weeks. Tell your team that action is needed.",
+      "transfer": "Your neighbours repeatedly report a broken lift. Tell the building manager what needs to happen.",
+      "nodes": [
+        [
+          "chat",
+          "Complaints"
+        ],
+        [
+          "clock",
+          "Weeks"
+        ],
+        [
+          "tool",
+          "Action"
+        ]
+      ],
+      "origin": "core9",
+      "art_status": "candidate",
+      "focus": "do something about"
+    },
+    {
+      "id": "do-05",
+      "pattern": "do you know",
+      "meaning": "form a present-tense question",
+      "sentence": "Do you know where I can get a replacement key if I lose the one that came with the apartment?",
+      "visual_contract": "Question bubble and unknown information; do auxiliary, know main verb.",
+      "status": "authored_candidate",
+      "word": "do",
+      "source": "https://dictionary.cambridge.org/dictionary/english/do",
+      "boundary": "do is also an auxiliary; do a task and make a result are tendencies with conventional exceptions.",
+      "cue": "You might lose your apartment key. Ask where you can obtain a replacement.",
+      "transfer": "You lost your travel card. Ask a station employee where to obtain another one.",
+      "nodes": [
+        [
+          "key",
+          "Key"
+        ],
+        [
+          "cross",
+          "Lost?"
+        ],
+        [
+          "chat",
+          "Ask"
+        ]
+      ],
+      "origin": "core9",
+      "art_status": "candidate",
+      "focus": "do you know"
+    },
+    {
+      "id": "have-01",
+      "pattern": "have a key",
+      "meaning": "possess something",
+      "sentence": "I have a spare key in my bag in case my sister gets home before I have finished work at the office.",
+      "visual_contract": "Person has a spare key in bag; ownership not asserted.",
+      "status": "authored_candidate",
+      "word": "have",
+      "source": "https://dictionary.cambridge.org/dictionary/english/have",
+      "boundary": "Possession, experiences, have to and perfect auxiliary are distinct; have a break and take a break both possible.",
+      "cue": "A spare key is in your bag in case your sister arrives before you finish work. Explain.",
+      "transfer": "You carry a spare charger because a colleague may need it. Explain your reason.",
+      "nodes": [
+        [
+          "bag",
+          "Bag"
+        ],
+        [
+          "key",
+          "Spare key"
+        ]
+      ],
+      "origin": "core9",
+      "art_status": "candidate",
+      "focus": "have a key"
+    },
+    {
+      "id": "have-02",
+      "pattern": "have a chat",
+      "meaning": "experience a conversation",
+      "sentence": "We should have a chat with the new manager before the meeting so that we understand what she expects from the team.",
+      "visual_contract": "Two people exchange speech.",
+      "status": "authored_candidate",
+      "word": "have",
+      "source": "https://dictionary.cambridge.org/dictionary/english/have",
+      "boundary": "Possession, experiences, have to and perfect auxiliary are distinct; have a break and take a break both possible.",
+      "cue": "You want to talk to the new manager before a meeting to understand her expectations. Suggest it.",
+      "transfer": "A new teacher starts tomorrow. Suggest a brief conversation before class.",
+      "nodes": [
+        [
+          "person",
+          "Colleague"
+        ],
+        [
+          "chat",
+          "Conversation"
+        ],
+        [
+          "person",
+          "Manager"
+        ]
+      ],
+      "origin": "core9",
+      "art_status": "candidate",
+      "focus": "have a chat"
+    },
+    {
+      "id": "have-03",
+      "pattern": "have a problem",
+      "meaning": "experience difficulty",
+      "sentence": "If you have a problem with the payment system, please contact our support team before you try to send the money again.",
+      "visual_contract": "Problem affects user; support contact.",
+      "status": "authored_candidate",
+      "word": "have",
+      "source": "https://dictionary.cambridge.org/dictionary/english/have",
+      "boundary": "Possession, experiences, have to and perfect auxiliary are distinct; have a break and take a break both possible.",
+      "cue": "Someone experiences a payment problem. Tell them to contact support before trying again.",
+      "transfer": "Your friend cannot log in to a service. Give helpful instructions.",
+      "nodes": [
+        [
+          "card",
+          "Payment"
+        ],
+        [
+          "cross",
+          "Problem"
+        ],
+        [
+          "chat",
+          "Support"
+        ]
+      ],
+      "origin": "core9",
+      "art_status": "candidate",
+      "focus": "have a problem"
+    },
+    {
+      "id": "have-04",
+      "pattern": "have to leave",
+      "meaning": "be required to act",
+      "sentence": "I have to leave the meeting a little early because I promised to pick up my daughter from school this afternoon.",
+      "visual_contract": "External obligation constrains schedule.",
+      "status": "authored_candidate",
+      "word": "have",
+      "source": "https://dictionary.cambridge.org/dictionary/english/have",
+      "boundary": "Possession, experiences, have to and perfect auxiliary are distinct; have a break and take a break both possible.",
+      "cue": "You promised to collect your daughter from school and must leave a meeting early. Explain.",
+      "transfer": "You need to leave lunch early for a doctor's appointment. Tell your friend.",
+      "nodes": [
+        [
+          "calendar",
+          "Meeting"
+        ],
+        [
+          "clock",
+          "Leave early"
+        ],
+        [
+          "house",
+          "School"
+        ]
+      ],
+      "origin": "core9",
+      "art_status": "candidate",
+      "focus": "have to leave"
+    },
+    {
+      "id": "have-05",
+      "pattern": "have finished",
+      "meaning": "perfect auxiliary",
+      "sentence": "I have finished the report you asked for, so you can read it before we discuss the results at tomorrow’s meeting.",
+      "visual_contract": "Earlier completion matters now; use timeline.",
+      "status": "authored_candidate",
+      "word": "have",
+      "source": "https://dictionary.cambridge.org/dictionary/english/have",
+      "boundary": "Possession, experiences, have to and perfect auxiliary are distinct; have a break and take a break both possible.",
+      "cue": "You completed the requested report. Tell your colleague they can read it before tomorrow's discussion.",
+      "transfer": "You finished a presentation yesterday. Tell your manager it is ready for review.",
+      "nodes": [
+        [
+          "doc",
+          "Report"
+        ],
+        [
+          "check",
+          "Complete"
+        ],
+        [
+          "calendar",
+          "Tomorrow"
+        ]
+      ],
+      "origin": "core9",
+      "art_status": "candidate",
+      "focus": "have finished"
+    },
+    {
+      "id": "give-01",
+      "pattern": "give someone a key",
+      "meaning": "transfer an object",
+      "sentence": "I gave my neighbour a spare key before I went away because she had offered to water my plants while I was on holiday.",
+      "visual_contract": "Key moves from speaker to neighbour.",
+      "status": "authored_candidate",
+      "word": "give",
+      "source": "https://dictionary.cambridge.org/dictionary/english/give",
+      "boundary": "give can transfer an object, opportunity or information; idioms such as give up need separate verification.",
+      "cue": "You left your neighbour a spare key so she could water your plants while you were away. Explain.",
+      "transfer": "You leave a friend a key so they can feed your cat. Tell another friend.",
+      "nodes": [
+        [
+          "person",
+          "You"
+        ],
+        [
+          "key",
+          "Key"
+        ],
+        [
+          "person",
+          "Neighbour"
+        ]
+      ],
+      "origin": "core9",
+      "art_status": "candidate",
+      "focus": "give someone a key"
+    },
+    {
+      "id": "give-02",
+      "pattern": "give advice",
+      "meaning": "offer guidance",
+      "sentence": "My colleague gave me some useful advice about how to prepare for the interview and explain the work I had done.",
+      "visual_contract": "Advice flows to recipient.",
+      "status": "authored_candidate",
+      "word": "give",
+      "source": "https://dictionary.cambridge.org/dictionary/english/give",
+      "boundary": "give can transfer an object, opportunity or information; idioms such as give up need separate verification.",
+      "cue": "A colleague offered helpful interview preparation advice. Tell a friend about it.",
+      "transfer": "A teacher suggests ways to improve a presentation. Tell your classmates.",
+      "nodes": [
+        [
+          "person",
+          "Colleague"
+        ],
+        [
+          "chat",
+          "Advice"
+        ],
+        [
+          "person",
+          "You"
+        ]
+      ],
+      "origin": "core9",
+      "art_status": "candidate",
+      "focus": "give advice"
+    },
+    {
+      "id": "give-03",
+      "pattern": "give someone a chance",
+      "meaning": "provide an opportunity",
+      "sentence": "I hope the company will give me a chance to show what I can do even though I have not worked in this industry before.",
+      "visual_contract": "Opportunity opens; outcome unknown.",
+      "status": "authored_candidate",
+      "word": "give",
+      "source": "https://dictionary.cambridge.org/dictionary/english/give",
+      "boundary": "give can transfer an object, opportunity or information; idioms such as give up need separate verification.",
+      "cue": "You want a company to offer you an opportunity despite having no industry experience. Explain.",
+      "transfer": "You have never led a project. Ask your manager for an opportunity to try.",
+      "nodes": [
+        [
+          "building",
+          "Company"
+        ],
+        [
+          "door",
+          "Opportunity"
+        ],
+        [
+          "person",
+          "Applicant"
+        ]
+      ],
+      "origin": "core9",
+      "art_status": "candidate",
+      "focus": "give someone a chance"
+    },
+    {
+      "id": "give-04",
+      "pattern": "give a presentation",
+      "meaning": "perform a speech",
+      "sentence": "She will give a presentation about the project on Friday, after everyone has had time to read the report and prepare their questions.",
+      "visual_contract": "Speaker delivers presentation to group.",
+      "status": "authored_candidate",
+      "word": "give",
+      "source": "https://dictionary.cambridge.org/dictionary/english/give",
+      "boundary": "give can transfer an object, opportunity or information; idioms such as give up need separate verification.",
+      "cue": "She will speak about a project on Friday after colleagues read a report. Tell someone the schedule.",
+      "transfer": "You will speak about your research next week. Tell a colleague.",
+      "nodes": [
+        [
+          "doc",
+          "Report"
+        ],
+        [
+          "calendar",
+          "Friday"
+        ],
+        [
+          "group",
+          "Audience"
+        ]
+      ],
+      "origin": "core9",
+      "art_status": "candidate",
+      "focus": "give a presentation"
+    },
+    {
+      "id": "give-05",
+      "pattern": "give up",
+      "meaning": "stop trying or doing",
+      "sentence": "He nearly gave up learning to drive after failing his first test, but his friends encouraged him to try one more time.",
+      "visual_contract": "Effort nearly stops; continuation after encouragement.",
+      "status": "authored_candidate",
+      "word": "give",
+      "source": "https://dictionary.cambridge.org/dictionary/english/give",
+      "boundary": "give can transfer an object, opportunity or information; idioms such as give up need separate verification.",
+      "cue": "He nearly stopped trying to learn driving after failing a test, but friends encouraged him. Describe this.",
+      "transfer": "A friend almost stops learning guitar after a setback but tries again. Describe what happened.",
+      "nodes": [
+        [
+          "down",
+          "Failed test"
+        ],
+        [
+          "chat",
+          "Encouragement"
+        ],
+        [
+          "up",
+          "Try again"
+        ]
+      ],
+      "origin": "core9",
+      "art_status": "candidate",
+      "focus": "give up"
+    },
+    {
+      "id": "set-01",
+      "pattern": "set a goal",
+      "meaning": "establish a target",
+      "sentence": "I set myself a goal of having one conversation in English every day so that I would become more comfortable speaking to strangers.",
+      "visual_contract": "Goal marker on progress scale.",
+      "status": "authored_candidate",
+      "word": "set",
+      "source": "https://dictionary.cambridge.org/dictionary/english/set",
+      "boundary": "set often establishes a target, rule or setting; not a universal synonym for put or make.",
+      "cue": "You establish a target of one English conversation each day. Explain why.",
+      "transfer": "You want to run three times a week. Tell a friend about your target.",
+      "nodes": [
+        [
+          "calendar",
+          "Daily"
+        ],
+        [
+          "chat",
+          "One conversation"
+        ],
+        [
+          "up",
+          "Confidence"
+        ]
+      ],
+      "origin": "core9",
+      "art_status": "candidate",
+      "focus": "set a goal"
+    },
+    {
+      "id": "set-02",
+      "pattern": "set a limit",
+      "meaning": "establish a boundary",
+      "sentence": "We decided to set a limit on how much we could spend each week because we wanted to save enough money for our trip.",
+      "visual_contract": "Budget upper bound; spending variable.",
+      "status": "authored_candidate",
+      "word": "set",
+      "source": "https://dictionary.cambridge.org/dictionary/english/set",
+      "boundary": "set often establishes a target, rule or setting; not a universal synonym for put or make.",
+      "cue": "You agree on a weekly spending maximum to save for a trip. Explain the plan.",
+      "transfer": "You are planning a party with a fixed budget. Explain what your group should decide.",
+      "nodes": [
+        [
+          "card",
+          "Spending"
+        ],
+        [
+          "line",
+          "Weekly maximum"
+        ],
+        [
+          "plane",
+          "Trip"
+        ]
+      ],
+      "origin": "core9",
+      "art_status": "candidate",
+      "focus": "set a limit"
+    },
+    {
+      "id": "set-03",
+      "pattern": "set the alarm",
+      "meaning": "configure a device",
+      "sentence": "I set the alarm for six in the morning because I needed enough time to get ready and catch the first train.",
+      "visual_contract": "Alarm set to 6:00; no claim about previous setting.",
+      "status": "authored_candidate",
+      "word": "set",
+      "source": "https://dictionary.cambridge.org/dictionary/english/set",
+      "boundary": "set often establishes a target, rule or setting; not a universal synonym for put or make.",
+      "cue": "You configure an alarm for six to catch an early train. Explain your plan.",
+      "transfer": "Your flight is early tomorrow. Tell your companion what time you will arrange for your alarm.",
+      "nodes": [
+        [
+          "clock",
+          "06:00"
+        ],
+        [
+          "train",
+          "First train"
+        ]
+      ],
+      "origin": "core9",
+      "art_status": "candidate",
+      "focus": "set the alarm"
+    },
+    {
+      "id": "set-04",
+      "pattern": "set a date",
+      "meaning": "choose a scheduled time",
+      "sentence": "We cannot set a date for the meeting until we know when all the people involved will be back from their holidays.",
+      "visual_contract": "Calendar choice depends on availability.",
+      "status": "authored_candidate",
+      "word": "set",
+      "source": "https://dictionary.cambridge.org/dictionary/english/set",
+      "boundary": "set often establishes a target, rule or setting; not a universal synonym for put or make.",
+      "cue": "You cannot choose a meeting date before everyone returns from holidays. Explain.",
+      "transfer": "A team dinner depends on when everyone is available. Explain what needs to happen.",
+      "nodes": [
+        [
+          "group",
+          "Availability"
+        ],
+        [
+          "calendar",
+          "Date pending"
+        ]
+      ],
+      "origin": "core9",
+      "art_status": "candidate",
+      "focus": "set a date"
+    },
+    {
+      "id": "set-05",
+      "pattern": "set up a meeting",
+      "meaning": "arrange an event",
+      "sentence": "Could you set up a meeting with the support team so that we can find out why the new system keeps failing?",
+      "visual_contract": "Meeting scheduled between people.",
+      "status": "authored_candidate",
+      "word": "set",
+      "source": "https://dictionary.cambridge.org/dictionary/english/set",
+      "boundary": "set often establishes a target, rule or setting; not a universal synonym for put or make.",
+      "cue": "Ask a colleague to arrange a meeting with support about repeated system failures.",
+      "transfer": "A delivery issue needs a discussion with a supplier. Ask a colleague to arrange it.",
+      "nodes": [
+        [
+          "cross",
+          "System failure"
+        ],
+        [
+          "calendar",
+          "Meeting"
+        ],
+        [
+          "group",
+          "Support team"
+        ]
+      ],
+      "origin": "core9",
+      "art_status": "candidate",
+      "focus": "set up a meeting"
+    },
+    {
+      "id": "put-01",
+      "pattern": "put something somewhere",
+      "meaning": "move to a location",
+      "sentence": "Please put the documents on my desk when you come in so that I can look through them before the meeting starts.",
+      "visual_contract": "Documents move onto desk.",
+      "status": "authored_candidate",
+      "word": "put",
+      "source": "https://dictionary.cambridge.org/dictionary/english/put",
+      "boundary": "Physical placement, figurative effects, expression and phrasal verbs are not freely interchangeable.",
+      "cue": "Ask someone to place documents on your desk before a meeting.",
+      "transfer": "Ask a colleague to leave a parcel on the shelf before you arrive.",
+      "nodes": [
+        [
+          "doc",
+          "Documents"
+        ],
+        [
+          "work",
+          "Desk"
+        ]
+      ],
+      "origin": "core9",
+      "art_status": "candidate",
+      "focus": "put something somewhere"
+    },
+    {
+      "id": "put-02",
+      "pattern": "put pressure on",
+      "meaning": "apply pressure",
+      "sentence": "The short deadline put a lot of pressure on our team because we still had several important problems to solve before the launch.",
+      "visual_contract": "Deadline presses on team; not physical force.",
+      "status": "authored_candidate",
+      "word": "put",
+      "source": "https://dictionary.cambridge.org/dictionary/english/put",
+      "boundary": "Physical placement, figurative effects, expression and phrasal verbs are not freely interchangeable.",
+      "cue": "A short deadline and unresolved problems created stress for your team. Explain.",
+      "transfer": "A sudden increase in orders causes stress for a small team. Describe the effect.",
+      "nodes": [
+        [
+          "clock",
+          "Short deadline"
+        ],
+        [
+          "group",
+          "Team"
+        ],
+        [
+          "down",
+          "Stress"
+        ]
+      ],
+      "origin": "core9",
+      "art_status": "candidate",
+      "focus": "put pressure on"
+    },
+    {
+      "id": "put-03",
+      "pattern": "put it another way",
+      "meaning": "express differently",
+      "sentence": "Let me put it another way because I think my first explanation made the process sound more complicated than it really is.",
+      "visual_contract": "Same idea, two formulations.",
+      "status": "authored_candidate",
+      "word": "put",
+      "source": "https://dictionary.cambridge.org/dictionary/english/put",
+      "boundary": "Physical placement, figurative effects, expression and phrasal verbs are not freely interchangeable.",
+      "cue": "Your first explanation was too complicated. Offer to express the same idea differently.",
+      "transfer": "Someone misunderstands your directions. Offer to explain them another way.",
+      "nodes": [
+        [
+          "chat",
+          "Explanation A"
+        ],
+        [
+          "chat",
+          "Explanation B"
+        ]
+      ],
+      "origin": "core9",
+      "art_status": "candidate",
+      "focus": "put it another way"
+    },
+    {
+      "id": "put-04",
+      "pattern": "put off",
+      "meaning": "delay",
+      "sentence": "We decided to put off the trip until next month because the weather forecast was not good and several people were unavailable.",
+      "visual_contract": "Event moved later on calendar.",
+      "status": "authored_candidate",
+      "word": "put",
+      "source": "https://dictionary.cambridge.org/dictionary/english/put",
+      "boundary": "Physical placement, figurative effects, expression and phrasal verbs are not freely interchangeable.",
+      "cue": "Bad weather and unavailable friends led you to delay a trip until next month. Explain.",
+      "transfer": "A colleague is ill, so your meeting needs to move to next week. Explain.",
+      "nodes": [
+        [
+          "calendar",
+          "This month"
+        ],
+        [
+          "calendar",
+          "Next month"
+        ]
+      ],
+      "origin": "core9",
+      "art_status": "candidate",
+      "focus": "put off"
+    },
+    {
+      "id": "put-05",
+      "pattern": "put on a jacket",
+      "meaning": "dress in something",
+      "sentence": "I put on a warm jacket before leaving the house because the temperature had dropped sharply during the night.",
+      "visual_contract": "Jacket moves onto person.",
+      "status": "authored_candidate",
+      "word": "put",
+      "source": "https://dictionary.cambridge.org/dictionary/english/put",
+      "boundary": "Physical placement, figurative effects, expression and phrasal verbs are not freely interchangeable.",
+      "cue": "It became much colder overnight, so you dressed in a warm jacket before leaving. Describe this.",
+      "transfer": "It starts raining before you go outside. Tell a friend what you will wear.",
+      "nodes": [
+        [
+          "down",
+          "Cold"
+        ],
+        [
+          "bag",
+          "Jacket"
+        ],
+        [
+          "person",
+          "Dressed"
+        ]
+      ],
+      "origin": "core9",
+      "art_status": "candidate",
+      "focus": "put on a jacket"
+    },
+    {
+      "id": "poster-get-01",
+      "pattern": "get a job",
+      "sentence": "After months of interviews and rejected applications, she finally got a job at a small design studio near her apartment.",
+      "cue": "A woman has been applying for jobs for months. Now a design studio offers her a job. Tell me what happened.",
+      "transfer": "Your friend applied for a summer job. What would you say if the cafe hired him?",
+      "source": "get_three_everyday_meanings.png",
+      "word": "get",
+      "origin": "poster",
+      "art_status": "existing",
+      "cue_image": "poster-get-01",
+      "poster": "get_three_everyday_meanings.png",
+      "focus": "get a job",
+      "meaning": "obtain / receive"
+    },
+    {
+      "id": "poster-get-02",
+      "pattern": "get to the airport",
+      "sentence": "If we leave now and avoid the traffic on the bridge, we should get to the airport with enough time to check in calmly.",
+      "cue": "You are travelling to the airport. You can leave now and avoid traffic on the bridge. Tell your companion about the plan.",
+      "transfer": "Your train leaves in 40 minutes. How will you reach the station on time?",
+      "source": "get_three_everyday_meanings.png",
+      "word": "get",
+      "origin": "poster",
+      "art_status": "existing",
+      "cue_image": "poster-get-02",
+      "poster": "get_three_everyday_meanings.png",
+      "focus": "get to the airport",
+      "meaning": "arrive / reach"
+    },
+    {
+      "id": "poster-get-03",
+      "pattern": "get stronger",
+      "sentence": "Regular exercise and better sleep helped him get stronger, even though he had felt exhausted for most of the winter.",
+      "cue": "A man felt exhausted over the winter. He exercised regularly and slept better. Describe the change.",
+      "transfer": "You have been practising English with friends for a month. How has your speaking changed?",
+      "source": "get_three_everyday_meanings.png",
+      "word": "get",
+      "origin": "poster",
+      "art_status": "existing",
+      "cue_image": "poster-get-03",
+      "poster": "get_three_everyday_meanings.png",
+      "focus": "get stronger",
+      "meaning": "become"
+    },
+    {
+      "id": "art-take-1",
+      "word": "take",
+      "sentence": "Before I left the apartment, I took my laptop bag with me because I knew I would need it for the meeting.",
+      "focus": "took my laptop bag with me",
+      "pattern": "took my laptop bag with me",
+      "meaning": "Carry the bag with you.",
+      "cue": "You are leaving for a meeting and carry your laptop bag. Explain why.",
+      "transfer": "You need a notebook at class. Tell a friend what you will bring.",
+      "cue_image": "take.png:35,205,340,450",
+      "poster": "take.png",
+      "source": "take.png",
+      "origin": "history",
+      "art_status": "existing"
+    },
+    {
+      "id": "art-take-2",
+      "word": "take",
+      "sentence": "Because the subway was not running this morning, I took the bus to work instead of waiting any longer at the station.",
+      "focus": "took the bus",
+      "pattern": "took the bus",
+      "meaning": "Travel by bus.",
+      "cue": "The subway is closed; you travel to work by bus. Explain what happened.",
+      "transfer": "The train is cancelled. Explain how you will travel to a meeting.",
+      "cue_image": "take.png:35,600,340,845",
+      "poster": "take.png",
+      "source": "take.png",
+      "origin": "history",
+      "art_status": "existing"
+    },
+    {
+      "id": "art-take-3",
+      "word": "take",
+      "sentence": "Even though the road was clear, it still took us nearly forty minutes to get to the office because we had to stop twice.",
+      "focus": "took us nearly forty minutes",
+      "pattern": "took us nearly forty minutes",
+      "meaning": "The time needed for the journey.",
+      "cue": "The road was clear, but two stops made the journey nearly forty minutes. Explain.",
+      "transfer": "Your friend asks how long the bus journey usually lasts. Answer.",
+      "cue_image": "take.png:35,995,340,1240",
+      "poster": "take.png",
+      "source": "take.png",
+      "origin": "history",
+      "art_status": "existing"
+    },
+    {
+      "id": "art-actually-1",
+      "word": "actually",
+      "sentence": "At first I thought she was unfriendly, but actually she was just shy and needed a little time before speaking.",
+      "focus": "actually",
+      "pattern": "actually",
+      "meaning": "Corrects a first impression.",
+      "cue": "You thought she was unfriendly, then learned she was shy. Explain your new understanding.",
+      "transfer": "You thought a colleague was angry but learned they were tired. Correct your impression.",
+      "cue_image": "actually.png:45,180,340,540",
+      "poster": "actually.png",
+      "source": "actually.png",
+      "origin": "history",
+      "art_status": "existing"
+    },
+    {
+      "id": "art-actually-2",
+      "word": "actually",
+      "sentence": "Actually, I’m going to stay home this weekend because I still have too much work to finish before Monday.",
+      "focus": "Actually",
+      "pattern": "Actually",
+      "meaning": "Corrects the other speaker’s assumption.",
+      "cue": "A friend thinks you are going away. You will stay home to finish work. Correct the assumption.",
+      "transfer": "A friend thinks you are free tonight, but you have an appointment. Respond.",
+      "cue_image": "actually.png:45,590,340,1000",
+      "poster": "actually.png",
+      "source": "actually.png",
+      "origin": "history",
+      "art_status": "existing"
+    },
+    {
+      "id": "art-actually-3",
+      "word": "actually",
+      "sentence": "We expected the trip to be quick, but it actually took much longer because the driver had to stop several times on the way.",
+      "focus": "actually",
+      "pattern": "actually",
+      "meaning": "Emphasizes the real result.",
+      "cue": "You expected a short trip. Several stops made it longer. Explain the difference.",
+      "transfer": "You expected an easy exam, but it was difficult. Explain what happened.",
+      "cue_image": "actually.png:45,1040,340,1400",
+      "poster": "actually.png",
+      "source": "actually.png",
+      "origin": "history",
+      "art_status": "existing"
+    },
+    {
+      "id": "art-although-1",
+      "word": "although",
+      "sentence": "Although it was raining heavily when we left the office, we still walked to the station because no taxis were available.",
+      "focus": "Although",
+      "pattern": "Although",
+      "meaning": "Rain did not stop us from walking.",
+      "cue": "It was raining heavily and no taxis were available, so you walked to the station. Explain the contrast.",
+      "transfer": "It was cold, but your friends went swimming. Explain the contrast.",
+      "cue_image": "although.png:40,205,345,615",
+      "poster": "although.png",
+      "source": "although.png",
+      "origin": "history",
+      "art_status": "existing"
+    },
+    {
+      "id": "art-although-2",
+      "word": "although",
+      "sentence": "She gave a clear and confident presentation although she had never spoken in front of such a large audience before.",
+      "focus": "although",
+      "pattern": "although",
+      "meaning": "That lack of experience did not stop her.",
+      "cue": "She had never addressed an audience this large but presented confidently. Describe the contrast.",
+      "transfer": "Your friend was inexperienced but gave a good interview. Describe it.",
+      "cue_image": "although.png:40,645,345,1055",
+      "poster": "although.png",
+      "source": "although.png",
+      "origin": "history",
+      "art_status": "existing"
+    },
+    {
+      "id": "art-although-3",
+      "word": "although",
+      "sentence": "Although the road was clear and the weather was good, the trip still took much longer than we expected because the driver had to stop several times on the way.",
+      "focus": "Although",
+      "pattern": "Although",
+      "meaning": "Good conditions did not mean a quick trip.",
+      "cue": "The road and weather were good, but several stops made the trip longer. Explain.",
+      "transfer": "The traffic was light, but the journey was slow. Explain.",
+      "cue_image": "although.png:40,1085,345,1495",
+      "poster": "although.png",
+      "source": "although.png",
+      "origin": "history",
+      "art_status": "existing"
+    },
+    {
+      "id": "art-although-11",
+      "word": "although",
+      "sentence": "Although it was raining heavily when we left the office, we still walked to the station because no taxis were available.",
+      "focus": "Although",
+      "pattern": "Although",
+      "meaning": "The rain did not stop us from walking.",
+      "cue": "Heavy rain, no taxis, walk to the station. Explain what did not stop us.",
+      "transfer": "You had little time, but finished the report. Express the contrast.",
+      "cue_image": "although-shared-scene.png:48,155,1032,463",
+      "poster": "although-shared-scene.png",
+      "source": "although-shared-scene.png",
+      "origin": "history",
+      "art_status": "existing"
+    },
+    {
+      "id": "art-because-12",
+      "word": "because",
+      "sentence": "Because no taxis were available when we left the office, we walked to the station even though it was raining heavily.",
+      "focus": "Because",
+      "pattern": "Because",
+      "meaning": "No taxis were available. That is why we walked.",
+      "cue": "Heavy rain, no taxis, walk to the station. Explain why we walked.",
+      "transfer": "Your alarm did not ring. You missed the bus. Explain the reason.",
+      "cue_image": "although-shared-scene.png:48,155,1032,463",
+      "poster": "although-shared-scene.png",
+      "source": "although-shared-scene.png",
+      "origin": "history",
+      "art_status": "existing"
+    },
+    {
+      "id": "art-despite-13",
+      "word": "despite",
+      "sentence": "Despite the heavy rain when we left the office, we still walked to the station because no taxis were available.",
+      "focus": "Despite the heavy rain",
+      "pattern": "Despite the heavy rain",
+      "meaning": "Here: despite + noun phrase; also possible with -ing.",
+      "cue": "Heavy rain, no taxis, walk to the station. Express the contrast using the rain as a circumstance.",
+      "transfer": "The team completed a difficult task in bad weather. Describe the contrast.",
+      "cue_image": "although-shared-scene.png:48,155,1032,463",
+      "poster": "although-shared-scene.png",
+      "source": "although-shared-scene.png",
+      "origin": "history",
+      "art_status": "existing"
+    },
+    {
+      "id": "art-through-1",
+      "word": "through",
+      "sentence": "We walked through the tunnel because it was the quickest way to reach the other side of the mountain.",
+      "focus": "through the tunnel",
+      "pattern": "through the tunnel",
+      "meaning": "The route goes inside the tunnel and out the other end.",
+      "cue": "You walk inside a tunnel to reach the other side of the mountain. Explain why.",
+      "transfer": "A path inside a forest leads to a lake. Explain your route.",
+      "cue_image": "through-v15.png:10,202,370,507",
+      "poster": "through-v15.png",
+      "source": "through-v15.png",
+      "origin": "history",
+      "art_status": "existing"
+    },
+    {
+      "id": "art-through-2",
+      "word": "through",
+      "sentence": "The nurses worked through the night to make sure that every patient received the care they needed.",
+      "focus": "through the night",
+      "pattern": "through the night",
+      "meaning": "The work continues all night.",
+      "cue": "Nurses work from nightfall to dawn so patients receive care. Describe their work.",
+      "transfer": "Your team works from evening to morning to finish a project. Describe the duration.",
+      "cue_image": "through-v15.png:10,610,370,915",
+      "poster": "through-v15.png",
+      "source": "through-v15.png",
+      "origin": "history",
+      "art_status": "existing"
+    },
+    {
+      "id": "art-through-3",
+      "word": "through",
+      "sentence": "I heard about the job through a friend who works at the company and knew they were looking for someone.",
+      "focus": "through a friend",
+      "pattern": "through a friend",
+      "meaning": "My friend passes the information on to me.",
+      "cue": "A friend at a company tells you about a job. Explain how you learned about it.",
+      "transfer": "You hear about a flat from a neighbour. Explain how you heard.",
+      "cue_image": "through-v15.png:10,1018,370,1323",
+      "poster": "through-v15.png",
+      "source": "through-v15.png",
+      "origin": "history",
+      "art_status": "existing"
+    },
+    {
+      "id": "art-unless-1",
+      "word": "unless",
+      "sentence": "Unless the weather gets worse before noon, we'll continue with the outdoor event as planned.",
+      "focus": "Unless the weather gets worse",
+      "pattern": "Unless the weather gets worse",
+      "meaning": "The plan stands if the weather does not get worse. If it does, the plan may change.",
+      "cue": "An outdoor event is planned. Worse weather before noon may change it. Tell a colleague the condition.",
+      "transfer": "You plan a picnic, but a storm may change the plan. Explain the condition.",
+      "cue_image": "unless.png:10,170,374,585",
+      "poster": "unless.png",
+      "source": "unless.png",
+      "origin": "history",
+      "art_status": "existing"
+    },
+    {
+      "id": "art-unless-2",
+      "word": "unless",
+      "sentence": "You won't be able to enter the building unless you show your ID to the security guard at the entrance.",
+      "focus": "unless you show your ID",
+      "pattern": "unless you show your ID",
+      "meaning": "Showing ID is required for entry; it does not by itself guarantee entry.",
+      "cue": "A building requires an ID at the entrance. Without it entry is denied. Explain the rule.",
+      "transfer": "A library requires a membership card for entry. Explain the necessary condition without promising admission.",
+      "cue_image": "unless.png:10,645,374,1060",
+      "poster": "unless.png",
+      "source": "unless.png",
+      "origin": "history",
+      "art_status": "existing"
+    }
+  ],
+  "pictures": {
+    "poster-get-01": "media/seed-01.png",
+    "get_three_everyday_meanings.png": "media/seed-02.jpg",
+    "poster-get-02": "media/seed-03.png",
+    "poster-get-03": "media/seed-04.png",
+    "take.png:35,205,340,450": "media/seed-05.jpg",
+    "take.png": "media/seed-06.jpg",
+    "take.png:35,600,340,845": "media/seed-07.jpg",
+    "take.png:35,995,340,1240": "media/seed-08.jpg",
+    "actually.png:45,180,340,540": "media/seed-09.jpg",
+    "actually.png": "media/seed-10.jpg",
+    "actually.png:45,590,340,1000": "media/seed-11.jpg",
+    "actually.png:45,1040,340,1400": "media/seed-12.jpg",
+    "although.png:40,205,345,615": "media/seed-13.jpg",
+    "although.png": "media/seed-14.jpg",
+    "although.png:40,645,345,1055": "media/seed-15.jpg",
+    "although.png:40,1085,345,1495": "media/seed-16.jpg",
+    "although-shared-scene.png:48,155,1032,463": "media/seed-17.jpg",
+    "although-shared-scene.png": "media/seed-18.jpg",
+    "through-v15.png:10,202,370,507": "media/seed-19.jpg",
+    "through-v15.png": "media/seed-20.jpg",
+    "through-v15.png:10,610,370,915": "media/seed-21.jpg",
+    "through-v15.png:10,1018,370,1323": "media/seed-22.jpg",
+    "unless.png:10,170,374,585": "media/seed-23.jpg",
+    "unless.png": "media/seed-24.jpg",
+    "unless.png:10,645,374,1060": "media/seed-25.jpg",
+    "although-contrast.png": "media/seed-26.jpg",
+    "although-focus.png": "media/seed-27.jpg",
+    "through.png": "media/seed-28.jpg"
+  },
+  "index": [
+    {
+      "id": "CE-01",
+      "word": "get",
+      "tier": "P1-core9",
+      "ngsl_s_rank": 18,
+      "adjusted_U": 5853.25,
+      "focus": "receive/change/arrival",
+      "starter_patterns": "get a reply; get ready; get home",
+      "status": "lesson_spec"
+    },
+    {
+      "id": "CE-02",
+      "word": "go",
+      "tier": "P1-core9",
+      "ngsl_s_rank": 19,
+      "adjusted_U": 6548.15,
+      "focus": "movement/change",
+      "starter_patterns": "go to work; go wrong; go for a walk",
+      "status": "lesson_spec"
+    },
+    {
+      "id": "CE-03",
+      "word": "take",
+      "tier": "P1-core9",
+      "ngsl_s_rank": 72,
+      "adjusted_U": 2110.76,
+      "focus": "carry/transport/time",
+      "starter_patterns": "take a bag; take the bus; take time",
+      "status": "lesson_spec"
+    },
+    {
+      "id": "CE-04",
+      "word": "make",
+      "tier": "P1-core9",
+      "ngsl_s_rank": 69,
+      "adjusted_U": 2442.42,
+      "focus": "result/causation",
+      "starter_patterns": "make a decision; make it easier; make someone wait",
+      "status": "lesson_spec"
+    },
+    {
+      "id": "CE-05",
+      "word": "do",
+      "tier": "P1-core9",
+      "ngsl_s_rank": 10,
+      "adjusted_U": 13493.91,
+      "focus": "activity/question",
+      "starter_patterns": "do the work; do your best; do you know",
+      "status": "lesson_spec"
+    },
+    {
+      "id": "CE-06",
+      "word": "have",
+      "tier": "P1-core9",
+      "ngsl_s_rank": 8,
+      "adjusted_U": 18117.94,
+      "focus": "possession/experience/obligation",
+      "starter_patterns": "have a key; have a chat; have to go",
+      "status": "lesson_spec"
+    },
+    {
+      "id": "CE-07",
+      "word": "give",
+      "tier": "P1-core9",
+      "ngsl_s_rank": 93,
+      "adjusted_U": 1282.8,
+      "focus": "transfer/provide",
+      "starter_patterns": "give someone a chance; give advice; give a talk",
+      "status": "lesson_spec"
+    },
+    {
+      "id": "CE-08",
+      "word": "set",
+      "tier": "P1-core9",
+      "ngsl_s_rank": 255,
+      "adjusted_U": 383.71,
+      "focus": "establish/adjust",
+      "starter_patterns": "set a goal; set a limit; set the alarm",
+      "status": "lesson_spec"
+    },
+    {
+      "id": "CE-09",
+      "word": "put",
+      "tier": "P1-core9",
+      "ngsl_s_rank": 91,
+      "adjusted_U": 1108.95,
+      "focus": "placement/expression",
+      "starter_patterns": "put it on the table; put pressure on; put it another way",
+      "status": "lesson_spec"
+    },
+    {
+      "id": "CE-10",
+      "word": "be",
+      "tier": "P2-verb30",
+      "ngsl_s_rank": 1,
+      "adjusted_U": 62378.07,
+      "focus": "state/identity",
+      "starter_patterns": "be ready; be a teacher; be doing",
+      "status": "indexed_candidate"
+    },
+    {
+      "id": "CE-11",
+      "word": "come",
+      "tier": "P2-verb30",
+      "ngsl_s_rank": 60,
+      "adjusted_U": 2542.3,
+      "focus": "motion toward reference point",
+      "starter_patterns": "come here; come back; come true",
+      "status": "indexed_candidate"
+    },
+    {
+      "id": "CE-12",
+      "word": "let",
+      "tier": "P2-verb30",
+      "ngsl_s_rank": 117,
+      "adjusted_U": 986.75,
+      "focus": "permission/suggestion",
+      "starter_patterns": "let me know; let someone in; let's go",
+      "status": "indexed_candidate"
+    },
+    {
+      "id": "CE-13",
+      "word": "happen",
+      "tier": "P2-verb30",
+      "ngsl_s_rank": 148,
+      "adjusted_U": 842.23,
+      "focus": "event/possibility",
+      "starter_patterns": "what happened; happen to someone; happen to know",
+      "status": "indexed_candidate"
+    },
+    {
+      "id": "CE-14",
+      "word": "try",
+      "tier": "P2-verb30",
+      "ngsl_s_rank": 109,
+      "adjusted_U": 1143.61,
+      "focus": "attempt/experiment",
+      "starter_patterns": "try to finish; try opening it; try again",
+      "status": "indexed_candidate"
+    },
+    {
+      "id": "CE-15",
+      "word": "know",
+      "tier": "P2-verb30",
+      "ngsl_s_rank": 17,
+      "adjusted_U": 6683,
+      "focus": "knowledge/familiarity",
+      "starter_patterns": "know the answer; know someone; know how to",
+      "status": "indexed_candidate"
+    },
+    {
+      "id": "CE-16",
+      "word": "think",
+      "tier": "P2-verb30",
+      "ngsl_s_rank": 28,
+      "adjusted_U": 5590.98,
+      "focus": "belief/deliberation",
+      "starter_patterns": "think that; think about; think of",
+      "status": "indexed_candidate"
+    },
+    {
+      "id": "CE-17",
+      "word": "mean",
+      "tier": "P2-verb30",
+      "ngsl_s_rank": 52,
+      "adjusted_U": 2178.91,
+      "focus": "meaning/intention/consequence",
+      "starter_patterns": "mean something; mean to do; mean doing",
+      "status": "indexed_candidate"
+    },
+    {
+      "id": "CE-18",
+      "word": "believe",
+      "tier": "P2-verb30",
+      "ngsl_s_rank": 252,
+      "adjusted_U": 513.57,
+      "focus": "belief/trust",
+      "starter_patterns": "believe that; believe someone; believe in",
+      "status": "indexed_candidate"
+    },
+    {
+      "id": "CE-19",
+      "word": "see",
+      "tier": "P2-verb30",
+      "ngsl_s_rank": 54,
+      "adjusted_U": 2625.08,
+      "focus": "perception/understanding",
+      "starter_patterns": "see a bird; see what you mean; see someone",
+      "status": "indexed_candidate"
+    },
+    {
+      "id": "CE-20",
+      "word": "look",
+      "tier": "P2-verb30",
+      "ngsl_s_rank": 70,
+      "adjusted_U": 1882.7,
+      "focus": "attention/appearance",
+      "starter_patterns": "look at; look for; look tired",
+      "status": "indexed_candidate"
+    },
+    {
+      "id": "CE-21",
+      "word": "find",
+      "tier": "P2-verb30",
+      "ngsl_s_rank": 124,
+      "adjusted_U": 981.61,
+      "focus": "discovery/evaluation",
+      "starter_patterns": "find a key; find out; find it difficult",
+      "status": "indexed_candidate"
+    },
+    {
+      "id": "CE-22",
+      "word": "feel",
+      "tier": "P2-verb30",
+      "ngsl_s_rank": 139,
+      "adjusted_U": 828.73,
+      "focus": "sensation/opinion",
+      "starter_patterns": "feel cold; feel like doing; feel that",
+      "status": "indexed_candidate"
+    },
+    {
+      "id": "CE-23",
+      "word": "want",
+      "tier": "P2-verb30",
+      "ngsl_s_rank": 59,
+      "adjusted_U": 2375.4,
+      "focus": "desire",
+      "starter_patterns": "want a drink; want to leave; want someone to help",
+      "status": "indexed_candidate"
+    },
+    {
+      "id": "CE-24",
+      "word": "need",
+      "tier": "P2-verb30",
+      "ngsl_s_rank": 98,
+      "adjusted_U": 1157.93,
+      "focus": "necessity",
+      "starter_patterns": "need help; need to go; need someone to check",
+      "status": "indexed_candidate"
+    },
+    {
+      "id": "CE-25",
+      "word": "like",
+      "tier": "P2-verb30",
+      "ngsl_s_rank": 29,
+      "adjusted_U": 4190.62,
+      "focus": "preference",
+      "starter_patterns": "like coffee; like doing; would like to",
+      "status": "indexed_candidate"
+    },
+    {
+      "id": "CE-26",
+      "word": "say",
+      "tier": "P2-verb30",
+      "ngsl_s_rank": 32,
+      "adjusted_U": 6023.85,
+      "focus": "utterance",
+      "starter_patterns": "say something; say that; say hello",
+      "status": "indexed_candidate"
+    },
+    {
+      "id": "CE-27",
+      "word": "tell",
+      "tier": "P2-verb30",
+      "ngsl_s_rank": 101,
+      "adjusted_U": 1174.38,
+      "focus": "information/instruction",
+      "starter_patterns": "tell me; tell a story; tell someone to wait",
+      "status": "indexed_candidate"
+    },
+    {
+      "id": "CE-28",
+      "word": "talk",
+      "tier": "P2-verb30",
+      "ngsl_s_rank": 99,
+      "adjusted_U": 1647.55,
+      "focus": "conversation",
+      "starter_patterns": "talk to; talk about; talk someone through",
+      "status": "indexed_candidate"
+    },
+    {
+      "id": "CE-29",
+      "word": "ask",
+      "tier": "P2-verb30",
+      "ngsl_s_rank": 140,
+      "adjusted_U": 754.37,
+      "focus": "request/inquiry",
+      "starter_patterns": "ask a question; ask for help; ask someone to wait",
+      "status": "indexed_candidate"
+    },
+    {
+      "id": "CE-30",
+      "word": "call",
+      "tier": "P2-verb30",
+      "ngsl_s_rank": 118,
+      "adjusted_U": 1276.6,
+      "focus": "contact/naming",
+      "starter_patterns": "call someone; call back; call it a day",
+      "status": "indexed_candidate"
+    },
+    {
+      "id": "CE-31",
+      "word": "in",
+      "tier": "P3-relations",
+      "ngsl_s_rank": 15,
+      "adjusted_U": 18173.65,
+      "focus": "containment/time",
+      "starter_patterns": "in a room; in July; in trouble",
+      "status": "indexed_candidate"
+    },
+    {
+      "id": "CE-32",
+      "word": "out",
+      "tier": "P3-relations",
+      "ngsl_s_rank": 53,
+      "adjusted_U": 2983.09,
+      "focus": "exit/absence",
+      "starter_patterns": "go out; find out; out of stock",
+      "status": "indexed_candidate"
+    },
+    {
+      "id": "CE-33",
+      "word": "on",
+      "tier": "P3-relations",
+      "ngsl_s_rank": 23,
+      "adjusted_U": 7812.92,
+      "focus": "contact/operation",
+      "starter_patterns": "put it on; on Monday; on duty",
+      "status": "indexed_candidate"
+    },
+    {
+      "id": "CE-34",
+      "word": "off",
+      "tier": "P3-relations",
+      "ngsl_s_rank": 112,
+      "adjusted_U": 831.66,
+      "focus": "separation/inactive",
+      "starter_patterns": "take off; switch off; off work",
+      "status": "indexed_candidate"
+    },
+    {
+      "id": "CE-35",
+      "word": "up",
+      "tier": "P3-relations",
+      "ngsl_s_rank": 51,
+      "adjusted_U": 2876.07,
+      "focus": "upward/completion",
+      "starter_patterns": "get up; pick up; use up",
+      "status": "indexed_candidate"
+    },
+    {
+      "id": "CE-36",
+      "word": "down",
+      "tier": "P3-relations",
+      "ngsl_s_rank": 92,
+      "adjusted_U": 1171.37,
+      "focus": "downward/reduction",
+      "starter_patterns": "sit down; slow down; write down",
+      "status": "indexed_candidate"
+    },
+    {
+      "id": "CE-37",
+      "word": "over",
+      "tier": "P3-relations",
+      "ngsl_s_rank": 104,
+      "adjusted_U": 1303.89,
+      "focus": "crossing/review",
+      "starter_patterns": "over the bridge; go over; over time",
+      "status": "indexed_candidate"
+    },
+    {
+      "id": "CE-38",
+      "word": "through",
+      "tier": "P3-relations",
+      "ngsl_s_rank": 128,
+      "adjusted_U": 872.25,
+      "focus": "internal path/time/means",
+      "starter_patterns": "through the tunnel; through the night; through a friend",
+      "status": "indexed_candidate"
+    },
+    {
+      "id": "CE-39",
+      "word": "across",
+      "tier": "P3-relations",
+      "ngsl_s_rank": 414,
+      "adjusted_U": 259.98,
+      "focus": "crossing/distribution",
+      "starter_patterns": "across the road; across the country; come across",
+      "status": "indexed_candidate"
+    },
+    {
+      "id": "CE-40",
+      "word": "at",
+      "tier": "P3-relations",
+      "ngsl_s_rank": 40,
+      "adjusted_U": 4993.73,
+      "focus": "point/target",
+      "starter_patterns": "at home; at noon; look at",
+      "status": "indexed_candidate"
+    },
+    {
+      "id": "CE-41",
+      "word": "for",
+      "tier": "P3-relations",
+      "ngsl_s_rank": 27,
+      "adjusted_U": 8469.82,
+      "focus": "purpose/duration/beneficiary",
+      "starter_patterns": "for you; for an hour; look for",
+      "status": "indexed_candidate"
+    },
+    {
+      "id": "CE-42",
+      "word": "with",
+      "tier": "P3-relations",
+      "ngsl_s_rank": 38,
+      "adjusted_U": 6052.93,
+      "focus": "association/instrument",
+      "starter_patterns": "with a friend; with a pen; deal with",
+      "status": "indexed_candidate"
+    },
+    {
+      "id": "CE-43",
+      "word": "to",
+      "tier": "P3-relations",
+      "ngsl_s_rank": 6,
+      "adjusted_U": 28336.61,
+      "focus": "destination/recipient/infinitive",
+      "starter_patterns": "to work; give it to me; want to leave",
+      "status": "indexed_candidate"
+    },
+    {
+      "id": "CE-44",
+      "word": "from",
+      "tier": "P3-relations",
+      "ngsl_s_rank": 64,
+      "adjusted_U": 3759.43,
+      "focus": "source/origin",
+      "starter_patterns": "from home; from Monday; hear from",
+      "status": "indexed_candidate"
+    },
+    {
+      "id": "CE-45",
+      "word": "by",
+      "tier": "P3-relations",
+      "ngsl_s_rank": 87,
+      "adjusted_U": 2351.36,
+      "focus": "means/agent/deadline",
+      "starter_patterns": "by bus; written by; by Friday",
+      "status": "indexed_candidate"
+    },
+    {
+      "id": "CE-46",
+      "word": "if",
+      "tier": "P3-logic",
+      "ngsl_s_rank": 39,
+      "adjusted_U": 3904.41,
+      "focus": "condition",
+      "starter_patterns": "if it rains; if you need help",
+      "status": "indexed_candidate"
+    },
+    {
+      "id": "CE-47",
+      "word": "unless",
+      "tier": "P3-logic",
+      "ngsl_s_rank": 585,
+      "adjusted_U": 95.85,
+      "focus": "exception",
+      "starter_patterns": "unless it rains; not unless you ask",
+      "status": "indexed_candidate"
+    },
+    {
+      "id": "CE-48",
+      "word": "although",
+      "tier": "P3-logic",
+      "ngsl_s_rank": 489,
+      "adjusted_U": 147.27,
+      "focus": "concession",
+      "starter_patterns": "although it rained; although I agree",
+      "status": "indexed_candidate"
+    },
+    {
+      "id": "CE-49",
+      "word": "because",
+      "tier": "P3-logic",
+      "ngsl_s_rank": 47,
+      "adjusted_U": 2915.47,
+      "focus": "reason",
+      "starter_patterns": "because it rained; because we were late",
+      "status": "indexed_candidate"
+    },
+    {
+      "id": "CE-50",
+      "word": "but",
+      "tier": "P3-logic",
+      "ngsl_s_rank": 22,
+      "adjusted_U": 6930.22,
+      "focus": "contrast",
+      "starter_patterns": "small but useful; I tried but failed",
+      "status": "indexed_candidate"
+    },
+    {
+      "id": "CE-51",
+      "word": "so",
+      "tier": "P3-logic",
+      "ngsl_s_rank": 20,
+      "adjusted_U": 6112.59,
+      "focus": "result/degree",
+      "starter_patterns": "so we left; so difficult",
+      "status": "indexed_candidate"
+    },
+    {
+      "id": "CE-52",
+      "word": "while",
+      "tier": "P3-logic",
+      "ngsl_s_rank": 308,
+      "adjusted_U": 356.46,
+      "focus": "time/contrast",
+      "starter_patterns": "while I waited; while others disagree",
+      "status": "indexed_candidate"
+    },
+    {
+      "id": "CE-53",
+      "word": "since",
+      "tier": "P3-logic",
+      "ngsl_s_rank": 336,
+      "adjusted_U": 372.38,
+      "focus": "starting point/reason",
+      "starter_patterns": "since Monday; since we have time",
+      "status": "indexed_candidate"
+    },
+    {
+      "id": "CE-54",
+      "word": "until",
+      "tier": "P3-logic",
+      "ngsl_s_rank": 319,
+      "adjusted_U": 294.61,
+      "focus": "end point",
+      "starter_patterns": "wait until noon; until it stops",
+      "status": "indexed_candidate"
+    },
+    {
+      "id": "CE-55",
+      "word": "whether",
+      "tier": "P3-logic",
+      "ngsl_s_rank": 215,
+      "adjusted_U": 491.44,
+      "focus": "alternatives/uncertainty",
+      "starter_patterns": "whether to go; whether it works",
+      "status": "indexed_candidate"
+    },
+    {
+      "id": "CE-56",
+      "word": "can",
+      "tier": "P3-modality-discourse",
+      "ngsl_s_rank": 49,
+      "adjusted_U": 3030.91,
+      "focus": "ability/permission",
+      "starter_patterns": "can help; can I leave",
+      "status": "indexed_candidate"
+    },
+    {
+      "id": "CE-57",
+      "word": "could",
+      "tier": "P3-modality-discourse",
+      "ngsl_s_rank": 75,
+      "adjusted_U": 1692.45,
+      "focus": "possibility/polite request",
+      "starter_patterns": "could happen; could you help",
+      "status": "indexed_candidate"
+    },
+    {
+      "id": "CE-58",
+      "word": "will",
+      "tier": "P3-modality-discourse",
+      "ngsl_s_rank": 31,
+      "adjusted_U": 5081.15,
+      "focus": "future/willingness",
+      "starter_patterns": "will arrive; I'll help",
+      "status": "indexed_candidate"
+    },
+    {
+      "id": "CE-59",
+      "word": "would",
+      "tier": "P3-modality-discourse",
+      "ngsl_s_rank": 45,
+      "adjusted_U": 3185.9,
+      "focus": "hypothesis/politeness",
+      "starter_patterns": "would help; would you mind",
+      "status": "indexed_candidate"
+    },
+    {
+      "id": "CE-60",
+      "word": "should",
+      "tier": "P3-modality-discourse",
+      "ngsl_s_rank": 103,
+      "adjusted_U": 1006.37,
+      "focus": "advice/expectation",
+      "starter_patterns": "should check; should arrive soon",
+      "status": "indexed_candidate"
+    },
+    {
+      "id": "CE-61",
+      "word": "must",
+      "tier": "P3-modality-discourse",
+      "ngsl_s_rank": 229,
+      "adjusted_U": 294.58,
+      "focus": "obligation/inference",
+      "starter_patterns": "must leave; must be tired",
+      "status": "indexed_candidate"
+    },
+    {
+      "id": "CE-62",
+      "word": "actually",
+      "tier": "P3-modality-discourse",
+      "ngsl_s_rank": 97,
+      "adjusted_U": 1035.68,
+      "focus": "fact/correction",
+      "starter_patterns": "actually happened; actually I disagree",
+      "status": "indexed_candidate"
+    },
+    {
+      "id": "CE-63",
+      "word": "just",
+      "tier": "P3-modality-discourse",
+      "ngsl_s_rank": 35,
+      "adjusted_U": 4037.55,
+      "focus": "recency/restriction",
+      "starter_patterns": "just arrived; just one",
+      "status": "indexed_candidate"
+    },
+    {
+      "id": "CE-64",
+      "word": "still",
+      "tier": "P3-modality-discourse",
+      "ngsl_s_rank": 123,
+      "adjusted_U": 892.29,
+      "focus": "continuation/concession",
+      "starter_patterns": "still waiting; still went",
+      "status": "indexed_candidate"
+    },
+    {
+      "id": "CE-65",
+      "word": "even",
+      "tier": "P3-modality-discourse",
+      "ngsl_s_rank": 126,
+      "adjusted_U": 997.41,
+      "focus": "unexpected inclusion/emphasis",
+      "starter_patterns": "even now; even if; even better",
+      "status": "indexed_candidate"
+    }
+  ],
+  "relations": [
+    {
+      "from": "get",
+      "to": "give",
+      "relationship": "transfer perspective",
+      "boundary": "get a reply / give a reply; recipient vs source"
+    },
+    {
+      "from": "make",
+      "to": "do",
+      "relationship": "conventional collocation",
+      "boundary": "make a decision / do research; not a universal result/activity rule"
+    },
+    {
+      "from": "go",
+      "to": "come",
+      "relationship": "deictic direction",
+      "boundary": "go there / come here; reference point can be speaker, listener or context"
+    },
+    {
+      "from": "take",
+      "to": "have",
+      "relationship": "overlapping collocations",
+      "boundary": "take a break / have a break; both natural in many settings"
+    },
+    {
+      "from": "set",
+      "to": "put",
+      "relationship": "placement vs establishment",
+      "boundary": "put a book on a shelf / set a limit; overlap in some placement uses"
+    },
+    {
+      "from": "get",
+      "to": "make",
+      "relationship": "causative syntax",
+      "boundary": "get someone to wait / make someone wait; not exact synonyms"
+    },
+    {
+      "from": "have",
+      "to": "must",
+      "relationship": "obligation",
+      "boundary": "have to leave / must leave; context and modality matter"
+    },
+    {
+      "from": "through",
+      "to": "across",
+      "relationship": "spatial focus",
+      "boundary": "through a park / across a park; internal route vs cross-area movement"
+    },
+    {
+      "from": "although",
+      "to": "because",
+      "relationship": "concession vs cause",
+      "boundary": "same event, different factual focus"
+    },
+    {
+      "from": "if",
+      "to": "unless",
+      "relationship": "condition vs exception",
+      "boundary": "check scope and polarity; no universal swap"
+    },
+    {
+      "from": "say",
+      "to": "tell",
+      "relationship": "argument structure",
+      "boundary": "say something / tell someone something; check exceptions"
+    },
+    {
+      "from": "look",
+      "to": "see",
+      "relationship": "attention vs perception",
+      "boundary": "look at a sign / see a sign; context-sensitive"
+    },
+    {
+      "from": "think",
+      "to": "know",
+      "relationship": "belief vs knowledge",
+      "boundary": "I think it works / I know it works; confidence and factual commitment"
+    },
+    {
+      "from": "can",
+      "to": "could",
+      "relationship": "modality",
+      "boundary": "ability / possibility / polite request; context-specific"
+    },
+    {
+      "from": "take",
+      "to": "through",
+      "relationship": "cross-construction",
+      "boundary": "take the bus through town; both relations must remain visible"
+    }
+  ],
+  "gallery": {
+    "take.png": "take.png",
+    "actually.png": "actually.png",
+    "although.png": "although.png",
+    "although-contrast.png": "although-contrast.png",
+    "although-focus.png": "although-focus.png",
+    "although-shared-scene.png": "although-shared-scene.png",
+    "through.png": "through.png",
+    "through-v15.png": "through-v15.png",
+    "unless.png": "unless.png",
+    "get_three_everyday_meanings.png": "get_three_everyday_meanings.png"
+  }
+}
