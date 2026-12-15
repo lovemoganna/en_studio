@@ -84,6 +84,8 @@ DIAGRAM_KEYS.update({"go-03":"f19160f18d6c1a4d641e9f4a94a94903e0a0cbdbe93766646c
 
 DIAGRAM_KEYS.update({"core65-contrast-09-let":"1dec36ace9742f2137b9d35f6d86727c5c5e2d4881f86716c8423fed4473f739","core65-happen-01":"5d8da1e0631b4262bea08e1b6eb2fc27661905e7b916053e57b61807d40d6caa","core65-contrast-12-know":"9c634c24a625752f29cefdf5b43b24114fe8f645fc4c6e3571dbeafc56e6e084","core65-find-01":"5aa7cef58243f342d03464c0c4bd0e88af03d66b5376aef54abbaf5b1c6b1b5f"})
 
+DIAGRAM_KEYS.update({"core65-tell-01":"e8d2ca7e0659ebd47aa7a35ad6653ce7bc92dfeebf758622bd68d3c7e5ffacb3","core65-ask-01":"49aacd66b29ab65a2a3821e85546d6e60baecee76efa4e95f51b3023dc7192e9","core65-contrast-28-for":"c13ad0f5248b307619770f4b9fd3d6de3e27e09c8d090a76217a52a0cf71e64b","core65-like-01":"8fe7113ee9e54aa15277ed6c0a4111cf52de94e4dc7e10fb43b1cb981f9f0cf8","core65-contrast-17-look":"53b1b689187938a4faebb9693eb32044bbe74cbcc24778d638474312b2fb0b76","core65-if-01":"4f181fd04731e61f966aca7b2ac36fe375711317c752e9eadda28b9bd263465c"})
+
 def render_diagram(id, key, path):
     if DIAGRAM_KEYS.get(id)!=key: return False
     from PIL import Image, ImageDraw
@@ -555,6 +557,71 @@ def render_diagram(id, key, path):
         circle(266,164,32,'white',BLUE);line([(289,187),(319,216)],BLUE,6)
         line([(246,164),(255,174),(282,150)],GRAY,3)
         arrow(208,258,302,258);line([(65,307),(583,307)],GRAY,3)
+    elif id=="core65-tell-01":
+        # Reception desk and instruction toward an outside waiting bench.
+        line([(30,319),(608,319)],GRAY,3)
+        person(112,223);box(49,221,162,98,PALE,INK)
+        box(126,184,68,36,'white',GRAY)
+        circle(282,151,21);line([(282,173),(282,244),(255,319)]);line([(282,244),(309,319)])
+        line([(112,197),(169,176),(226,176)],INK,4);arrow(226,176,251,176)
+        line([(368,64),(368,181)],INK,7);line([(368,270),(368,319)],INK,7)
+        arrow(318,230,428,230)
+        box(444,232,140,19,PALE);line([(460,251),(460,319)],INK,4);line([(568,251),(568,319)],INK,4)
+        line([(450,209),(578,209)],GRAY,5);line([(450,209),(450,232)],GRAY,3);line([(578,209),(578,232)],GRAY,3)
+    elif id=="core65-ask-01":
+        # A file cannot open; user requests help from coworker, no resolution asserted.
+        person(128,237);person(510,237)
+        box(200,150,116,80,PALE);line([(193,237),(323,237)],INK,5)
+        box(220,166,74,47,'white',GRAY);line([(233,178),(268,178)],GRAY,3)
+        line([(252,184),(270,202)],'#B54C3D',4);line([(270,184),(252,202)],'#B54C3D',4)
+        box(61,46,126,72,'white',BLUE);line([(112,118),(128,159),(140,118)],BLUE,3)
+        d.arc((107,58,141,92),180,480,fill=BLUE,width=4);line([(124,89),(124,96)],BLUE,3);circle(124,106,3,BLUE,BLUE)
+        arrow(340,232,462,232);line([(55,304),(585,304)],GRAY,3)
+    elif id=="core65-contrast-28-for":
+        # Purchase and intended recipient, not merely movement of a sandwich.
+        person(104,179);box(35,226,158,91,PALE)
+        box(135,171,53,31,'white',GRAY);line([(143,185),(179,185)],GRAY,3)
+        circle(234,195,12,PALE,BLUE);line([(234,184),(234,206)],BLUE,2)
+        arrow(217,195,191,195)
+        person(322,250);person(540,250)
+        d.polygon([(365,181),(402,144),(439,181)],fill='#F7E7C5',outline=INK)
+        line([(365,182),(439,182)],'#4C8D6B',5);line([(367,192),(437,192)],INK,4)
+        line([(348,246),(364,192)],INK,4);arrow(444,202,497,202)
+        line([(33,317),(602,317)],GRAY,3)
+    elif id=="core65-like-01":
+        # Enjoyed riverside walk after work; smiling face and relaxed posture.
+        box(38,115,105,92,PALE);box(57,132,27,22,'white',GRAY);box(97,132,27,22,'white',GRAY);box(81,172,25,35,'white',GRAY)
+        arrow(160,220,220,220)
+        circle(321,146,23,'white',INK);d.arc((309,139,333,157),0,180,fill=INK,width=3)
+        circle(313,139,2,INK,INK);circle(329,139,2,INK,INK)
+        line([(321,169),(321,230),(288,289)]);line([(321,230),(354,276)])
+        line([(321,184),(292,211),(270,200)]);line([(321,184),(352,208),(371,194)])
+        line([(42,289),(598,289)],GRAY,3)
+        d.rectangle((42,307,598,348),fill=PALE)
+        for x in (60,185,310,435):d.arc((x,311,x+90,333),0,180,fill=BLUE,width=3)
+        d.arc((488,84,544,140),180,360,fill='#C18B25',width=4);line([(478,112),(554,112)],GRAY,3)
+    elif id=="core65-contrast-17-look":
+        # Observable tired appearance, with a question about sleep rather than a cause.
+        circle(200,127,28,'white',INK)
+        line([(182,125),(194,125)],GRAY,3);line([(207,125),(219,125)],GRAY,3)
+        d.arc((189,137,211,150),180,360,fill=INK,width=3)
+        line([(200,155),(184,235),(159,312)]);line([(184,235),(220,312)])
+        line([(194,175),(166,198),(161,233)]);line([(194,175),(222,203),(223,233)])
+        person(500,245)
+        box(286,66,166,108,'white',BLUE);line([(420,174),(477,199),(439,174)],BLUE,3)
+        box(303,120,67,30,PALE);box(307,112,27,19,'white',GRAY);line([(306,112),(306,156)],INK,3);line([(370,120),(370,156)],INK,3)
+        d.arc((387,83,421,117),180,480,fill=BLUE,width=4);line([(404,114),(404,124)],BLUE,3);circle(404,134,3,BLUE,BLUE)
+        line([(80,312),(575,312)],GRAY,3)
+    elif id=="core65-if-01":
+        # Condition leads to staying home. No alternative outcome asserted.
+        box(56,92,218,221,'white',GRAY);box(76,112,178,95,PALE,GRAY)
+        d.ellipse((105,130,171,173),fill='white',outline=INK,width=3);d.ellipse((146,125,215,173),fill='white',outline=INK,width=3)
+        for x in (116,150,184,215):line([(x,184),(x-10,205)],BLUE,4)
+        d.polygon([(150,227),(165,212),(180,227),(165,242)],fill=PALE,outline=BLUE)
+        arrow(274,207,365,207)
+        d.polygon([(375,154),(478,85),(581,154)],fill=PALE,outline=INK);box(389,154,178,160,'white',INK)
+        circle(478,199,19);line([(478,219),(478,253),(456,290)]);line([(478,253),(500,290)])
+        line([(454,235),(478,225),(502,235)]);line([(410,290),(546,290)],GRAY,3)
     else:
         return False
     path.parent.mkdir(parents=True,exist_ok=True); im.save(path,format='PNG',compress_level=9)
