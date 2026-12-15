@@ -1,0 +1,10 @@
+{
+  "id": "go-03",
+  "image_key": "f19160f18d6c1a4d641e9f4a94a94903e0a0cbdbe93766646c2d8ec007cb6c81",
+  "source": "candidate",
+  "sha256": "03b68dc14cf7f57fb3032ab702c7de22c1bdf0401e6670b82391faddb49f395d",
+  "approved": true,
+  "reviewer": "model-visual-qa",
+  "review_scope": "semantic diagram only; model inspection, not human or learning-effect validation",
+  "review_note": "Payment failure interrupts flight booking and leads to support, without asserting resolution."
+}
