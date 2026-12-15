@@ -1,0 +1,10 @@
+{
+  "id": "core65-say-01",
+  "image_key": "3b6b0925ff142b82f9d988e2bb17066e314e43a7756eb048b65cda5d7c4d0ae6",
+  "source": "candidate",
+  "sha256": "ec0090f6e3bb64a1a84700a8771a505997a85dfc2e4d401d6fe3a121b826304b",
+  "approved": true,
+  "reviewer": "model-visual-qa",
+  "review_scope": "semantic diagram only; model inspection, not human or learning-effect validation",
+  "review_note": "Speech bubble conveys shop closing at six, without specifying AM/PM."
+}
