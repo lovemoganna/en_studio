@@ -1,0 +1,10 @@
+{
+  "id": "core65-come-01",
+  "image_key": "3d23b7bbba95b71bdf897b98800c4cf682eaa3a8be48b886014c6ade75e81daa",
+  "source": "candidate",
+  "sha256": "4fea9598616599ae2db32538744f20e74d8a0cd2c71d8be6b62204f7f23dfda2",
+  "approved": true,
+  "reviewer": "model-visual-qa",
+  "review_scope": "semantic diagram only; model inspection, not human or learning-effect validation",
+  "review_note": "A stationary speaker gestures beside a laptop; the listener moves toward the speaker."
+}
