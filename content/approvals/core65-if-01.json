@@ -1,0 +1,10 @@
+{
+  "id": "core65-if-01",
+  "image_key": "4f181fd04731e61f966aca7b2ac36fe375711317c752e9eadda28b9bd263465c",
+  "source": "candidate",
+  "sha256": "d05dd9b18bd2ce9f388a7149d81199ab8de19d10687e4e1c8f9d92925ee9b94e",
+  "approved": true,
+  "reviewer": "model-visual-qa",
+  "review_scope": "semantic diagram only; model inspection, not human or learning-effect validation",
+  "review_note": "Conditional panel for rain leads to staying indoors; alternative not asserted."
+}
