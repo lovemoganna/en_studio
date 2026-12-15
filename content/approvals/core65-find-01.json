@@ -1,0 +1,10 @@
+{
+  "id": "core65-find-01",
+  "image_key": "5aa7cef58243f342d03464c0c4bd0e88af03d66b5376aef54abbaf5b1c6b1b5f",
+  "source": "candidate",
+  "sha256": "fca73f933e00a78bfcae71770664306a3eabf28ea667344fd69bffd617ddf135",
+  "approved": true,
+  "reviewer": "model-visual-qa",
+  "review_scope": "semantic diagram only; model inspection, not human or learning-effect validation",
+  "review_note": "Person inspects a departure board; no departure time invented."
+}
