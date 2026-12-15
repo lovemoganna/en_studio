@@ -253,11 +253,13 @@ def build(dest):
                     if key not in seen_audio: shutil.copyfile(p,dest/rel);seen_audio.add(key)
                     audio[id+"|"+role+"|"+v]=rel;n+=1
             have[v]=n
-        rows.append({"id":id,"word":a["word"],"sentence":a["sentence"],"image":bool(a.get("cue_image")),"audio":have})
+        playable={role:any(id+"|"+role+"|"+v in audio for v in VOICES) for role in ROLES}
+        rows.append({"id":id,"word":a["word"],"sentence":a["sentence"],"image":bool(a.get("cue_image")),"audio":have,"playable":playable})
     # Data is a separate versioned artifact, not duplicated inside the workspace source.
     (dest/"library.js").write_text("const WW4_DATA="+json.dumps(d,ensure_ascii=True,separators=(",",":"))+";\n",encoding="utf-8")
     (dest/"audio-index.js").write_text("window.WW_AUDIO="+json.dumps(audio,separators=(",",":"))+";\n",encoding="utf-8")
-    write(dest/"resource-index.json",{"schema":1,"courses":len(rows),"images_ready":sum(r["image"] for r in rows),"audio_ready":len(audio),"audio_capacity":len(rows)*3*len(VOICES),"voices":VOICES,"rows":rows,"image_tasks":image_pending})
+    readiness={"listen":sum(r["playable"]["sentence"] for r in rows),"all_roles":sum(all(r["playable"].values()) for r in rows),"illustrated_all_roles":sum(r["image"] and all(r["playable"].values()) for r in rows)}
+    write(dest/"resource-index.json",{"schema":1,"courses":len(rows),"images_ready":sum(r["image"] for r in rows),"audio_ready":len(audio),"audio_capacity":len(rows)*3*len(VOICES),"voices":VOICES,"rows":rows,"image_tasks":image_pending,"readiness":readiness})
     # Fail before publishing a site with missing images or audio.
     for path in list(d["pictures"].values())+list(audio.values()):
         if not (dest/path).is_file(): raise ValueError("unresolved resource: "+path)
