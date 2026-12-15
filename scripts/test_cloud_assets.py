@@ -604,6 +604,42 @@ assert(flat(E('ww4Works')).find(n=>n.id==='ww-read-poster-get-02')['aria-current
                 self.assertEqual(row["playable"],expected)
             self.assertEqual(idx["readiness"],{"listen":sum(r["playable"]["sentence"] for r in idx["rows"]),"all_roles":sum(all(r["playable"].values()) for r in idx["rows"]),"illustrated_all_roles":sum(r["image"] and all(r["playable"].values()) for r in idx["rows"])})
             self.assertGreaterEqual(idx["images_ready"],20)
+            # Release invariant: every one of the original 65 core words has
+            # an approved image and all three playable roles in at least one scene.
+            core=[a["word"] for a in c.library()["index"]]
+            self.assertEqual(len(core),65)
+            self.assertEqual(len(set(core)),65)
+            complete={r["word"] for r in idx["rows"] if r["image"] and all(r["playable"].values())}
+            self.assertFalse(set(core)-complete,"Core word image/audio coverage regressed: "+str(sorted(set(core)-complete)))
+            # Execute the actual entry-selection and voice-resolution code against
+            # the built library and MP3 index, including unavailable preferred voices.
+            import subprocess
+            html=(dest/"index.html").read_text(encoding="utf-8")
+            start=html.index("const neuralRoles=")
+            voices=html[start:html.index("const roleKey=",start)]
+            start=html.index("const voiceURL=")
+            voice_url=html[start:html.index("const cacheStatus=",start)]
+            start=html.index("function resolvePublishedVoice(")
+            resolve=html[start:html.index("function activeVoiceRole(",start)]
+            entry=html[html.index("function sceneReadiness("):html.index("async function openLearning(")]
+            js="const window={};\n"+(dest/"library.js").read_text(encoding="utf-8")+(dest/"audio-index.js").read_text(encoding="utf-8")
+            js+=r"""
+const D=WW4_DATA,groups=new Map();
+D.assets.forEach(a=>{if(!groups.has(a.word))groups.set(a.word,[]);groups.get(a.word).push(a)});
+let asset=null,preferred;
+const currentVoice=()=>preferred;
+"""+voices+voice_url+resolve+entry+r"""
+for(const voice of Object.keys(neuralRoles)){
+ preferred=voice;
+ for(const {word} of D.index){
+  const a=wordEntry(word);
+  if(!a||!sceneReadiness(a).complete)throw Error('Incomplete entry: '+word+' / '+voice);
+ }
+}
+"""
+            runner=Path(t)/"published-core-entry.js"
+            runner.write_text(js,encoding="utf-8")
+            subprocess.run(["node",str(runner)],check=True)
             self.assertTrue((dest/"library.js").is_file())
             self.assertTrue((dest/"audio-index.js").is_file())
             self.assertTrue((dest/"resources.html").is_file())
