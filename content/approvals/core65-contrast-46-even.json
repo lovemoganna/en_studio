@@ -1,0 +1,10 @@
+{
+  "id": "core65-contrast-46-even",
+  "image_key": "10879a35822256b845b244ecdf8518dc870a347fd5f0b3dfefeb59d1c62a0686",
+  "source": "candidate",
+  "sha256": "48f56c99679d00f4d4672aed078fbf62fdfc53f75a3da9df9ccdd0257723db9a",
+  "approved": true,
+  "reviewer": "model-visual-qa",
+  "review_scope": "semantic diagram only; model inspection, not human or learning-effect validation",
+  "review_note": "The intended run remains the same under both weather possibilities."
+}
