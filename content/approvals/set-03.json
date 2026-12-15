@@ -1,0 +1,10 @@
+{
+  "id": "set-03",
+  "image_key": "135091623f6780396302ac6105508c9f5bbf02412a7e8a3dbde93420fa2f6865",
+  "source": "candidate",
+  "sha256": "01a61a3545816c326220ee74e8b625c396280e927b0dccf22e7c507ca2346518",
+  "approved": true,
+  "reviewer": "model-visual-qa",
+  "review_scope": "semantic diagram only; model inspection, not human or learning-effect validation",
+  "review_note": "Alarm hands at six and sunrise distinguish morning; no previous setting asserted."
+}
