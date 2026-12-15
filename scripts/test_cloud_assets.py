@@ -61,7 +61,7 @@ const D=DATA, groups=new Map();for(const a of D.assets){if(!groups.has(a.word))g
 let asset;
 const opt=(select,value,label)=>{const o=document.createElement('option');o.value=value;o.textContent=label;select.append(o)};
 const safeLocal=()=>null, currentVoice=()=> 'Jenny',neuralRoles={Ava:'Ava · US',Jenny:'Jenny · US'};
-const voiceURL=(id,role,v)=>id==='poster-get-01'&&v==='Ava'?'media/audio/test.mp3':'';
+const voiceURL=(id,role,v)=>id==='poster-get-01'&&role==='sentence'&&v==='Ava'?'media/audio/test.mp3':'';
 function flat(n){return [n,...(n.children||[]).flatMap(flat)]}
 function assert(ok,msg){if(!ok)throw Error(msg)}
 for(const [word,rows] of groups){
