@@ -82,6 +82,8 @@ DIAGRAM_KEYS.update({"core65-come-01":"3d23b7bbba95b71bdf897b98800c4cf682eaa3a8b
 
 DIAGRAM_KEYS.update({"go-03":"f19160f18d6c1a4d641e9f4a94a94903e0a0cbdbe93766646c2d8ec007cb6c81","core65-contrast-02-make":"fd09f523dbb26fbd045e569d3f05104faf3479bd267797e059effc0b1ad1895b","core65-contrast-03-do":"2e35bd2adf31755433122f4e00a7e03628ce69533f02f1f530261716f0d04daa","have-04":"3e94c4a45443e55c0fe9f8a3329171a12106ce25df855d2bce714a0144e468c2","give-02":"51bff8904e56fc7bb59827b12f09562c020537495b0285a312ddb377ab658aa0","set-03":"135091623f6780396302ac6105508c9f5bbf02412a7e8a3dbde93420fa2f6865","put-05":"21e1a862b070e875410c9e09e5a42230471a5678bf946676f56f4e0ff13e39a8","core65-contrast-05-be":"0cd4ead36fd0a7395a0ba3c197ef4134f00b06bbd603cc7b1ba5e62a15c033de","core65-contrast-11-try":"68e6d17af1b52cecf86218fae6580e1abb6d142dfefad2f916b11db878444c54","core65-contrast-16-see":"fa948cd0004ef391d93399ce841e081512bc3373b89a84d44ba152c1f2c46bdb"})
 
+DIAGRAM_KEYS.update({"core65-contrast-09-let":"1dec36ace9742f2137b9d35f6d86727c5c5e2d4881f86716c8423fed4473f739","core65-happen-01":"5d8da1e0631b4262bea08e1b6eb2fc27661905e7b916053e57b61807d40d6caa","core65-contrast-12-know":"9c634c24a625752f29cefdf5b43b24114fe8f645fc4c6e3571dbeafc56e6e084","core65-find-01":"5aa7cef58243f342d03464c0c4bd0e88af03d66b5376aef54abbaf5b1c6b1b5f"})
+
 def render_diagram(id, key, path):
     if DIAGRAM_KEYS.get(id)!=key: return False
     from PIL import Image, ImageDraw
@@ -384,17 +386,19 @@ def render_diagram(id, key, path):
         for y in (170,193,216):line([(353,y),(385,y)],GRAY,3);line([(395,y),(401,y+6),(416,y-7)],BLUE,3)
         arrow(285,270,333,270);line([(470,204),(435,210)],INK,4)
     elif id=="have-04":
-        # Meeting must be left early for the promised school pickup.
-        box(42,145,205,143,PALE);box(83,205,115,53,'white',GRAY)
-        for x in (100,175):circle(x,185,14,'white',INK)
-        circle(260,153,24);line([(260,177),(260,238),(233,304)]);line([(260,238),(287,304)])
-        d.arc((281,42,359,120),205,345,fill=BLUE,width=5)
-        d.polygon([(359,70),(347,60),(346,76)],fill=BLUE)
-        arrow(296,250,389,250)
-        d.polygon([(391,159),(482,117),(573,159)],fill=PALE,outline=INK);box(407,159,150,119,'white',INK)
-        box(467,214,31,64,PALE);box(424,180,28,25,PALE);box(513,180,28,25,PALE)
-        circle(585,246,13);line([(585,259),(585,290),(571,316)],INK,4);line([(585,290),(599,316)],INK,4)
-        line([(575,270),(585,265),(594,271)],INK,3)
+        # Meeting departure and obligation to collect child; no invented time.
+        box(45,145,175,148,PALE);box(78,200,108,50,'white',GRAY)
+        for x in (97,164):circle(x,180,14,'white',INK)
+        circle(254,145,21);line([(254,167),(254,240),(225,313)]);line([(254,240),(282,313)])
+        line([(254,185),(225,209),(208,209)]);line([(254,185),(281,204),(291,223)])
+        box(288,70,115,79,'white',BLUE);line([(307,94),(344,94)],GRAY,3);line([(307,112),(344,112)],GRAY,3)
+        line([(365,105),(372,113),(386,93)],BLUE,4)
+        line([(345,149),(305,177),(320,149)],BLUE,3)
+        arrow(300,260,415,260)
+        d.polygon([(425,164),(508,124),(591,164)],fill=PALE,outline=INK);box(437,164,142,119,'white',INK)
+        box(493,219,31,64,PALE);box(453,185,25,25,PALE);box(541,185,25,25,PALE)
+        circle(598,239,12);line([(598,251),(598,280),(585,313)],INK,4);line([(598,280),(612,313)],INK,4)
+        line([(588,267),(598,263),(608,269)],INK,3);line([(30,313),(620,313)],GRAY,3)
     elif id=="give-02":
         # Colleague offers interview advice; interview preparation, not interview success.
         person(116,207);person(511,207)
@@ -416,21 +420,25 @@ def render_diagram(id, key, path):
         for x,y,u,v in ((538,87,538,74),(512,94,503,83),(564,94,573,83)):line([(x,y),(u,v)],'#C18B25',3)
         box(69,172,66,46,PALE);line([(85,195),(119,195)],BLUE,5);arrow(145,195,195,195)
     elif id=="put-05":
-        # Jacket moves onto the same person; before and after.
-        person(138,196)
+        # Same person before and after wearing the jacket, legs and arms remain visible.
+        line([(55,310),(585,310)],GRAY,3)
+        def standing(x):
+            circle(x,132,22);line([(x,154),(x,232),(x-29,310)]);line([(x,232),(x+29,310)])
+            line([(x,177),(x-45,217)]);line([(x,177),(x+45,217)])
         def jacket(x,y):
-            d.polygon([(x-33,y),(x-17,y-12),(x,y+4),(x+17,y-12),(x+33,y),(x+58,y+56),(x+39,y+67),(x+27,y+41),(x+27,y+98),(x-27,y+98),(x-27,y+41),(x-39,y+67),(x-58,y+56)],fill=PALE,outline=INK)
-            line([(x,y+6),(x,y+96)],BLUE,4)
-        jacket(273,138);arrow(338,221,397,221)
-        person(485,196);jacket(485,174)
-        line([(65,302),(575,302)],GRAY,3)
+            d.polygon([(x-30,y),(x-15,y-9),(x,y+5),(x+15,y-9),(x+30,y),(x+57,y+46),(x+43,y+57),(x+28,y+34),(x+28,y+79),(x-28,y+79),(x-28,y+34),(x-43,y+57),(x-57,y+46)],fill=PALE,outline=INK)
+            line([(x,y+5),(x,y+77)],BLUE,4)
+        standing(128);jacket(270,146);arrow(340,219,408,219)
+        standing(492);jacket(492,158)
     elif id=="core65-contrast-05-be":
-        # Active cooking at the present moment: hands, pot and stove.
-        person(188,194);box(301,237,245,91,PALE);box(317,253,91,51,'white',GRAY);box(432,253,96,51,'white',GRAY)
-        box(352,183,145,54,'white',INK);line([(344,183),(505,183)],INK,5);line([(497,203),(525,203)],INK,5)
-        line([(213,199),(268,207),(330,171)],INK,5);line([(330,171),(400,211)],BLUE,6)
-        for x in (376,418,460):line([(x,169),(x-8,151),(x,133)],GRAY,3)
-        line([(75,328),(580,328)],GRAY,3)
+        # Feet on shared floor; hand reaches spoon into cooking pot.
+        line([(35,330),(605,330)],GRAY,3)
+        circle(180,130,23);line([(180,153),(180,238),(149,330)]);line([(180,238),(209,330)])
+        line([(180,172),(225,205),(273,184)]);line([(180,178),(146,217)])
+        box(308,237,240,93,PALE);box(324,253,89,58,'white',GRAY);box(434,253,96,58,'white',GRAY)
+        box(351,184,146,53,'white',INK);line([(342,184),(505,184)],INK,5);line([(497,203),(525,203)],INK,5)
+        line([(273,184),(395,218)],BLUE,6)
+        for x in (374,416,458):line([(x,172),(x-8,153),(x,134)],GRAY,3)
     elif id=="core65-contrast-11-try":
         # Reopen unresponsive app; no success checkmark or asserted result.
         for x in (62,454):
@@ -452,6 +460,45 @@ def render_diagram(id, key, path):
         d.arc((465,133,493,155),10,170,fill=INK,width=3);circle(506,132,2,INK,INK)
         line([(170,165),(233,151)],BLUE,3);line([(233,151),(251,148)],BLUE,3)
         d.arc((280,102,326,148),180,360,fill='#C18B25',width=3);line([(275,125),(331,125)],GRAY,3)
+    elif id=="core65-contrast-09-let":
+        # Friends at exit, shared departure proposed; film is the destination.
+        box(425,73,158,116,PALE);box(444,90,120,78,'white',GRAY)
+        d.polygon([(487,108),(487,150),(530,129)],fill=BLUE)
+        box(301,157,69,154,'white',INK);circle(353,236,4,BLUE,BLUE)
+        person(112,230);person(239,230)
+        line([(138,225),(173,190),(190,190)],INK,4)
+        bubble(105,81);arrow(179,258,290,258);arrow(381,258,473,258)
+        line([(46,311),(603,311)],GRAY,3)
+    elif id=="core65-happen-01":
+        # Unknown source of outside noise; question addressed to another person.
+        box(44,84,170,174,PALE);line([(129,84),(129,258)],GRAY,4);line([(44,171),(214,171)],GRAY,4)
+        for x in (78,104,132):d.arc((x-20,112,x+20,152),285,75,fill=BLUE,width=4)
+        person(297,235);person(526,235)
+        box(337,83,131,72,'white',BLUE);line([(355,155),(330,179),(384,155)],BLUE,3)
+        d.arc((385,96,421,132),180,480,fill=BLUE,width=4);line([(403,129),(403,136)],BLUE,3);circle(403,145,3,BLUE,BLUE)
+        line([(240,310),(588,310)],GRAY,3)
+    elif id=="core65-contrast-12-know":
+        # Question about practical skill, no claim that listener knows.
+        person(115,236);person(519,236)
+        box(188,58,263,150,PALE,BLUE);line([(199,208),(163,229),(246,208)],BLUE,3)
+        circle(265,134,48,'white',INK);circle(265,134,39,'white',GRAY);circle(265,134,5,INK,INK)
+        for j in range(8):
+            from math import sin,cos,pi
+            a=j*pi/4;line([(265,134),(265+37*cos(a),134+37*sin(a))],GRAY,2)
+        d.polygon([(330,163),(371,122),(365,111),(387,94),(392,113),(380,133),(342,176)],fill='white',outline=INK)
+        d.arc((399,81,429,111),180,480,fill=BLUE,width=4);line([(414,108),(414,119)],BLUE,3);circle(414,128,3,BLUE,BLUE)
+        line([(48,311),(589,311)],GRAY,3)
+    elif id=="core65-find-01":
+        # Traveler inspects departure board; no invented departure time.
+        box(310,64,275,222,PALE);box(327,81,241,44,'white',GRAY)
+        box(342,90,44,23,PALE,INK);circle(352,111,3);circle(375,111,3)
+        for y in (149,193,237):
+            line([(327,y+27),(568,y+27)],GRAY,2);line([(346,y),(423,y)],GRAY,4);line([(346,y+10),(400,y+10)],GRAY,3)
+            box(463,y-4,85,24,'white',GRAY)
+        person(128,233);line([(154,230),(211,184),(250,178)],INK,4)
+        circle(266,164,32,'white',BLUE);line([(289,187),(319,216)],BLUE,6)
+        line([(246,164),(255,174),(282,150)],GRAY,3)
+        arrow(208,258,302,258);line([(65,307),(583,307)],GRAY,3)
     else:
         return False
     path.parent.mkdir(parents=True,exist_ok=True); im.save(path,format='PNG',compress_level=9)
