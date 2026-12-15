@@ -1,0 +1,10 @@
+{
+  "id": "core65-contrast-35-since",
+  "image_key": "3516477dac1b5185b23f3643c393e1bc10691bcea34415e255986feca11e7245",
+  "source": "candidate",
+  "sha256": "01336b63a0792873e04c5b33ba3c3dd47344d80c5aeca1657633bd0c0e948f53",
+  "approved": true,
+  "reviewer": "model-visual-qa",
+  "review_scope": "semantic diagram only; model inspection, not human or learning-effect validation",
+  "review_note": "Available time motivates choosing walking over taxi; alternatives and causal link are visible."
+}
