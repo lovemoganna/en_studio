@@ -1,0 +1,10 @@
+{
+  "id": "give-02",
+  "image_key": "51bff8904e56fc7bb59827b12f09562c020537495b0285a312ddb377ab658aa0",
+  "source": "candidate",
+  "sha256": "75180df6544a2e5036895f38a36c6d1b3e8b72bb130b107dd9addcacc0e5fa83",
+  "approved": true,
+  "reviewer": "model-visual-qa",
+  "review_scope": "semantic diagram only; model inspection, not human or learning-effect validation",
+  "review_note": "Advice about interview preparation conveyed from colleague to recipient, not interview success."
+}
