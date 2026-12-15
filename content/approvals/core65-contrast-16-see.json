@@ -1,0 +1,10 @@
+{
+  "id": "core65-contrast-16-see",
+  "image_key": "fa948cd0004ef391d93399ce841e081512bc3373b89a84d44ba152c1f2c46bdb",
+  "source": "candidate",
+  "sha256": "e0152763c88ead3d658c0be365e30dbecef89f43633b3089318923dc93be29b9",
+  "approved": true,
+  "reviewer": "model-visual-qa",
+  "review_scope": "semantic diagram only; model inspection, not human or learning-effect validation",
+  "review_note": "Gaze toward bird through window with morning light."
+}
