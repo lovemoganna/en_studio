@@ -26,7 +26,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: word-world-pages
+  group: word-world-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || 'pages' }}
   cancel-in-progress: false
 jobs:
   validate:
@@ -169,6 +169,14 @@ jobs:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           IMAGE_LIMIT: ${{ inputs.image_limit }}
         run: python scripts/cloud_assets.py images --limit "$IMAGE_LIMIT"
+      - name: Select durable published snapshot
+        run: |
+          git fetch --no-tags origin main
+          # This is the disposable CI checkout, never a developer working tree.
+          # Do not publish unpushed local generation artifacts.
+          git reset --hard FETCH_HEAD
+          git clean -fd -- content/cloud-output/
+          echo "Source snapshot: $(git rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
       - name: Build from persistent resources (including this run's successful generation)
         run: python scripts/cloud_assets.py build
       - name: Report actual resource coverage
