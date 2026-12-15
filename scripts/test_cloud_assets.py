@@ -45,6 +45,8 @@ class ContractTests(unittest.TestCase):
         # Execute the actual renderer with a small DOM harness, not a reimplementation.
         code=src[src.index("function highlight("):src.index("const relationTargets=")]
         code+=src[src.index("function renderReading()"):src.index("function render(){if(!asset)")]
+        code+=src[src.index("function resolvePublishedVoice("):src.index("function activeVoiceRole(")]
+        code+=src[src.index("function latestPracticeAudio("):src.index("function button(label,fn") ]
         harness=r"""
 class Element {
  constructor(tag){this.tag=tag;this.children=[];this.hidden=false;this.classList={toggle(){}};this.textContent='';}
@@ -82,6 +84,12 @@ assert(first.some(n=>n.textContent==='▶ Ava 朗读')&&first.some(n=>n.textCont
 const second=flat(getAll.find(n=>n.id==='ww-read-poster-get-02'));
 assert(second.some(n=>n.textContent==='原句语音尚未发布。')&&!second.some(n=>n.textContent==='▶ 朗读'),'missing audio must not be advertised');
 assert(E('ww4Works')['data-size']==='normal','reading font default');
+assert(resolvePublishedVoice('poster-get-01','sentence','Jenny')==='Ava','missing preferred voice should resolve to published voice');
+assert(resolvePublishedVoice('poster-get-02','sentence','Jenny')===null,'no published audio must remain unavailable');
+const recording=new Blob(['sample']), empty=new Blob([]);
+assert(latestPracticeAudio({phase:1,cycle:[{audio:recording},{kind:'self'}]})===recording,'self attempt must not erase earlier recording');
+assert(latestPracticeAudio({phase:3,pendingAssessment:true,cycle:[{audio:recording},{kind:'self'}]})===null,'old recording must not be treated as current transfer');
+assert(latestPracticeAudio({phase:4,history:[{attempts:[{audio:recording},{audio:empty}]}]})===recording,'completed recording must survive reload');
 asset=groups.get('get').find(a=>a.id==='poster-get-02');renderReading();
 assert(!E('ww4Reading').hidden&&!E('ww4Practice').hidden,'selecting a scene hid a pane');
 assert(flat(E('ww4Works')).filter(n=>n['aria-current']==='true').length===1,'must highlight exactly one scene');
@@ -103,7 +111,7 @@ assert(flat(E('ww4Works')).find(n=>n.id==='ww-read-poster-get-02')['aria-current
             thread=Thread(target=server.serve_forever,daemon=True);thread.start()
             try:
                 with sync_playwright() as p:
-                    browser=p.chromium.launch(headless=True,args=["--no-sandbox"])
+                    browser=p.chromium.launch(headless=True,args=["--no-sandbox","--use-fake-device-for-media-stream","--use-fake-ui-for-media-stream"])
                     out=c.ROOT/"reading-qa";out.mkdir(exist_ok=True)
                     for width,height in [(1280,900),(390,844)]:
                         page=browser.new_page(viewport={"width":width,"height":height})
@@ -158,6 +166,38 @@ assert(flat(E('ww4Works')).find(n=>n.id==='ww-read-poster-get-02')['aria-current
                         self.assertTrue(first.is_visible())
                         self.assertTrue(practice.is_visible())
                         page.screenshot(path=str(out/f"parallel-{width}.png"),full_page=True)
+                        if width==1280:
+                            page.context.grant_permissions(["microphone"])
+                            third=page.locator("#ww-read-poster-get-03")
+                            third.get_by_role("button",name="练这句").click()
+                            mic=page.locator("#ww4Mic")
+                            mic.wait_for(state="visible")
+                            mic.click()
+                            page.wait_for_function("document.getElementById('ww4Mic').textContent.includes('结束录音')")
+                            page.wait_for_timeout(900)
+                            mic.click()
+                            page.locator("#ww4AudioReview").wait_for(state="visible")
+                            self.assertTrue(page.locator("#ww4ReviewAudio").get_attribute("src").startswith("blob:"))
+                            self.assertTrue(page.get_by_role("button",name="再说一次").is_visible())
+                            page.locator("#ww4Actions").get_by_role("button",name="换情境说").click()
+                            mic.wait_for(state="visible")
+                            mic.click()
+                            page.wait_for_function("document.getElementById('ww4Mic').textContent.includes('结束录音')")
+                            page.wait_for_timeout(900)
+                            mic.click()
+                            assess=page.get_by_role("button",name="表达清楚（自评）")
+                            assess.wait_for(state="visible")
+                            self.assertEqual(page.locator("#ww4ReviewLabel").inner_text(),"回听本次迁移录音")
+                            assess.click()
+                            page.locator("#ww4AudioReview").wait_for(state="visible")
+                            page.wait_for_function("!document.getElementById('ww4Asset').disabled")
+                            page.reload(wait_until="domcontentloaded")
+                            page.locator("#ww4AudioReview").wait_for(state="visible",timeout=30000)
+                            self.assertEqual(page.locator("#ww4Asset").input_value(),"poster-get-03")
+                            self.assertEqual(page.locator("#ww4Heading").inner_text(),"本轮学习记录")
+                            self.assertTrue(page.locator("#ww4ReviewAudio").get_attribute("src").startswith("blob:"))
+                            self.assertTrue(first.is_visible())
+                            page.screenshot(path=str(out/"recording-recovered.png"),full_page=True)
                         page.close()
                     browser.close()
             finally:
