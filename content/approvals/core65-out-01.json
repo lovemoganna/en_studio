@@ -1,0 +1,10 @@
+{
+  "id": "core65-out-01",
+  "image_key": "93e84947e09690dd5f5cff5c9a8a5f11a03e936eb88d8d246d51539a50a6a285",
+  "source": "candidate",
+  "sha256": "08e65c06afcba30e6bf5a4eddab53b3f3bd775651e5df9b6da8db1d34c95aa0e",
+  "approved": true,
+  "reviewer": "model-visual-qa",
+  "review_scope": "semantic diagram only; model inspection, not human or learning-effect validation",
+  "review_note": "Blue stock rail empty, black stock rail populated; the contrasting inventory states are visible."
+}
