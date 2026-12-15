@@ -377,8 +377,12 @@ assert(flat(E('ww4Works')).find(n=>n.id==='ww-read-poster-get-02')['aria-current
                         self.assertTrue(first.is_visible())
                         self.assertTrue(practice.is_visible())
                         rows=page.locator("#ww4Works article:visible")
-                        self.assertEqual(rows.count(),3)
-                        for i in range(3):
+                        published=c.read(dest/"resource-index.json")
+                        expected_ids={"ww-read-"+r["id"] for r in published["rows"] if r["word"]=="get" and r["image"]}
+                        self.assertTrue({"ww-read-poster-get-01","ww-read-poster-get-02","ww-read-poster-get-03"}<=expected_ids)
+                        self.assertEqual(rows.count(),len(expected_ids))
+                        self.assertEqual(set(rows.evaluate_all("(els)=>els.map(e=>e.id)")),expected_ids)
+                        for i in range(len(expected_ids)):
                             row=rows.nth(i);text=row.locator(".ww-reference")
                             self.assertGreaterEqual(float(text.evaluate("(e)=>parseFloat(getComputedStyle(e).fontSize)")),19)
                             img=row.locator("img");img.scroll_into_view_if_needed();img.evaluate("(e)=>e.decode()")
