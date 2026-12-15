@@ -105,6 +105,7 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install Pillow
       - name: Reuse Edge-TTS-Studio pinned audio checks
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.audio_limit > 0)
         uses: actions/checkout@v4
         continue-on-error: true
         with:
@@ -113,6 +114,7 @@ jobs:
           path: _edge
           persist-credentials: false
       - name: Install neural speech dependencies
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.audio_limit > 0)
         continue-on-error: true
         run: |
           python -m pip install -r _edge/requirements.txt
@@ -123,14 +125,16 @@ jobs:
           ffprobe -version
           ffmpeg -version
       - name: Configure resource commits
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
       - name: Generate missing audio and persist each result
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.audio_limit > 0)
         id: audio
         continue-on-error: true
         env:
-          AUDIO_LIMIT: ${{ github.event_name == 'workflow_dispatch' && inputs.audio_limit || (github.event_name == 'schedule' && 60 || 30) }}
+          AUDIO_LIMIT: ${{ github.event_name == 'schedule' && 60 || inputs.audio_limit }}
           VOICE: ${{ inputs.voice || 'en-US-AvaNeural' }}
           EVENT: ${{ github.event_name }}
           MANUAL_LIMIT: ${{ inputs.audio_limit }}
@@ -138,7 +142,7 @@ jobs:
           if [ "$EVENT" = workflow_dispatch ]; then
             AUDIO_LIMIT="$MANUAL_LIMIT"
           else
-            # Automatic runs complete one baseline voice only; extra voices are explicit manual requests.
+            # Scheduled generation completes one baseline voice; extra voices require manual selection.
             VOICE=$(python - <<'PY'
           import sys
           sys.path.insert(0, 'scripts')
