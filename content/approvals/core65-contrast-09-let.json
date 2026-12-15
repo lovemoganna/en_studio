@@ -1,0 +1,10 @@
+{
+  "id": "core65-contrast-09-let",
+  "image_key": "1dec36ace9742f2137b9d35f6d86727c5c5e2d4881f86716c8423fed4473f739",
+  "source": "candidate",
+  "sha256": "fa5f1cf9f592c6b13d27917add6df27a3d737fe4e86d75ecea744f762f9ad749",
+  "approved": true,
+  "reviewer": "model-visual-qa",
+  "review_scope": "semantic diagram only; model inspection, not human or learning-effect validation",
+  "review_note": "Two people are invited to depart together toward a film."
+}
