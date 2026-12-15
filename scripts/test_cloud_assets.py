@@ -79,6 +79,37 @@ assert(learningTarget(rows,states,t)===null,'nothing due must not start arbitrar
         with tempfile.TemporaryDirectory() as t:
             p=Path(t)/"learning.js";p.write_text(js,encoding="utf-8")
             subprocess.run(["node",str(p)],check=True)
+    def test_complete_scene_entry(self):
+        import subprocess
+        src=(c.ROOT/"index.html").read_text(encoding="utf-8")
+        code=src[src.index("function sceneReadiness("):src.index("async function openLearning(")]
+        js=r"""
+const rows=[
+{id:'text',word:'w'},{id:'partial',word:'w'},{id:'audio',word:'w'},
+{id:'candidate',word:'w',cue_image:'candidate',art_status:'candidate'},
+{id:'image',word:'w',cue_image:'approved',art_status:'approved'},
+{id:'full',word:'w',cue_image:'approved',art_status:'approved'},
+{id:'poster',word:'w',cue_image:'poster',poster:'p'}];
+const D={pictures:{candidate:'x',approved:'y',poster:'z'}},groups=new Map([['w',rows]]);
+let asset=null;
+const resolvePublishedVoice=(id,role)=>(id==='partial'&&role==='sentence'||['audio','full','candidate','poster'].includes(id))?'voice':null;
+"""+code+r"""
+function ok(v,m){if(!v)throw Error(m)}
+const score=a=>sceneReadiness(a).score;
+ok(score(rows[0])===1,'text only');ok(score(rows[1])===2,'partial audio');ok(score(rows[2])===3,'audio only');
+ok(!sceneReadiness(rows[3]).image&&score(rows[3])===3,'candidate not approved');
+ok(score(rows[4])===2,'image only');ok(score(rows[5])===4,'complete');ok(score(rows[6])===4,'original poster');
+ok(wordEntry('w').id==='full','new word best scene');asset=rows[1];ok(wordEntry('w').id==='partial','preserve current scene');asset=null;
+ok(learningTarget(rows,new Map(),100,null,score).a.id==='full','fresh best');
+ok(learningTarget(rows,new Map(),100,'full',score).a.id==='poster','exclude current');
+ok(learningTarget(rows,new Map([['text',{phase:3,pendingAssessment:true,cycle:[],history:[]}]]),100,null,score).a.id==='text','assessment first');
+ok(learningTarget(rows,new Map([['text',{phase:4,due:10,history:[{}]}]]),100,null,score).a.id==='text','due first');
+ok(learningTarget(rows,new Map([['text',{phase:2,cycle:[{}],history:[]}]]),100,null,score).a.id==='text','resume first');
+ok(learningTarget(rows,new Map(),100).a.id==='text','default order stable');
+"""
+        with tempfile.TemporaryDirectory() as t:
+            p=Path(t)/"readiness.js";p.write_text(js,encoding="utf-8")
+            subprocess.run(["node",str(p)],check=True)
     def test_invalid_cache(self):
         with tempfile.TemporaryDirectory() as t:
             p=Path(t)/"x.mp3";m=p.with_suffix(".json");p.write_bytes(b"fake")
