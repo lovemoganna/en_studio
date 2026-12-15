@@ -1,0 +1,10 @@
+{
+  "id": "core65-contrast-38-can",
+  "image_key": "9497bc58e2874d1a49401584b75a06c6943f3a261feaa1ca00f3dc8d065b3733",
+  "source": "candidate",
+  "sha256": "9f537741a4c530becf037dfb40965ea4181f53bbf8164a37ae4715bd7606d20b",
+  "approved": true,
+  "reviewer": "model-visual-qa",
+  "review_scope": "semantic diagram only; model inspection, not human or learning-effect validation",
+  "review_note": "Employee asks about leaving; the permission request is unanswered."
+}
