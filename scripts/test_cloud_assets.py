@@ -559,6 +559,21 @@ assert(flat(E('ww4Works')).find(n=>n.id==='ww-read-poster-get-02')['aria-current
                 server.shutdown();server.server_close();thread.join(timeout=5)
     def test_no_paid_default(self):
         c.generate_images({},0)
+    def test_story_bootstrap_scope(self):
+        import asyncio
+        d=c.library()
+        expected=[(w,"story",t) for w,t in c.story_passages().items()]
+        self.assertEqual(list(c.audio_tasks(d,stories_only=True)),expected)
+        self.assertEqual(len(expected),9)
+        with self.assertRaises(ValueError):
+            asyncio.run(c.generate_audio(d,c.VOICES[1],1,stories_only=True))
+        with self.assertRaises(ValueError):
+            asyncio.run(c.generate_audio(d,c.VOICES[0],10,stories_only=True))
+        asyncio.run(c.generate_audio(d,c.VOICES[0],0,stories_only=True))
+        workflow=(c.ROOT/".github/workflows/vite-deploy.yml").read_text(encoding="utf-8")
+        self.assertEqual(workflow.count("github.actor == 'lovemoganna' && contains(github.event.head_commit.message, '[story-audio]')"),4)
+        self.assertIn("audio --voice en-US-AvaNeural --limit 9 --stories-only",workflow)
+        self.assertIn("github.event_name == 'workflow_dispatch' && github.actor == 'lovemoganna' && inputs.image_limit > 0",workflow)
     def test_automatic_voice_scope(self):
         workflow=(c.ROOT/".github/workflows/vite-deploy.yml").read_text(encoding="utf-8")
         self.assertIn('for v in c.VOICES[:1]:',workflow)
