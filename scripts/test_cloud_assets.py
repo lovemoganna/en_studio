@@ -490,6 +490,20 @@ assert(flat(E('ww4Works')).find(n=>n.id==='ww-read-poster-get-02')['aria-current
                         page.locator("#metrics .metric").first.wait_for(state="visible")
                         idx=c.read(dest/"resource-index.json")
                         self.assertEqual(page.locator("#rows .item").count(),idx["courses"])
+                        self.assertTrue(page.get_by_text("连续情境可听",exact=True).is_visible())
+                        candidate=next((a for a in idx["image_tasks"] if a.get("candidate") and a.get("sha256")),None)
+                        if candidate:
+                            page.locator("#find").fill(candidate["id"])
+                            approval=page.locator("#pending .item").filter(has_text=candidate["id"]+" ·").get_by_role("button",name="下载此图验收记录")
+                            page.wait_for_function("()=>[...document.querySelectorAll('#pending button')].some(b=>!b.disabled)")
+                            self.assertTrue(approval.is_enabled())
+                            pattern="**/"+candidate["candidate"]
+                            page.route(pattern,lambda route:route.fulfill(status=200,content_type="image/png",body=b"invalid image bytes"))
+                            page.locator("#reload").click()
+                            page.wait_for_function("()=>document.querySelector('#pending').textContent.includes('图片哈希不一致')")
+                            self.assertTrue(approval.is_disabled())
+                            page.unroute(pattern)
+                            page.locator("#find").fill("")
                         for mode,count in [("ready",idx["readiness"]["illustrated_all_roles"]),("image",idx["courses"]-idx["images_ready"]),("audio",idx["courses"]-idx["readiness"]["all_roles"])]:
                             page.locator("#readinessFilter").select_option(mode)
                             self.assertEqual(page.locator("#rows .item").count(),count)
