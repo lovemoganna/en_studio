@@ -88,6 +88,8 @@ DIAGRAM_KEYS.update({"core65-tell-01":"e8d2ca7e0659ebd47aa7a35ad6653ce7bc92dfeeb
 
 DIAGRAM_KEYS.update({"core65-want-01":"85321bf1cc39fa7a84b3d0cca158b3ef671c7b0f2bb4a1f2e7d04160fa7e7fdc","core65-say-01":"3b6b0925ff142b82f9d988e2bb17066e314e43a7756eb048b65cda5d7c4d0ae6","core65-talk-01":"78d56f8e441de4c9213b8cd43fd85c8b87d47bb205add8c42d2993f3f99b012d","core65-call-01":"cf105ddbe65e1f6cd7c69603e3b2aa66a4f9e7dd4c6fbe7a14d743b562838327","core65-but-01":"0a2454c3d8946d03e7b6b39b097c69e113b1cf61189ccd51b6f62852c9670c6c","core65-so-01":"26f6c94d1b14acb30da0f35c26979b1c41d1b6a726c7ff63b646a0251c1854a8","core65-contrast-34-while":"7b893a674143a0ece0a037b4b2937324539efd79194c34ca1c9a242bd10a0343","core65-contrast-36-until":"c32486a17e3015c276d2741106e878e0c18a66c0d0c4ed313450e1bb562df628"})
 
+DIAGRAM_KEYS.update({"core65-think-01":"9373985ce0c406475e3516fab4dc64995cce4986dc8096d47e4e4d1931d6063e","core65-contrast-14-mean":"abdb4a4c983dd2463d8ca17750c4523b0225094f464610996f24b5be4fbd2e2e","core65-believe-01":"73fceebd2c5a14dd616b568553d6a44021fa7e8f0f4e516eca8f4b862bc81a9c","core65-contrast-22-on":"7d4ba130642e12058078670e3aecb3562c1728dc9b1c2187cb161f7b78d17329","core65-contrast-35-since":"3516477dac1b5185b23f3643c393e1bc10691bcea34415e255986feca11e7245","core65-whether-01":"0127dbbab73fc5a8557dd31b0959d12b8010ce0531e70261b7f2fb9945f500d5","core65-contrast-38-can":"9497bc58e2874d1a49401584b75a06c6943f3a261feaa1ca00f3dc8d065b3733","core65-could-01":"d9afa1404ef873211968a50c98595503d7325a28dbbd4913f6efda67e7fc33c3","core65-contrast-40-will":"2b977a5f1f5eb419131c369f800c87c860fe490e7ca7080d6b6cd287958bdbde","core65-contrast-41-would":"8d9d2b7fd34b4757b54dd95b05dee8e04619a3c31db43ef8b2ec57d783bcd476","core65-should-01":"caeef5d854a01b09a5605adff4930e45b8e7ad4b8fc9b59d9b6ad499768ff264","core65-must-01":"3a0253f4aab83465415a83321b0f87a62d403c2b0268fd60d4ce8c1ef4d0278e","core65-contrast-44-just":"be3ba90da5bb598c812d10110c4f2dac45e38eeabeeccb1cd5080c1c26ff7b3b","core65-still-01":"3950f0f924ed7fe3ba1f091e1ef8c8c9c2c2a50772d8273e4fe1926d839ebaca","core65-contrast-46-even":"10879a35822256b845b244ecdf8518dc870a347fd5f0b3dfefeb59d1c62a0686"})
+
 def render_diagram(id, key, path):
     if DIAGRAM_KEYS.get(id)!=key: return False
     from PIL import Image, ImageDraw
@@ -707,6 +709,147 @@ def render_diagram(id, key, path):
         for x in (47,262):line([(x,181),(x-8,202)],BLUE,3)
         line([(160,330),(480,330)],BLUE,5);circle(160,330,5,BLUE,BLUE);circle(480,330,7,'white',BLUE)
         line([(480,308),(480,350)],GRAY,3)
+    elif id=="core65-think-01":
+        # Consider the offer; acceptance and refusal are still alternatives.
+        person(120,246);box(160,189,112,76,PALE)
+        for y in (208,227,246):line([(174,y),(256,y)],GRAY,3)
+        box(310,65,275,215,'white',BLUE);circle(285,192,9,'white',BLUE);circle(270,181,5,'white',BLUE)
+        box(333,141,67,77,PALE);line([(345,159),(388,159)],GRAY,3);line([(345,180),(388,180)],GRAY,3)
+        arrow(404,167,468,127);arrow(404,192,468,230)
+        circle(514,115,23,'white','#4C8D6B');line([(502,115),(511,124),(527,103)],'#4C8D6B',4)
+        circle(514,238,23,'white','#B54C3D');line([(503,227),(525,249)],'#B54C3D',4);line([(525,227),(503,249)],'#B54C3D',4)
+        line([(50,313),(590,313)],GRAY,3)
+    elif id=="core65-contrast-14-mean":
+        # Job entails weekend work; seven-day week with final two days grouped.
+        box(49,112,172,182,PALE);box(77,145,115,58,'white',INK);line([(107,145),(107,132),(162,132),(162,145)],INK,4)
+        for y in (225,248,271):line([(72,y),(197,y)],GRAY,3)
+        arrow(238,203,298,203)
+        box(312,114,286,181,'white',INK);line([(312,151),(598,151)],GRAY,3)
+        for j in range(7):
+            x=324+38*j;box(x,167,33,83,PALE if j>=5 else 'white',BLUE if j>=5 else GRAY)
+            if j>=5:
+                box(x+5,192,23,18,'white',BLUE);line([(x+12,192),(x+12,187),(x+21,187),(x+21,192)],BLUE,2)
+        line([(516,266),(516,280),(592,280),(592,266)],BLUE,4)
+    elif id=="core65-believe-01":
+        # Listener accepts the account, although its event was not witnessed.
+        person(110,240);person(520,240)
+        box(155,63,245,119,'white',BLUE);line([(175,182),(142,205),(218,182)],BLUE,3)
+        box(183,88,84,68,PALE);line([(197,107),(251,107)],GRAY,3);line([(197,125),(251,125)],GRAY,3);line([(197,143),(238,143)],GRAY,3)
+        circle(340,121,25,'white',GRAY);line([(325,106),(355,136)],GRAY,4)
+        arrow(157,267,466,267)
+        circle(520,108,26,'white','#4C8D6B');line([(506,108),(517,120),(535,96)],'#4C8D6B',5)
+        line([(49,307),(590,307)],GRAY,3)
+    elif id=="core65-contrast-22-on":
+        # Nurse assigned to a hospital workstation during night duty.
+        box(38,91,133,224,PALE);box(58,111,93,86,'white',INK)
+        line([(104,131),(104,176)],BLUE,9);line([(82,154),(126,154)],BLUE,9)
+        box(80,239,51,76,'white',INK)
+        circle(282,131,23);line([(282,154),(282,235),(256,315)]);line([(282,235),(308,315)])
+        box(259,165,46,59,PALE,INK);line([(282,171),(282,187)],BLUE,5);line([(274,179),(290,179)],BLUE,5)
+        line([(305,184),(344,216),(377,216)],INK,4)
+        box(366,229,204,86,PALE);box(402,166,103,59,'white',INK);line([(453,225),(453,229)],INK,4)
+        d.ellipse((515,55,569,109),fill=BLUE);d.ellipse((534,46,579,97),fill='white')
+        for x,y in ((492,67),(585,89),(575,52)):circle(x,y,2,BLUE,BLUE)
+        line([(30,315),(610,315)],GRAY,3)
+    elif id=="core65-contrast-35-since":
+        # Enough time is the reason for choosing to walk, not a start date.
+        circle(112,160,59,'white',INK);circle(112,160,4,BLUE,BLUE)
+        d.arc((64,112,160,208),0,250,fill=BLUE,width=5)
+        arrow(185,200,285,200)
+        person(361,223);person(440,223)
+        box(487,198,105,46,PALE);box(513,178,55,24,'white',INK);circle(509,247,12);circle(570,247,12)
+        line([(480,177),(598,260)],GRAY,4);line([(283,290),(608,290)],GRAY,3)
+    elif id=="core65-whether-01":
+        # Both alternatives remain in thought, not an actual decision.
+        person(113,245);box(207,50,383,275,'white',BLUE);circle(185,166,8,'white',BLUE);circle(168,181,5,'white',BLUE)
+        line([(398,64),(398,309)],GRAY,3)
+        for x in (266,334):person(x,232)
+        for x,y in ((255,98),(304,80),(348,102)):
+            d.ellipse((x-12,y-16,x+12,y+16),fill=PALE,outline=BLUE,width=3);line([(x,y+16),(x,y+35)],GRAY,2)
+        house(441,174);person(499,232)
+        circle(398,99,21,'white',BLUE);d.arc((387,84,409,106),180,480,fill=BLUE,width=3);line([(398,104),(398,112)],BLUE,3);circle(398,118,2,BLUE,BLUE)
+    elif id=="core65-contrast-38-can":
+        # Permission is asked, not granted; door is inside the speech bubble.
+        person(112,242);person(514,242);box(433,252,155,55,PALE)
+        box(170,64,247,143,'white',BLUE);line([(187,207),(145,225),(218,207)],BLUE,3)
+        box(202,91,69,99,PALE);circle(257,147,3,BLUE,BLUE);arrow(279,146,324,146)
+        circle(365,145,24,'white',BLUE);d.arc((352,126,378,152),180,480,fill=BLUE,width=3);line([(365,150),(365,158)],BLUE,3);circle(365,167,3,BLUE,BLUE)
+        line([(45,309),(602,309)],GRAY,3)
+    elif id=="core65-could-01":
+        # Request to another person for assistance; table has not moved yet.
+        person(125,243);person(520,243)
+        box(222,220,196,23,PALE);line([(240,243),(240,310)],INK,5);line([(400,243),(400,310)],INK,5)
+        line([(151,244),(197,228),(222,228)],INK,4)
+        box(180,63,275,116,'white',BLUE);line([(196,179),(151,202),(225,179)],BLUE,3)
+        line([(218,142),(414,142)],INK,5);line([(238,142),(238,162)],INK,3);line([(394,142),(394,162)],INK,3)
+        arrow(280,117,347,117);d.arc((380,79,410,109),180,480,fill=BLUE,width=3);line([(395,107),(395,115)],BLUE,3);circle(395,124,3,BLUE,BLUE)
+        line([(43,310),(595,310)],GRAY,3)
+    elif id=="core65-contrast-40-will":
+        # Speaker volunteers; the promised carrying action is not yet performed.
+        person(111,238);person(507,238)
+        for x in (429,552):box(x,230,38,58,PALE);line([(x+10,230),(x+10,220),(x+27,220),(x+27,230)],INK,3)
+        box(171,51,275,139,'white',BLUE);line([(191,190),(141,215),(227,190)],BLUE,3)
+        for x in (236,374):
+            circle(x,92,12);line([(x,104),(x,143),(x-13,168)],INK,3);line([(x,143),(x+13,168)],INK,3)
+        for x in (252,336):box(x,124,24,33,PALE);line([(x+6,124),(x+6,118),(x+18,118),(x+18,124)],INK,2)
+        line([(236,116),(252,126)],INK,3);line([(374,116),(360,126)],INK,3);line([(47,305),(593,305)],GRAY,3)
+    elif id=="core65-contrast-41-would":
+        # Current small display vs contemplated larger display, not a completed purchase.
+        person(93,244);box(139,157,112,92,PALE);box(151,168,88,68,'white',GRAY)
+        for y in (181,191,201,211,221):line([(161,y),(229,y)],GRAY,2)
+        line([(195,249),(195,267)],INK,4);line([(164,267),(226,267)],INK,4)
+        box(310,55,279,262,'white',BLUE);circle(290,183,8,'white',BLUE);circle(275,195,4,'white',BLUE)
+        box(332,90,235,155,PALE);box(344,102,211,131,'white',GRAY)
+        for y in (124,147,170,193,216):line([(365,y),(534,y)],INK,4)
+        line([(449,245),(449,273)],INK,5);line([(414,273),(484,273)],INK,5)
+        line([(30,311),(282,311)],GRAY,3)
+    elif id=="core65-should-01":
+        # Advice to verify address before departure; no actual check asserted.
+        person(108,244);person(522,244)
+        box(173,62,285,158,'white',BLUE);line([(193,220),(141,230),(231,220)],BLUE,3)
+        box(195,91,100,93,PALE);line([(208,102),(281,173)],GRAY,3);line([(281,102),(208,173)],GRAY,3)
+        circle(245,130,12,'white',BLUE);d.polygon([(235,138),(255,138),(245,156)],fill=BLUE)
+        box(332,104,91,68,'white',INK);line([(347,120),(406,120)],GRAY,3);line([(347,140),(399,140)],GRAY,3)
+        line([(307,122),(322,122)],BLUE,3);line([(307,151),(322,151)],BLUE,3)
+        box(542,254,36,55,PALE);line([(551,254),(551,245),(568,245),(568,254)],INK,3)
+        line([(40,311),(607,311)],GRAY,3)
+    elif id=="core65-must-01":
+        # Imminent departure constrains action; train has not been missed.
+        person(85,232);person(185,232);box(105,255,32,44,PALE);box(205,255,32,44,PALE)
+        circle(320,113,56,'white',INK);circle(320,113,4,BLUE,BLUE)
+        d.arc((273,66,367,160),270,330,fill='#B54C3D',width=6);line([(320,54),(320,48)],'#B54C3D',4);line([(359,68),(368,58)],'#B54C3D',4)
+        arrow(238,253,408,253)
+        box(425,142,167,116,PALE);box(440,160,61,48,'white',INK);box(516,160,61,48,'white',INK)
+        circle(454,243,8,BLUE,BLUE);circle(562,243,8,BLUE,BLUE)
+        line([(443,258),(431,295)],INK,4);line([(573,258),(585,295)],INK,4);line([(429,280),(587,280)],GRAY,3);line([(425,295),(590,295)],GRAY,3)
+        line([(32,299),(610,299)],GRAY,3)
+    elif id=="core65-contrast-44-just":
+        # Only one copy is selected; remaining copies are unneeded.
+        for x,y in ((52,123),(66,108),(80,93)):
+            box(x,y,129,166,'white',GRAY)
+            for z in (y+34,y+61,y+88):line([(x+18,z),(x+110,z)],GRAY,3)
+        arrow(223,188,326,188)
+        box(342,90,150,200,PALE,BLUE)
+        for y in (123,152,181,210,239):line([(361,y),(473,y)],GRAY,3)
+        circle(548,190,28,'white',BLUE);line([(534,191),(545,203),(563,176)],BLUE,5)
+    elif id=="core65-still-01":
+        # Inbox remains empty at both observations, with elapsed time between.
+        for x in (49,383):
+            box(x,118,208,156,PALE);box(x+13,132,182,119,'white',GRAY)
+            box(x+29,153,150,78,'white',GRAY);line([(x+32,155),(x+104,196),(x+176,155)],GRAY,3)
+            circle(x+166,219,9,'white',GRAY);line([(x+160,219),(x+172,219)],GRAY,3)
+        circle(320,104,37,'white',INK);line([(320,104),(320,76)],INK,3);line([(320,104),(341,114)],BLUE,4)
+        arrow(268,195,370,195);line([(153,306),(487,306)],BLUE,4);circle(153,306,5,BLUE,BLUE);circle(487,306,5,BLUE,BLUE)
+    elif id=="core65-contrast-46-even":
+        # Both weather possibilities lead to the same intended run.
+        box(38,53,564,294,'white',BLUE);line([(320,64),(320,335)],GRAY,3)
+        for x in (170,470):
+            circle(x,166,20);line([(x,187),(x-15,232),(x-55,291)]);line([(x-15,232),(x+31,255),(x+52,287)])
+            line([(x-5,199),(x+28,211),(x+49,187)]);line([(x-5,199),(x-39,205),(x-53,185)])
+            line([(x-95,300),(x+95,300)],GRAY,3);arrow(x+62,243,x+110,243)
+        circle(170,103,23,'#FFF3C6','#C18B25');line([(170,70),(170,63)],'#C18B25',3);line([(137,103),(130,103)],'#C18B25',3);line([(203,103),(210,103)],'#C18B25',3)
+        d.ellipse((431,80,478,114),fill=PALE,outline=INK,width=3);d.ellipse((464,74,508,114),fill=PALE,outline=INK,width=3)
+        for x in (440,465,490,515):line([(x,120),(x-8,140)],BLUE,3)
     else:
         return False
     path.parent.mkdir(parents=True,exist_ok=True); im.save(path,format='PNG',compress_level=9)
