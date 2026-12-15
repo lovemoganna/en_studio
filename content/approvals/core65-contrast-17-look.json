@@ -1,0 +1,10 @@
+{
+  "id": "core65-contrast-17-look",
+  "image_key": "53b1b689187938a4faebb9693eb32044bbe74cbcc24778d638474312b2fb0b76",
+  "source": "candidate",
+  "sha256": "4311a019664e182906f98d7882b408b6512ec3e974d32b60b2413fd181af84ac",
+  "approved": true,
+  "reviewer": "model-visual-qa",
+  "review_scope": "semantic diagram only; model inspection, not human or learning-effect validation",
+  "review_note": "Tired appearance and question about sleep without asserting cause."
+}
