@@ -1,0 +1,10 @@
+{
+  "id": "core65-believe-01",
+  "image_key": "73fceebd2c5a14dd616b568553d6a44021fa7e8f0f4e516eca8f4b862bc81a9c",
+  "source": "candidate",
+  "sha256": "02a2d24d27785e6d7375001ff1e3222dec479f6eb18fbccf32c2e0d73f721ab1",
+  "approved": true,
+  "reviewer": "model-visual-qa",
+  "review_scope": "Revised local PNG visually inspected; CI must verify exact rendered bytes. Not human or learning-effect validation.",
+  "review_note": "Crossed eye belongs to listener; positive check is acceptance of the account rather than proof of its truth."
+}
