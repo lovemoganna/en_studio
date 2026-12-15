@@ -286,7 +286,7 @@ assert(flat(E('ww4Works')).find(n=>n.id==='ww-read-poster-get-02')['aria-current
                         page.locator("#ww4Actions").get_by_role("button",name="再说一次").click()
                         page.wait_for_function("document.getElementById('ww4Heading').textContent==='看图说英语'&&!document.getElementById('ww4Asset').disabled")
                         self.assertEqual(page.locator("#ww4Transcript").input_value(),"")
-                        self.assertEqual(page.locator("#wwDownload").inner_text(),"下载当前原句")
+                        self.assertEqual(page.locator("#wwDownload").text_content(),"下载当前原句")
                         if width==1280 and second.get_by_role("button",name="下载 MP3").count():
                             tools.locator(":scope > summary").click()
                             with page.expect_download() as info:
@@ -349,6 +349,13 @@ assert(flat(E('ww4Works')).find(n=>n.id==='ww-read-poster-get-02')['aria-current
                             self.assertTrue(page.locator("#ww4ReviewAudio").get_attribute("src").startswith("blob:"))
                             self.assertTrue(first.is_visible())
                             page.screenshot(path=str(out/"recording-recovered.png"),full_page=True)
+                        page.goto(f"http://127.0.0.1:{server.server_port}/resources.html",wait_until="domcontentloaded")
+                        page.locator("#metrics .metric").first.wait_for(state="visible")
+                        idx=c.read(dest/"resource-index.json")
+                        self.assertEqual(page.locator("#rows .item").count(),idx["courses"])
+                        for mode,count in [("ready",idx["readiness"]["illustrated_all_roles"]),("image",idx["courses"]-idx["images_ready"]),("audio",idx["courses"]-idx["readiness"]["all_roles"])]:
+                            page.locator("#readinessFilter").select_option(mode)
+                            self.assertEqual(page.locator("#rows .item").count(),count)
                         page.close()
                     browser.close()
             finally:
@@ -360,6 +367,11 @@ assert(flat(E('ww4Works')).find(n=>n.id==='ww-read-poster-get-02')['aria-current
             dest=Path(t)/"dist";c.build(dest);idx=c.read(dest/"resource-index.json")
             self.assertGreaterEqual(idx["courses"],66)
             self.assertEqual(idx["audio_capacity"],idx["courses"]*15)
+            paths=json.loads((dest/"audio-index.js").read_text().removeprefix("window.WW_AUDIO=").strip().removesuffix(";"))
+            for row in idx["rows"]:
+                expected={role:any(row["id"]+"|"+role+"|"+v in paths for v in c.VOICES) for role in c.ROLES}
+                self.assertEqual(row["playable"],expected)
+            self.assertEqual(idx["readiness"],{"listen":sum(r["playable"]["sentence"] for r in idx["rows"]),"all_roles":sum(all(r["playable"].values()) for r in idx["rows"]),"illustrated_all_roles":sum(r["image"] and all(r["playable"].values()) for r in idx["rows"])})
             self.assertGreaterEqual(idx["images_ready"],20)
             self.assertTrue((dest/"library.js").is_file())
             self.assertTrue((dest/"audio-index.js").is_file())
