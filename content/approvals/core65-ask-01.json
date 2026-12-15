@@ -1,0 +1,10 @@
+{
+  "id": "core65-ask-01",
+  "image_key": "49aacd66b29ab65a2a3821e85546d6e60baecee76efa4e95f51b3023dc7192e9",
+  "source": "candidate",
+  "sha256": "1cac1ef8a09a76cbec987ed8fd3bd8df555f118b43043951a7f1e5de50cd5b76",
+  "approved": true,
+  "reviewer": "model-visual-qa",
+  "review_scope": "semantic diagram only; model inspection, not human or learning-effect validation",
+  "review_note": "File failure and request addressed to coworker; resolution not shown."
+}
