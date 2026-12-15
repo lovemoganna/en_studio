@@ -80,6 +80,8 @@ DIAGRAM_KEYS.update({"core65-at-01":"9f466ef9de14989236cf30d7573a17edb98ba050e28
 
 DIAGRAM_KEYS.update({"core65-come-01":"3d23b7bbba95b71bdf897b98800c4cf682eaa3a8be48b886014c6ade75e81daa","core65-feel-01":"77444f0cf976d80e0988d3d3bb911f62f67fc2786327fed65a27d80296fccfcc","core65-need-01":"5beb7ee8d5216ff668baa7e10df07279bd09c62b2321ba4e12a8c9763e79908b","core65-out-01":"93e84947e09690dd5f5cff5c9a8a5f11a03e936eb88d8d246d51539a50a6a285"})
 
+DIAGRAM_KEYS.update({"go-03":"f19160f18d6c1a4d641e9f4a94a94903e0a0cbdbe93766646c2d8ec007cb6c81","core65-contrast-02-make":"fd09f523dbb26fbd045e569d3f05104faf3479bd267797e059effc0b1ad1895b","core65-contrast-03-do":"2e35bd2adf31755433122f4e00a7e03628ce69533f02f1f530261716f0d04daa","have-04":"3e94c4a45443e55c0fe9f8a3329171a12106ce25df855d2bce714a0144e468c2","give-02":"51bff8904e56fc7bb59827b12f09562c020537495b0285a312ddb377ab658aa0","set-03":"135091623f6780396302ac6105508c9f5bbf02412a7e8a3dbde93420fa2f6865","put-05":"21e1a862b070e875410c9e09e5a42230471a5678bf946676f56f4e0ff13e39a8","core65-contrast-05-be":"0cd4ead36fd0a7395a0ba3c197ef4134f00b06bbd603cc7b1ba5e62a15c033de","core65-contrast-11-try":"68e6d17af1b52cecf86218fae6580e1abb6d142dfefad2f916b11db878444c54","core65-contrast-16-see":"fa948cd0004ef391d93399ce841e081512bc3373b89a84d44ba152c1f2c46bdb"})
+
 def render_diagram(id, key, path):
     if DIAGRAM_KEYS.get(id)!=key: return False
     from PIL import Image, ImageDraw
@@ -352,6 +354,104 @@ def render_diagram(id, key, path):
         for x in (385,460,535):
             d.polygon([(x-22,179),(x-13,165),(x,180),(x+13,165),(x+22,179),(x+35,217),(x+22,224),(x+18,210),(x+18,270),(x-18,270),(x-18,210),(x-22,224),(x-35,217)],fill=INK,outline=INK)
             line([(x,182),(x,269)],GRAY,2)
+    elif id=="go-03":
+        # Flight booking payment stops at an error; support is contacted, outcome unknown.
+        box(34,111,192,148,PALE);box(48,126,164,113,'white',GRAY)
+        d.polygon([(65,175),(185,161),(198,169),(185,179),(146,181),(119,204),(106,204),(117,182),(67,188)],fill=PALE,outline=INK)
+        line([(146,168),(129,146),(138,146),(164,166)],INK,3)
+        box(258,158,112,74,PALE);line([(260,178),(368,178)],INK,5);line([(275,211),(310,211)],GRAY,3)
+        circle(313,113,19,'#FFF1EE','#B54C3D');line([(304,104),(322,122)],'#B54C3D',4);line([(322,104),(304,122)],'#B54C3D',4)
+        arrow(230,197,250,197);arrow(379,197,417,197)
+        person(510,199);d.arc((482,117,538,183),180,360,fill=BLUE,width=5)
+        box(480,150,9,22,PALE,BLUE);box(531,150,9,22,PALE,BLUE);line([(535,173),(528,181),(514,181)],BLUE,3)
+    elif id=="core65-contrast-02-make":
+        # Same target file: a longer route and a shortcut route.
+        for y in (120,270):
+            box(40,y-34,70,68,PALE);box(520,y-34,80,68,'white',INK)
+            line([(535,y-12),(583,y-12)],GRAY,3);line([(535,y+2),(583,y+2)],GRAY,3);line([(535,y+16),(567,y+16)],GRAY,3)
+        for x,y in ((161,72),(281,165),(401,72)):
+            box(x,y-25,75,50,PALE);line([(x+10,y-8),(x+36,y-8),(x+43,y-1),(x+65,y-1)],INK,3)
+        arrow(112,114,156,82);arrow(239,84,279,152);arrow(359,152,399,82);arrow(478,84,517,114)
+        arrow(115,270,515,270)
+        circle(310,270,19,'white',BLUE);line([(301,270),(308,277),(320,261)],BLUE,4)
+    elif id=="core65-contrast-03-do":
+        # One colleague works, the other checks the resulting document.
+        for x in (125,495):
+            person(x,200);line([(x-60,269),(x+60,269)],INK,5)
+        box(182,163,98,71,PALE);line([(175,241),(288,241)],INK,4)
+        line([(151,202),(180,235),(218,240)],INK,3)
+        box(340,150,93,112,'white',INK)
+        for y in (170,193,216):line([(353,y),(385,y)],GRAY,3);line([(395,y),(401,y+6),(416,y-7)],BLUE,3)
+        arrow(285,270,333,270);line([(470,204),(435,210)],INK,4)
+    elif id=="have-04":
+        # Meeting must be left early for the promised school pickup.
+        box(42,145,205,143,PALE);box(83,205,115,53,'white',GRAY)
+        for x in (100,175):circle(x,185,14,'white',INK)
+        circle(260,153,24);line([(260,177),(260,238),(233,304)]);line([(260,238),(287,304)])
+        d.arc((281,42,359,120),205,345,fill=BLUE,width=5)
+        d.polygon([(359,70),(347,60),(346,76)],fill=BLUE)
+        arrow(296,250,389,250)
+        d.polygon([(391,159),(482,117),(573,159)],fill=PALE,outline=INK);box(407,159,150,119,'white',INK)
+        box(467,214,31,64,PALE);box(424,180,28,25,PALE);box(513,180,28,25,PALE)
+        circle(585,246,13);line([(585,259),(585,290),(571,316)],INK,4);line([(585,290),(599,316)],INK,4)
+        line([(575,270),(585,265),(594,271)],INK,3)
+    elif id=="give-02":
+        # Colleague offers interview advice; interview preparation, not interview success.
+        person(116,207);person(511,207)
+        box(173,71,295,119,PALE,BLUE);line([(180,190),(161,210),(218,190)],BLUE,3)
+        box(204,92,85,74,'white',INK)
+        for y in (107,128,149):line([(215,y),(253,y)],GRAY,3);line([(264,y),(270,y+5),(280,y-6)],BLUE,3)
+        circle(351,111,12);circle(418,111,12);line([(351,124),(351,151)],INK,3);line([(418,124),(418,151)],INK,3);line([(335,151),(434,151)],INK,3)
+        arrow(166,254,458,254)
+    elif id=="set-03":
+        # Alarm clock set to six; morning sun, no earlier time implied.
+        circle(320,205,111,PALE,INK)
+        from math import sin,cos,pi
+        for j in range(12):
+            a=j*pi/6;line([(320+91*sin(a),205-91*cos(a)),(320+102*sin(a),205-102*cos(a))],GRAY,4)
+        line([(320,205),(320,109)],INK,5);line([(320,205),(320,268)],BLUE,8);circle(320,205,7,INK,INK)
+        d.arc((207,72,265,126),180,360,fill=INK,width=5);d.arc((375,72,433,126),180,360,fill=INK,width=5)
+        line([(244,294),(220,329)],INK,5);line([(396,294),(420,329)],INK,5)
+        d.arc((510,101,566,157),180,360,fill='#C18B25',width=4);line([(494,129),(582,129)],GRAY,3)
+        for x,y,u,v in ((538,87,538,74),(512,94,503,83),(564,94,573,83)):line([(x,y),(u,v)],'#C18B25',3)
+        box(69,172,66,46,PALE);line([(85,195),(119,195)],BLUE,5);arrow(145,195,195,195)
+    elif id=="put-05":
+        # Jacket moves onto the same person; before and after.
+        person(138,196)
+        def jacket(x,y):
+            d.polygon([(x-33,y),(x-17,y-12),(x,y+4),(x+17,y-12),(x+33,y),(x+58,y+56),(x+39,y+67),(x+27,y+41),(x+27,y+98),(x-27,y+98),(x-27,y+41),(x-39,y+67),(x-58,y+56)],fill=PALE,outline=INK)
+            line([(x,y+6),(x,y+96)],BLUE,4)
+        jacket(273,138);arrow(338,221,397,221)
+        person(485,196);jacket(485,174)
+        line([(65,302),(575,302)],GRAY,3)
+    elif id=="core65-contrast-05-be":
+        # Active cooking at the present moment: hands, pot and stove.
+        person(188,194);box(301,237,245,91,PALE);box(317,253,91,51,'white',GRAY);box(432,253,96,51,'white',GRAY)
+        box(352,183,145,54,'white',INK);line([(344,183),(505,183)],INK,5);line([(497,203),(525,203)],INK,5)
+        line([(213,199),(268,207),(330,171)],INK,5);line([(330,171),(400,211)],BLUE,6)
+        for x in (376,418,460):line([(x,169),(x-8,151),(x,133)],GRAY,3)
+        line([(75,328),(580,328)],GRAY,3)
+    elif id=="core65-contrast-11-try":
+        # Reopen unresponsive app; no success checkmark or asserted result.
+        for x in (62,454):
+            box(x,65,124,270,PALE);box(x+12,91,100,208,'white',GRAY);circle(x+62,317,6)
+        box(84,121,80,70,PALE);circle(124,155,18,'white',GRAY)
+        line([(124,142),(124,156)],INK,4);circle(124,165,3,INK,INK)
+        box(280,121,80,70,PALE);line([(280,121),(360,121)],GRAY,3)
+        d.arc((271,206,369,304),40,330,fill=BLUE,width=6)
+        d.polygon([(368,253),(349,237),(347,262)],fill=BLUE)
+        arrow(194,211,264,211);arrow(376,211,446,211)
+        box(476,121,80,70,PALE);circle(516,155,13,'white',GRAY)
+        for i in range(3):circle(497+i*19,222,3,GRAY,GRAY)
+    elif id=="core65-contrast-16-see":
+        # Bird outside the window; gaze from inside to outside.
+        person(135,207);box(259,75,318,232,PALE);line([(418,75),(418,307)],GRAY,5);line([(259,191),(577,191)],GRAY,5)
+        line([(260,287),(576,287)],GRAY,3)
+        d.ellipse((452,128,505,163),fill='white',outline=INK,width=4);circle(503,135,12,'white',INK)
+        d.polygon([(515,132),(532,138),(515,142)],fill=BLUE);d.polygon([(454,145),(438,127),(442,155)],fill=PALE,outline=INK)
+        d.arc((465,133,493,155),10,170,fill=INK,width=3);circle(506,132,2,INK,INK)
+        line([(170,165),(233,151)],BLUE,3);line([(233,151),(251,148)],BLUE,3)
+        d.arc((280,102,326,148),180,360,fill='#C18B25',width=3);line([(275,125),(331,125)],GRAY,3)
     else:
         return False
     path.parent.mkdir(parents=True,exist_ok=True); im.save(path,format='PNG',compress_level=9)
