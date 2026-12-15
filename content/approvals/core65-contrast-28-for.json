@@ -1,0 +1,10 @@
+{
+  "id": "core65-contrast-28-for",
+  "image_key": "c13ad0f5248b307619770f4b9fd3d6de3e27e09c8d090a76217a52a0cf71e64b",
+  "source": "candidate",
+  "sha256": "e582d8ee38c7cfb5b6334cc96a405fb82ac9ce7ea953927987b87522df64529a",
+  "approved": true,
+  "reviewer": "model-visual-qa",
+  "review_scope": "semantic diagram only; model inspection, not human or learning-effect validation",
+  "review_note": "Purchase followed by sandwich intended for another person."
+}
