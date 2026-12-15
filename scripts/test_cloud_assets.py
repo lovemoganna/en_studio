@@ -477,6 +477,28 @@ assert(flat(E('ww4Works')).find(n=>n.id==='ww-read-poster-get-02')['aria-current
                     browser.close()
             finally:
                 server.shutdown();server.server_close();thread.join(timeout=5)
+    def test_image_production_priority(self):
+        words=["get","go","make","need","out","be"]
+        assets=[{"id":id,"word":w,"sentence":s} for id,w,s in [
+            ("g1","get","I get it."),("g2","get","I got home."),
+            ("go-long","go","I go to work every single morning."),
+            ("go-short","go","I go home."),
+            ("m1","make","I make tea."),("m2","make","I make dinner."),
+            ("n1","need","I need help."),("o1","out","We are out of stock."),
+            ("b1","be","Be careful."),("other","despite","Despite the rain.")]]
+        d={"index":[{"word":w} for w in words],"assets":assets}
+        ready={"g1"}; reviewable={"m1","n1"}
+        eligible={a["id"] for a in assets}-ready-reviewable-{"b1"}
+        order=[a["id"] for a in c.image_production_order(d,ready,reviewable,eligible)]
+        self.assertEqual(order[:2],["go-short","o1"])
+        self.assertEqual(set(order),eligible)
+        self.assertEqual(len(order),len(set(order)))
+        self.assertGreater(order.index("g2"),order.index("o1"))
+        self.assertGreater(order.index("m2"),order.index("o1"))
+        self.assertNotIn("b1",order)
+        self.assertEqual(order[-1],"other")
+        self.assertEqual(c.image_production_order(d,ready,reviewable,set()),[])
+
     def test_no_paid_default(self):
         c.generate_images({},0)
     def test_automatic_voice_scope(self):
