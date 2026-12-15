@@ -1,0 +1,10 @@
+{
+  "id": "core65-whether-01",
+  "image_key": "0127dbbab73fc5a8557dd31b0959d12b8010ce0531e70261b7f2fb9945f500d5",
+  "source": "candidate",
+  "sha256": "3f4f281cfc4954289057ad02c18bee5a9eb5ba918fca3d1915e964ddc3c5e393",
+  "approved": true,
+  "reviewer": "model-visual-qa",
+  "review_scope": "semantic diagram only; model inspection, not human or learning-effect validation",
+  "review_note": "Party and staying home are two contemplated alternatives; choice is unresolved."
+}
