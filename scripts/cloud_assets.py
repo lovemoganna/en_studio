@@ -971,6 +971,65 @@ def render_batch_diagram(id,path):
                 draw_icon(name,x,y,s)
         path.parent.mkdir(parents=True,exist_ok=True);im.save(path,format="PNG",compress_level=9)
         return True
+    # Final targeted repairs: only these three unapproved candidates.
+    if id in ("give-05","put-01","core65-contrast-37-whether"):
+        def ln(points,col=ink,w=5):d.line(points,fill=col,width=w,joint="curve")
+        def rr(bounds,fill="white",outline=ink,w=4):d.rounded_rectangle(bounds,radius=9,fill=fill,outline=outline,width=w)
+        def el(bounds,fill="white",outline=ink,w=4):d.ellipse(bounds,fill=fill,outline=outline,width=w)
+        def ar(x,y,u,v,dashed=False):
+            angle=atan2(v-y,u-x);dist=((u-x)**2+(v-y)**2)**.5
+            if dashed:
+                for step in range(0,max(0,int(dist)-12),17):
+                    end=min(step+10,dist-12)
+                    ln([(x+step*cos(angle),y+step*sin(angle)),(x+end*cos(angle),y+end*sin(angle))],blue,4)
+            else:ln([(x,y),(u,v)],blue,4)
+            d.polygon([(u,v),(u-13*cos(angle-.5),v-13*sin(angle-.5)),(u-13*cos(angle+.5),v-13*sin(angle+.5))],fill=blue)
+        def car(x,y):
+            # Compact passenger car: curved roof, front/rear wheels and driver.
+            d.polygon([(x,y+48),(x+15,y+32),(x+39,y+7),(x+88,y+7),(x+114,y+35),(x+145,y+43),(x+149,y+70),(x,y+70)],fill=pale,outline=ink)
+            ln([(x,y+48),(x+15,y+32),(x+39,y+7),(x+88,y+7),(x+114,y+35),(x+145,y+43),(x+149,y+70),(x,y+70),(x,y+48)],ink,4)
+            d.polygon([(x+43,y+15),(x+65,y+15),(x+65,y+34),(x+27,y+34)],fill="white",outline=ink)
+            d.polygon([(x+72,y+15),(x+84,y+15),(x+103,y+34),(x+72,y+34)],fill="white",outline=ink)
+            el((x+82,y+19,x+92,y+29),pale,blue,2)
+            for a in (x+30,x+117):el((a-13,y+56,a+13,y+82),ink,ink);el((a-6,y+63,a+6,y+75),pale,pale,1)
+        if id=="give-05":
+            car(31,169);draw_icon("alert",72,58,.75)
+            draw_icon("supportpair",233,130,1.9)
+            rr((453,66,621,316),"#F4F9FC",blue,2)
+            car(462,170);draw_icon("question",504,86,.8)
+            ar(188,218,226,218);ar(405,218,453,218,True)
+            ln([(26,271),(433,271)],gray,3)
+        elif id=="put-01":
+            # Before: hand carries documents. After: same documents rest directly on desk surface.
+            draw_icon("person",42,143,1.65)
+            rr((159,142,235,214),pale)
+            for y in (160,177,194):ln([(171,y),(222,y)],gray,2)
+            ln([(133,192),(159,178)],ink,4)
+            ar(251,179,358,179)
+            d.polygon([(373,213),(539,213),(587,254),(421,254)],fill=pale,outline=ink)
+            ln([(373,213),(539,213),(587,254),(421,254),(373,213)],ink,5)
+            ln([(421,254),(421,336)],ink,6);ln([(580,254),(580,336)],ink,6)
+            # Paper lies flat, shares the plane of the tabletop; no floating object.
+            d.polygon([(421,218),(489,218),(522,246),(454,246)],fill="white",outline=ink)
+            for y,x in ((224,432),(232,442),(240,452)):ln([(x,y),(x+57,y)],blue,2)
+            ln([(28,336),(610,336)],gray,3)
+        else:
+            # One cable physically connects to phone. Two mutually exclusive outcomes are open.
+            rr((39,139,111,224),pale);ln([(59,139),(59,113)],ink,5);ln([(91,139),(91,113)],ink,5)
+            rr((215,84,307,278),pale);rr((224,97,298,252),"white",gray,2)
+            el((255,260,267,272),pale,blue,2)
+            ln([(111,180),(161,180),(161,291),(261,291),(261,278)],blue,5)
+            rr((254,271,268,280),pale,blue,2)
+            ar(316,180,378,180)
+            ar(378,180,439,114,True);ar(378,180,439,246,True)
+            for top,full in ((57,True),(207,False)):
+                rr((445,top,614,top+114),"#F4F9FC",blue,2)
+                rr((465,top+38,568,top+78),"white",ink,3);rr((568,top+48,580,top+68),pale,ink,3)
+                if full:rr((473,top+45,560,top+71),pale,blue,2)
+                else:rr((473,top+45,486,top+71),"#FFF1EE",red,2)
+                draw_icon("question",581,top+6,.29)
+        path.parent.mkdir(parents=True,exist_ok=True);im.save(path,format="PNG",compress_level=9)
+        return True
     if id in BATCH_RELATIONAL_LAYOUTS:
         nodes,marks=BATCH_RELATIONAL_LAYOUTS[id].split("|")
         def arr(x,y,u,v,dashed=False):
