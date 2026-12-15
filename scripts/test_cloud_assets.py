@@ -36,10 +36,11 @@ class ContractTests(unittest.TestCase):
     def test_reading_default_and_original_artwork(self):
         import subprocess
         src=(c.ROOT/"index.html").read_text(encoding="utf-8")
-        self.assertIn("let readingMode=true,",src)
-        self.assertIn('id="ww4Practice" hidden',src)
-        self.assertIn('id="ww4ReadMode" type="button" aria-pressed="true"',src)
-        self.assertIn("if(!readingMode&&asset?.id===id",src)
+        self.assertNotIn("readingMode",src)
+        self.assertNotIn('id="ww4Practice" hidden',src)
+        self.assertIn('class="ww-layout ww-parallel"',src)
+        self.assertIn('id="ww4Practice" class="ww-card ww-practice-card"',src)
+        self.assertIn("if(asset?.id===id&&phase===3",src)
         d=c.library()
         # Execute the actual renderer with a small DOM harness, not a reimplementation.
         code=src[src.index("function highlight("):src.index("const relationTargets=")]
@@ -55,7 +56,7 @@ class Element {
 const nodes=new Map(), E=id=>{if(!nodes.has(id))nodes.set(id,new Element('root'));return nodes.get(id)};
 const document={createElement:t=>new Element(t),createTextNode:t=>t};
 const D=DATA, groups=new Map();for(const a of D.assets){if(!groups.has(a.word))groups.set(a.word,[]);groups.get(a.word).push(a)}
-let readingMode=true,asset;
+let asset;
 const opt=(select,value,label)=>{const o=document.createElement('option');o.value=value;o.textContent=label;select.append(o)};
 const safeLocal=()=>null, currentVoice=()=> 'Jenny',neuralRoles={Ava:'Ava · US',Jenny:'Jenny · US'};
 const voiceURL=(id,role,v)=>id==='poster-get-01'&&v==='Ava'?'media/audio/test.mp3':'';
@@ -63,7 +64,7 @@ function flat(n){return [n,...(n.children||[]).flatMap(flat)]}
 function assert(ok,msg){if(!ok)throw Error(msg)}
 for(const [word,rows] of groups){
  asset=rows[0];renderReading();
- assert(!E('ww4Reading').hidden&&E('ww4Practice').hidden,word+': reading must be default');
+ assert(!E('ww4Reading').hidden&&!E('ww4Practice').hidden,word+': both panes must remain visible');
  const all=flat(E('ww4Works')), images=all.filter(n=>n.tag==='img');
  const posters=[...new Set(rows.filter(a=>a.poster&&D.pictures[a.poster]).map(a=>D.pictures[a.poster]))];
  for(const p of posters)assert(all.filter(i=>i.tag==='a'&&i.href===p).length===1,word+': original full work link missing or duplicated');
@@ -81,7 +82,10 @@ assert(first.some(n=>n.textContent==='▶ Ava 朗读')&&first.some(n=>n.textCont
 const second=flat(getAll.find(n=>n.id==='ww-read-poster-get-02'));
 assert(second.some(n=>n.textContent==='原句语音尚未发布。')&&!second.some(n=>n.textContent==='▶ 朗读'),'missing audio must not be advertised');
 assert(E('ww4Works')['data-size']==='normal','reading font default');
-readingMode=false;renderReading();assert(E('ww4Reading').hidden&&!E('ww4Practice').hidden,'practice toggle failed');
+asset=groups.get('get').find(a=>a.id==='poster-get-02');renderReading();
+assert(!E('ww4Reading').hidden&&!E('ww4Practice').hidden,'selecting a scene hid a pane');
+assert(flat(E('ww4Works')).filter(n=>n['aria-current']==='true').length===1,'must highlight exactly one scene');
+assert(flat(E('ww4Works')).find(n=>n.id==='ww-read-poster-get-02')['aria-current']==='true','active scene not highlighted');
 """
         js="const DATA="+json.dumps(d,ensure_ascii=True)+";\n"+code+"\n"+harness
         with tempfile.TemporaryDirectory() as t:
@@ -106,7 +110,18 @@ readingMode=false;renderReading();assert(E('ww4Reading').hidden&&!E('ww4Practice
                         page.goto(f"http://127.0.0.1:{server.server_port}/",wait_until="domcontentloaded")
                         first=page.locator("#ww-read-poster-get-01")
                         first.wait_for(state="visible",timeout=30000)
-                        self.assertTrue(page.locator("#ww4Practice").is_hidden())
+                        practice=page.locator("#ww4Practice")
+                        self.assertTrue(practice.is_visible())
+                        self.assertTrue(page.locator("#ww4Reading").is_visible())
+                        read_box=page.locator("#ww4Reading").bounding_box()
+                        practice_box=practice.bounding_box()
+                        if width>=1000:
+                            self.assertGreaterEqual(practice_box["x"],read_box["x"]+read_box["width"]-1)
+                            self.assertLess(abs(practice_box["y"]-read_box["y"]),4)
+                        else:
+                            self.assertGreaterEqual(practice_box["y"],read_box["y"]+read_box["height"]-1)
+                            self.assertTrue(page.locator("#ww4JumpPractice").is_visible())
+                            self.assertTrue(page.locator("#ww4JumpReading").is_visible())
                         self.assertEqual(page.locator("#ww4ReadingTitle").inner_text(),"GET")
                         rows=page.locator("#ww4Works article:visible")
                         self.assertEqual(rows.count(),3)
@@ -129,10 +144,20 @@ readingMode=false;renderReading();assert(E('ww4Reading').hidden&&!E('ww4Practice
                         page.locator("#ww4ReadWord").select_option("get")
                         first.wait_for(state="visible")
                         page.wait_for_function("!document.getElementById('ww4ReadWord').disabled")
-                        first.get_by_role("button",name="练这句").click()
-                        page.locator("#ww4Practice").wait_for(state="visible")
-                        page.locator("#ww4ReadMode").click()
-                        first.wait_for(state="visible")
+                        second=page.locator("#ww-read-poster-get-02")
+                        second.get_by_role("button",name="练这句").click()
+                        page.locator("#ww4Mic").wait_for(state="visible")
+                        self.assertEqual(page.locator("#ww4Asset").input_value(),"poster-get-02")
+                        self.assertEqual(second.get_attribute("aria-current"),"true")
+                        self.assertTrue(first.is_visible())
+                        self.assertTrue(practice.is_visible())
+                        self.assertEqual(page.locator("#ww4Heading").inner_text(),"看图说英语")
+                        page.wait_for_function("!document.getElementById('ww4Asset').disabled")
+                        page.locator("#ww4Asset").select_option("poster-get-03")
+                        page.wait_for_function("document.getElementById('ww-read-poster-get-03').getAttribute('aria-current')==='true'")
+                        self.assertTrue(first.is_visible())
+                        self.assertTrue(practice.is_visible())
+                        page.screenshot(path=str(out/f"parallel-{width}.png"),full_page=True)
                         page.close()
                     browser.close()
             finally:
