@@ -1,0 +1,12 @@
+{
+  "id": "get-02",
+  "image_key": "76af996432dcf06acaeb7bfc2a249b1ee9f8c2b9eebf5f9b9e98a5950009da8b",
+  "source": "candidate",
+  "sha256": "ea992972b2f880a4d091956a3bf5fcc9e8f1c3579ccfd2f51d9082547d49e0c6",
+  "approved": true,
+  "review": {
+    "method": "model visual inspection of locally reproduced original PNG; exact SHA-256 equals published candidate index",
+    "date": "2026-12-15",
+    "reason": "Person moves toward home; destination is clear."
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "id": "get-04",
+  "image_key": "c6b67bc02b98b44521ed6aecf0f2de592f78cd4a00d94150287bc4d4ca17042b",
+  "source": "candidate",
+  "sha256": "6ec23888da9b48b8ba3e7d4a0d4bd8600af14b55e9ad6757c272d5b6ba4fb0d8",
+  "approved": true,
+  "review": {
+    "method": "model visual inspection of locally reproduced original PNG; exact SHA-256 equals published candidate index",
+    "date": "2026-12-15",
+    "reason": "Request to a second person leads to a functioning heater."
+  }
+}
