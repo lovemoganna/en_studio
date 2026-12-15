@@ -1,0 +1,10 @@
+{
+  "id": "core65-at-01",
+  "image_key": "9f466ef9de14989236cf30d7573a17edb98ba050e2854106a576d6bb20631035",
+  "source": "candidate",
+  "sha256": "91f1b131b5a5bbffde41aa03363661f7eb5412d7c095b9115bb4f6f0f7f06355",
+  "approved": true,
+  "reviewer": "model-visual-qa",
+  "review_scope": "semantic diagram only; model inspection, not human or learning-effect validation",
+  "review_note": "Clock at twelve and high sun distinguish noon from midnight; library entrance provides context."
+}
