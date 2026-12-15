@@ -1,0 +1,10 @@
+{
+  "id": "core65-could-01",
+  "image_key": "d9afa1404ef873211968a50c98595503d7325a28dbbd4913f6efda67e7fc33c3",
+  "source": "candidate",
+  "sha256": "acca1452497d9bb9230867e7aa4c0fa352032f970f09412ce416d25820fa6511",
+  "approved": true,
+  "reviewer": "model-visual-qa",
+  "review_scope": "semantic diagram only; model inspection, not human or learning-effect validation",
+  "review_note": "One person requests assistance moving a table, not an accomplished move."
+}
