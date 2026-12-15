@@ -1,0 +1,10 @@
+{
+  "id": "core65-talk-01",
+  "image_key": "78d56f8e441de4c9213b8cd43fd85c8b87d47bb205add8c42d2993f3f99b012d",
+  "source": "candidate",
+  "sha256": "87cccf943e024c52985b239cbc655efca9773484cddc28f882ccccec4d9f8507",
+  "approved": true,
+  "reviewer": "model-visual-qa",
+  "review_scope": "semantic diagram only; model inspection, not human or learning-effect validation",
+  "review_note": "Lunch precedes a proposed conversation, no agreement assumed."
+}
