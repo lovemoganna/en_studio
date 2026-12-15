@@ -1,0 +1,10 @@
+{
+  "id": "core65-believe-01",
+  "image_key": "73fceebd2c5a14dd616b568553d6a44021fa7e8f0f4e516eca8f4b862bc81a9c",
+  "source": "candidate",
+  "sha256": "acafbff371cb665c90d88ca7301ffd541487a4b6c608cb76c3457396a5ef5b90",
+  "approved": true,
+  "reviewer": "model-visual-qa",
+  "review_scope": "semantic diagram only; model inspection, not human or learning-effect validation",
+  "review_note": "Listener accepts the speaker's account despite not having witnessed it; crossed-out eye and acceptance checkmark distinguish trust from observation."
+}
