@@ -1,0 +1,12 @@
+{
+  "id": "get-05",
+  "image_key": "7d67b9b7017f49fa2bb1bdce762ec1815ba8f410cd91942a47776a3b22844a84",
+  "source": "candidate",
+  "sha256": "844122e00460deed200d10b9053fbc4b1a51785fa74723cb6d9c710c2a361447",
+  "approved": true,
+  "review": {
+    "method": "model visual inspection of locally reproduced revised PNG; exact SHA-256 equals published candidate index",
+    "date": "2026-12-15",
+    "reason": "Passport handed to a clerk; dashed connection to deadline, no completed renewal."
+  }
+}
