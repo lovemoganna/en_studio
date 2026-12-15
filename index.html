@@ -2764,7 +2764,7 @@ D.assets.forEach(a=>{if(!groups.has(a.word))groups.set(a.word,[]);groups.get(a.w
 // Start with the actual GET artwork, then existing constructions; no copied learning material.
 groups.get('get').sort((a,b)=>(b.origin==='poster')-(a.origin==='poster'));
 const ordered=[...groups.values()].flat(), now=()=>Date.now(), DAY=86400000, key='ww4:lastAsset';
-let readingMode=true, readAudioEpoch=0;
+let readingMode=true, readAudioEpoch=0, readAudioStatus=null;
 let asset=null, item=null, cue=null, phase=0, busy=false, gen=0, rec=null, stream=null, requesting=false, recordingStarted=0, audioUrl='', audioBlob=null, lastAudio=null, lastURL='', currentEvidence=null, speaking=false, activeAudio=null, states=new Map(), volatile=false;
 const opt=(select,value,label)=>{const o=document.createElement('option');o.value=value;o.textContent=label;select.append(o)};
 const sayStatus=s=>E('ww4Status').textContent=s;
@@ -2780,7 +2780,7 @@ function storageMessage(){return volatile?'本地持久化不可用，请导出�
 function cdata(a,t){const d=Math.max(2.5,a.sentence.split(/\s+/).length/2.25);return {s:t,e:t+d,text:a.sentence,zh:'',ww:{id:a.id,cue:a.cue,transfer:a.transfer,pattern:a.pattern,image:a.cue_image?D.pictures[a.cue_image]:'',source:a.source}}}
 async function ensure(w){const id=courseId(w), old=await dbGet('items',id);let v=old||newItem('Word & World · '+w.toUpperCase());v.id=id;v.name='Word & World · '+w.toUpperCase();const prev=new Map((v.cues||[]).filter(c=>c.ww?.id).map(c=>[c.ww.id,c]));let t=0;v.cues=groups.get(w).map(a=>{let c=cdata(a,t);t=c.e;const old=prev.get(a.id);if(old&&old.text===c.text){c={...old,...c};if(old.ww4Progress)c.ww4Progress=old.ww4Progress;}if(validProgress(c.ww4Progress))states.set(a.id,c.ww4Progress);return c});return v}
 function releaseURL(u){if(u)URL.revokeObjectURL(u)}
-function stopVoice(){gen++;speaking=false;if(voiceFinish)voiceFinish(false);try{studioResetPlayback();ttsCancel()}catch(_){}if(activeAudio){activeAudio.pause();activeAudio=null}voiceButton(false);E('ww4Playback').pause();E('ww4ReviewAudio').pause()}
+function stopVoice(){gen++;speaking=false;if(readAudioStatus){readAudioStatus.textContent='已停止播放。';readAudioStatus=null;}if(voiceFinish)voiceFinish(false);try{studioResetPlayback();ttsCancel()}catch(_){}if(activeAudio){activeAudio.pause();activeAudio=null}voiceButton(false);E('ww4Playback').pause();E('ww4ReviewAudio').pause()}
 function clearMedia(){stopVoice();if(rec&&rec.state!=='inactive'){rec.onstop=null;try{rec.stop()}catch(_){}}rec=null;stream?.getTracks().forEach(t=>t.stop());stream=null;requesting=false;releaseURL(audioUrl);audioUrl='';audioBlob=null;releaseURL(lastURL);lastURL='';lastAudio=null;currentEvidence=null;E('ww4Playback').removeAttribute('src');E('ww4ReviewAudio').removeAttribute('src');E('ww4Playback').hidden=true;E('ww4AudioReview').hidden=true;}
 function blocked(){return cacheBusy||busy||requesting||rec?.state==='recording'}
 function setNav(on){for(const id of ['ww4Select','ww4Asset','ww4NextDue','ww4Legacy','ww4Coach','ww4Browse','ww4ReadWord','ww4ReadMode','ww4PracticeMode'])E(id).disabled=on;E('ww4Rel').querySelectorAll('button').forEach(b=>b.disabled=on||b.dataset.unavailable==='true');E('ww4Catalog').querySelectorAll('button').forEach(b=>b.disabled=on||!groups.has(b.dataset.word));}
@@ -2826,6 +2826,7 @@ function renderReading(){
    ctl('下载 MP3',async()=>{if(blocked())return;try{dl(await fetchAudio(a.id,'sentence',voice),a.id+'-sentence-'+voice+'.mp3');status.textContent='已触发 '+label+' MP3 下载。'}catch(e){status.textContent=e.message}});
    if(fallback)status.textContent=neuralRoles[selected].split(' · ')[0]+' 尚未发布；以上按钮使用 '+label+'。';
   }else status.textContent='原句语音尚未发布。';
+  ctl('练这句',async()=>{if(blocked())return;stopVoice();await selectAsset(a.id);if(asset?.id===a.id){readingMode=false;await transition(1);}});
   if(a.poster&&D.pictures[a.poster])originals.add(a.poster);
  }
  for(const a of primary)example(root,a);
@@ -2835,9 +2836,9 @@ function renderReading(){
 async function readSentence(a,voice,rate,status){
  if(blocked()||!readingMode)return;
  stopVoice();const epoch=++gen, readEpoch=++readAudioEpoch;const label=neuralRoles[voice].split(' · ')[0];
- status.textContent='正在播放 · '+label;
+ readAudioStatus=status;status.textContent='正在播放 · '+label;
  const ok=await playMP3(voiceURL(a.id,'sentence',voice),rate,epoch);
- if(readEpoch===readAudioEpoch&&epoch===gen)status.textContent=ok?'播放完成 · '+label:'语音播放失败，请重试。';
+ if(readEpoch===readAudioEpoch&&epoch===gen){status.textContent=ok?'播放完成 · '+label:'语音播放失败，请重试。';readAudioStatus=null;}
 }
 function render(){if(!asset)return;const p=getProgress(), ref=phase===1, done=phase===4, transfer=phase===3, speech=phase===0||phase===2||transfer;
  E('ww4Phase').textContent=['Try','Learn','Speak','Transfer','Review'][phase];E('ww4Ordinal').textContent=String(groups.get(asset.word).findIndex(a=>a.id===asset.id)+1)+' / '+groups.get(asset.word).length+' · '+asset.word.toUpperCase();[...E('ww4Track').children].forEach((x,i)=>x.classList.toggle('on',i<=phase));
