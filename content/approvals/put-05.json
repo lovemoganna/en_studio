@@ -1,0 +1,10 @@
+{
+  "id": "put-05",
+  "image_key": "21e1a862b070e875410c9e09e5a42230471a5678bf946676f56f4e0ff13e39a8",
+  "source": "candidate",
+  "sha256": "04c022452b7faa6d709d41af0175ee92fa7a01a74aa8f9f91aeec4a19f0422ce",
+  "approved": true,
+  "reviewer": "model-visual-qa",
+  "review_scope": "semantic diagram only; model inspection, not human or learning-effect validation",
+  "review_note": "Before and after jacket placement on the same person, with visible limbs."
+}
