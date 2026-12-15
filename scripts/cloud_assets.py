@@ -367,6 +367,22 @@ def push_resource_commit(replayable=False,attempts=3):
             git("rebase","--abort",check=False)
             replay.check_returncode()
 
+def image_production_order(d, ready_ids, reviewable_ids, eligible_ids):
+    """One fresh scene per uncovered core word first; then additional senses."""
+    core=[x["word"] for x in d["index"]]
+    known={a["word"] for a in d["assets"] if a["id"] in ready_ids or a["id"] in reviewable_ids}
+    pool=[a for a in d["assets"] if a["id"] in eligible_ids]
+    first=[]
+    for word in core:
+        if word in known: continue
+        choices=[a for a in pool if a["word"]==word]
+        if choices:
+            # Shorter complete examples are a deterministic entry point, not an approval.
+            first.append(min(choices,key=lambda a:(len(a["sentence"].split()),a["id"])))
+    used={a["id"] for a in first}
+    rank={word:i for i,word in enumerate(core)}
+    return first+sorted((a for a in pool if a["id"] not in used),key=lambda a:(rank.get(a["word"],len(core)),len(a["sentence"].split()),a["id"]))
+
 def build(dest):
     d=library()
     if dest.exists(): shutil.rmtree(dest)
@@ -384,9 +400,9 @@ def build(dest):
     for a in d["assets"]:
         id=a["id"]; ik=image_key(a); folder=OUT/"images"; journal=folder/(ik+".json")
         st=read(journal) if journal.exists() else {}
-        candidate=folder/(ik+".png"); candidate_url=None
+        candidate=folder/(ik+".png"); candidate_url=None; candidate_sha=None
         if candidate.exists() and st.get("status")=="candidate" and st.get("image_sha256")==sha(candidate.read_bytes()):
-            image_bytes(candidate);rel="media/candidates/"+ik+".png";(dest/"media/candidates").mkdir(exist_ok=True);shutil.copyfile(candidate,dest/rel);candidate_url=rel
+            image_bytes(candidate);rel="media/candidates/"+ik+".png";(dest/"media/candidates").mkdir(exist_ok=True);shutil.copyfile(candidate,dest/rel);candidate_url=rel;candidate_sha=st["image_sha256"]
         # Free locally authored diagram is an alternative candidate, never an approval.
         diagram=None
         if not a.get("cue_image") and DIAGRAM_KEYS.get(id)==ik:
@@ -394,9 +410,8 @@ def build(dest):
             diagram=dest/rel
             if not render_diagram(id,ik,diagram): raise ValueError("diagram identity mismatch")
             image_bytes(diagram)
-            if not st:
-                candidate=diagram;candidate_url=rel
-                st={"status":"candidate","image_sha256":sha(diagram.read_bytes())}
+            if not candidate_url:
+                candidate=diagram;candidate_url=rel;candidate_sha=sha(diagram.read_bytes())
         approval=C/"approvals"/(id+".json")
         if approval.exists():
             # Approval binds the specific content ID, semantic prompt and exact bytes.
@@ -416,7 +431,7 @@ def build(dest):
             rel="media/approved/"+digest+"."+ext;(dest/"media/approved").mkdir(exist_ok=True);shutil.copyfile(src,dest/rel)
             d["pictures"]["approved:"+id]=rel;a["cue_image"]="approved:"+id;a["art_status"]="approved"
         if not a.get("cue_image"):
-            image_pending.append({"id":id,"filename":id+".png","image_key":ik,"prompt":image_prompt(a),"sentence":a["sentence"],"status":st.get("status","missing"),"candidate":candidate_url,"sha256":st.get("image_sha256")})
+            image_pending.append({"id":id,"filename":id+".png","image_key":ik,"prompt":image_prompt(a),"sentence":a["sentence"],"status":"candidate" if candidate_url else st.get("status","missing"),"candidate":candidate_url,"sha256":candidate_sha,"paid_status":st.get("status")})
         have={}
         for v in VOICES:
             n=0
@@ -429,6 +444,13 @@ def build(dest):
             have[v]=n
         playable={role:any(id+"|"+role+"|"+v in audio for v in VOICES) for role in ROLES}
         rows.append({"id":id,"word":a["word"],"sentence":a["sentence"],"image":bool(a.get("cue_image")),"audio":have,"playable":playable})
+    # Reviewable diagrams (including free alternatives) do not need another generation request.
+    ready_ids={r["id"] for r in rows if r["image"]}
+    reviewable_ids={t["id"] for t in image_pending if t["candidate"]}
+    eligible_ids={t["id"] for t in image_pending if t["status"]=="missing"}
+    missing_order=image_production_order(d,ready_ids,reviewable_ids,eligible_ids)
+    rank={a["id"]:i for i,a in enumerate(missing_order)}
+    image_pending.sort(key=lambda t:rank.get(t["id"],len(rank)))
     # Data is a separate versioned artifact, not duplicated inside the workspace source.
     (dest/"library.js").write_text("const WW4_DATA="+json.dumps(d,ensure_ascii=True,separators=(",",":"))+";\n",encoding="utf-8")
     (dest/"audio-index.js").write_text("window.WW_AUDIO="+json.dumps(audio,separators=(",",":"))+";\n",encoding="utf-8")
@@ -472,10 +494,24 @@ def generate_images(d,limit):
     key=os.environ.get("OPENAI_API_KEY")
     if not key: raise ValueError("OPENAI_API_KEY is not configured; no paid request made")
     n=0;folder=OUT/"images";folder.mkdir(parents=True,exist_ok=True)
-    # Complete the core high-frequency semantic families before widening image coverage.
-    core_words=("get","take","go","make","do","have","give","set","put")
-    core_order={word:i for i,word in enumerate(core_words)}
-    for a in sorted(d["assets"],key=lambda item:core_order.get(item["word"],len(core_order))):
+    # Prefer a first scene for every uncovered core word, not more senses of get/take.
+    ready_ids={a["id"] for a in d["assets"] if a.get("cue_image") or (C/"approvals"/(a["id"]+".json")).exists()}
+    reviewable_ids=set()
+    eligible_ids=set()
+    for a in d["assets"]:
+        id=a["id"]
+        if id in ready_ids: continue
+        ik=image_key(a); j=folder/(ik+".json"); p=folder/(ik+".png")
+        if DIAGRAM_KEYS.get(id)==ik:
+            reviewable_ids.add(id)
+            continue # Existing free diagram is already reviewable; no paid duplicate.
+        if j.exists():
+            st=read(j)
+            if st.get("status")=="candidate" and p.is_file() and st.get("image_sha256")==sha(p.read_bytes()):
+                reviewable_ids.add(id)
+            continue # Never repeat any previous paid reservation.
+        eligible_ids.add(id)
+    for a in image_production_order(d,ready_ids,reviewable_ids,eligible_ids):
         if n>=limit: return
         if a.get("cue_image") or (C/"approvals"/(a["id"]+".json")).exists(): continue
         ik=image_key(a);j=folder/(ik+".json");p=folder/(ik+".png")
