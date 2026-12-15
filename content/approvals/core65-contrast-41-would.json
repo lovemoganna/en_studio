@@ -1,0 +1,10 @@
+{
+  "id": "core65-contrast-41-would",
+  "image_key": "8d9d2b7fd34b4757b54dd95b05dee8e04619a3c31db43ef8b2ec57d783bcd476",
+  "source": "candidate",
+  "sha256": "3e847638f85ca31e6222f70dd9940472aa21edc522a6b43e7676596ebb96ba40",
+  "approved": true,
+  "reviewer": "model-visual-qa",
+  "review_scope": "semantic diagram only; model inspection, not human or learning-effect validation",
+  "review_note": "A larger display is contemplated, with more legible document text; not acquired yet."
+}
