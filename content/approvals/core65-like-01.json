@@ -1,0 +1,10 @@
+{
+  "id": "core65-like-01",
+  "image_key": "8fe7113ee9e54aa15277ed6c0a4111cf52de94e4dc7e10fb43b1cb981f9f0cf8",
+  "source": "candidate",
+  "sha256": "0dd30ffbe7b91b0523cf9fd692a173dd31fb124b39e590bd0fc79a9b886a9abe",
+  "approved": true,
+  "reviewer": "model-visual-qa",
+  "review_scope": "semantic diagram only; model inspection, not human or learning-effect validation",
+  "review_note": "Relaxed smiling walker beside river after work."
+}
