@@ -1,0 +1,10 @@
+{
+  "id": "core65-contrast-14-mean",
+  "image_key": "abdb4a4c983dd2463d8ca17750c4523b0225094f464610996f24b5be4fbd2e2e",
+  "source": "candidate",
+  "sha256": "69621f293033accf371d558b319bac50c23fad31759d6075ad321ea76b400660",
+  "approved": true,
+  "reviewer": "model-visual-qa",
+  "review_scope": "semantic diagram only; model inspection, not human or learning-effect validation",
+  "review_note": "Job offer entails work on the final two cells of a seven-day week; relies on Monday-first calendar convention."
+}
