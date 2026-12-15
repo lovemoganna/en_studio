@@ -47,6 +47,8 @@ def image_bytes(p):
 
 # Original text-free semantic diagrams. Candidate only, bound to exact lesson/prompt.
 DIAGRAM_KEYS = {"get-01":"378ac869fc82d9e8df47ce1c2a5f171ff7b1716f53597bcdada14fb5809cba91","get-02":"76af996432dcf06acaeb7bfc2a249b1ee9f8c2b9eebf5f9b9e98a5950009da8b","get-03":"5bdc86aad81ca158f88b8182fa40a7098e4365f53a62e04ddf2b955779ad43d3","get-04":"c6b67bc02b98b44521ed6aecf0f2de592f78cd4a00d94150287bc4d4ca17042b","get-05":"7d67b9b7017f49fa2bb1bdce762ec1815ba8f410cd91942a47776a3b22844a84","get-06":"80f18e3ebf70a95dd5ebd0ccb21ec397265feab6613d9e1177fc3d3a5c84f352","core65-in-01":"b65f1c2f3265b0e3ff390cde3d8627e70231a50c26ad2fbde5dbbb73dd120420","core65-off-01":"0f584887710cd6776fc159f3098f3dcd5ee614a3e538a524b117c2f59ccd082f","core65-up-01":"83693c2f22d060e95970a144e2123bf95ebda0e1b6c63e72fd63d1cbf360c73f","core65-down-01":"7c0415941e2343f7e2467ea8307c07c0c041798fbd001a9b324dffd56dd73878","core65-across-01":"00b0dfa346d7b2013fe9a9ac07a99cd68ceb20a3841cb1139c3f6ce5c74d6023","core65-to-01":"7ea86ece2658bac3e3a49d3baa87289ceb312bfe45d23c44d72943ad178697c6","core65-contrast-24-up":"21f3db8f902d846698f675ad24debd6d32552b670346c2d022ac84ca172e4220","core65-contrast-26-over":"98bc76bceb0b6a7690abdebe9c1a11687e7abc5e318fa8c47e99c9a313cff1ad","core65-contrast-30-to":"4c77e2d8092d670e6ec55e84aa00dcf6b2ca98a6cdd4bf6dc884503e370d6e94","core65-contrast-32-by":"67402a8088e3f5a6b60294136edff29250efffaa5eea826219f160be4048fa4f"}
+DIAGRAM_KEYS.update({"take-01":"3bf0aa5ba28f5d894e885e520974c7963028032029afe32489df04e8841ed7ae","take-02":"2d4276930e251ceb7b32037026ab3db4a48e7b774e737e03d71a85fd842a9e12","take-03":"d4084901d839977bc1ea6c2f9cdaaad8801db33281192e7682790c1e4dc70ce2","take-04":"904ee352c8327d7518015ac317404c27ffcfbf02982d61f718adeb6ad26c42c1","take-05":"5427b5ab57538f700bce8bd4e531d9c5a0135b5b1c71f2d23d41578ce92f2257"})
+
 def render_diagram(id, key, path):
     if DIAGRAM_KEYS.get(id)!=key: return False
     from PIL import Image, ImageDraw
@@ -96,6 +98,52 @@ def render_diagram(id, key, path):
         circle(532,228,10,'white',BLUE)
     elif id=='get-06':
         person(110,220,-1); person(522,220,1); line([(190,278),(220,270),(260,249),(300,219),(340,197),(380,184),(430,179)],BLUE,5); arrow(414,180,449,174)
+    elif id=="take-01":
+        # The carried bottle stays with the same walker; arrow denotes movement.
+        for x in (150,490):
+            person(x,201)
+            box(x+20,210,22,52,PALE,BLUE)
+            box(x+26,201,10,10,PALE,BLUE)
+            line([(x+16,210),(x+31,210)],INK,3)
+        arrow(220,260,414,260)
+        line([(55,310),(585,310)],GRAY,3)
+    elif id=="take-02":
+        # Passengers inside bus; an airplane silhouette marks the destination.
+        box(55,130,320,145,PALE)
+        for x in (75,170,265):
+            box(x,146,76,61,'white')
+            circle(x+38,165,10); line([(x+38,175),(x+38,192)],INK,3)
+        circle(125,275,22);circle(315,275,22)
+        arrow(396,221,475,221)
+        line([(480,258),(594,258)],GRAY,4)
+        d.polygon([(483,215),(589,205),(605,213),(589,223),(550,226),(524,252),(511,252),(521,227),(490,229)],fill=PALE,outline=INK)
+        line([(547,212),(527,184),(538,184),(564,210)],INK,4)
+    elif id=="take-03":
+        # Duration, not a fabricated departure time. Clock highlights 2/3 of an hour.
+        house(45,190);building(493,178)
+        arrow(179,270,467,270)
+        circle(320,140,65)
+        for j in range(12):
+            from math import sin,cos,pi
+            angle=j*pi/6
+            line([(320+56*sin(angle),140-56*cos(angle)),(320+64*sin(angle),140-64*cos(angle))],GRAY,3)
+        d.arc((268,88,372,192),270,510,fill=BLUE,width=8)
+        line([(320,140),(320,95)],INK,4);circle(320,140,5,BLUE,BLUE)
+    elif id=="take-04":
+        # Contrast desk work with a short walking pause, not a new outcome.
+        person(150,201);box(185,152,93,63,PALE);line([(231,216),(231,237)],INK,4)
+        line([(105,238),(290,238)],INK,5);line([(115,238),(115,302)],INK,4);line([(280,238),(280,302)],INK,4)
+        arrow(307,205,390,205)
+        circle(474,151,21);line([(474,172),(474,221),(440,267)]);line([(474,221),(510,264)])
+        line([(445,211),(474,185),(506,204)]);line([(414,279),(556,279)],GRAY,3)
+    elif id=="take-05":
+        # Advice moves to listener, then a decision to work on an application. No sent/checkmark icon.
+        person(100,202);person(285,202);bubble(121,110)
+        arrow(150,194,238,194)
+        arrow(339,225,414,225)
+        box(436,145,145,98,PALE);box(449,158,119,70,'white')
+        for y in (176,190,204): line([(465,y),(549,y)],GRAY,3)
+        line([(430,245),(586,245)],INK,5)
     elif id=="core65-in-01":
         box(100,70,440,260,PALE)
         for x in (220,320,420): person(x,175)
@@ -315,7 +363,10 @@ def generate_images(d,limit):
     key=os.environ.get("OPENAI_API_KEY")
     if not key: raise ValueError("OPENAI_API_KEY is not configured; no paid request made")
     n=0;folder=OUT/"images";folder.mkdir(parents=True,exist_ok=True)
-    for a in d["assets"]:
+    # Complete the core high-frequency semantic families before widening image coverage.
+    core_words=("get","take","go","make","do","have","give","set","put")
+    core_order={word:i for i,word in enumerate(core_words)}
+    for a in sorted(d["assets"],key=lambda item:core_order.get(item["word"],len(core_order))):
         if n>=limit: return
         if a.get("cue_image") or (C/"approvals"/(a["id"]+".json")).exists(): continue
         ik=image_key(a);j=folder/(ik+".json");p=folder/(ik+".png")
