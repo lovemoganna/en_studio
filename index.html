@@ -2965,7 +2965,483 @@ const semanticDepth={
  ],checks:[
  {q:"It took Nina twenty minutes to find her keys. What lasted twenty minutes?",options:["The keys belonged to Nina for twenty minutes.","Finding the keys.","Nina carried the keys for twenty minutes."],answer:1,why:"It takes + time + to-infinitive measures the time an activity requires."},
  {q:"A friend told Leo to apply early. He took her advice. What did Leo do?",options:["He physically carried a note.","He gave his friend advice.","He followed his friend's suggestion."],answer:2,why:"Take someone's advice means accept or follow their suggestion."}
- ]}
+ ]},
+"go": {
+  "title": "A booking that went wrong",
+  "groups": [
+   [
+    "Move towards a destination",
+    "Go describes movement away from the current place or towards another place.",
+    [
+     "go-01"
+    ]
+   ],
+   [
+    "Go for an activity",
+    "Go for a walk describes leaving to do an activity.",
+    [
+     "go-02"
+    ]
+   ],
+   [
+    "Change state",
+    "Go wrong describes a change from an expected state to an unsuccessful one.",
+    [
+     "go-03"
+    ]
+   ],
+   [
+    "Experience a period",
+    "Go through a difficult time means experience it, not physically cross a place.",
+    [
+     "go-04"
+    ]
+   ],
+   [
+    "Proceed",
+    "Go ahead means proceed with a planned action or give permission to proceed.",
+    [
+     "go-05"
+    ]
+   ]
+  ],
+  "story": [
+   "I went to work early because we had a flight to book for a business trip.",
+   "Something went wrong with the payment, so I called the travel agent.",
+   "I went for a walk while my colleague checked the details.",
+   "Once the agent confirmed the price, we went ahead with the booking."
+  ],
+  "checks": [
+   {
+    "q": "The printer was working this morning, but something went wrong after lunch. What changed?",
+    "options": [
+     "It started to have a problem.",
+     "It moved to a different room.",
+     "It was definitely repaired."
+    ],
+    "answer": 0,
+    "why": "Go wrong describes a change to an unsuccessful or problematic state."
+   },
+   {
+    "q": "The manager said, 'Go ahead with the order.' What did she allow?",
+    "options": [
+     "Leave the office.",
+     "Proceed with placing the order.",
+     "Cancel the order."
+    ],
+    "answer": 1,
+    "why": "Go ahead with something means proceed with it."
+   }
+  ]
+ },
+ "make": {
+  "title": "Preparing a meal together",
+  "groups": [
+   [
+    "Produce something",
+    "Make dinner describes preparing or creating something.",
+    [
+     "make-01"
+    ]
+   ],
+   [
+    "Reach a decision",
+    "Make a decision means decide; the decision is the outcome.",
+    [
+     "make-02"
+    ]
+   ],
+   [
+    "Move towards a goal",
+    "Make progress means improve or advance.",
+    [
+     "make-03"
+    ]
+   ],
+   [
+    "Cause a feeling",
+    "Make someone feel better describes a cause and its effect on a person.",
+    [
+     "make-04"
+    ]
+   ],
+   [
+    "Cause an action",
+    "Make someone wait means cause them to wait. The verb after the person has no to in the active construction.",
+    [
+     "make-05"
+    ]
+   ]
+  ],
+  "story": [
+   "We had to make a decision about what to cook for our guests.",
+   "I made dinner while my brother prepared the table.",
+   "The oven was slow and made everyone wait a little longer than we expected.",
+   "My mother's joke made us feel better, and we enjoyed the meal together."
+  ],
+  "checks": [
+   {
+    "q": "The news made Sam smile. Who smiled?",
+    "options": [
+     "The person who wrote the news.",
+     "Sam.",
+     "Nobody."
+    ],
+    "answer": 1,
+    "why": "In make + person + verb, the person performs the resulting action."
+   },
+   {
+    "q": "The team has made progress, but the project is not finished. What does that mean?",
+    "options": [
+     "They have completed every task.",
+     "They stopped working.",
+     "They have moved closer to their goal."
+    ],
+    "answer": 2,
+    "why": "Making progress means advancing, not necessarily finishing."
+   }
+  ]
+ },
+ "do": {
+  "title": "Preparing for an interview",
+  "groups": [
+   [
+    "Carry out a task",
+    "Do the shopping names an activity rather than a product.",
+    [
+     "do-01"
+    ]
+   ],
+   [
+    "Conduct an activity",
+    "Do research means investigate something to learn more.",
+    [
+     "do-02"
+    ]
+   ],
+   [
+    "Put in effort",
+    "Do your best describes the effort you make, not a guaranteed outcome.",
+    [
+     "do-03"
+    ]
+   ],
+   [
+    "Respond to a problem",
+    "Do something about a problem means take action to address it.",
+    [
+     "do-04"
+    ]
+   ],
+   [
+    "Form a question",
+    "Do is an auxiliary in Do you know? It is not a separate action.",
+    [
+     "do-05"
+    ]
+   ]
+  ],
+  "story": [
+   "I did some research about the company before my interview.",
+   "I did the shopping on my way home so I would have time to prepare.",
+   "My friend asked, 'Do you know what the company expects from candidates?'",
+   "I did my best to prepare, but I knew that some questions would still be difficult."
+  ],
+  "checks": [
+   {
+    "q": "We need to do something about the leaking roof. What is the speaker proposing?",
+    "options": [
+     "Take action to address the leak.",
+     "Ignore the leak.",
+     "Describe a roof that has already been replaced."
+    ],
+    "answer": 0,
+    "why": "Do something about a problem means act to address it."
+   },
+   {
+    "q": "In 'Do you remember my name?', what does do contribute?",
+    "options": [
+     "A separate physical action.",
+     "The name of a task.",
+     "It helps form the question."
+    ],
+    "answer": 2,
+    "why": "Here do functions as an auxiliary, not a main action verb."
+   }
+  ]
+ },
+ "have": {
+  "title": "A busy day at work",
+  "groups": [
+   [
+    "Possess or hold",
+    "Have a key describes possession or availability.",
+    [
+     "have-01"
+    ]
+   ],
+   [
+    "Experience an activity",
+    "Have a chat means take part in a conversation.",
+    [
+     "have-02"
+    ]
+   ],
+   [
+    "Experience a situation",
+    "Have a problem describes being in a problematic situation.",
+    [
+     "have-03"
+    ]
+   ],
+   [
+    "Be obliged to",
+    "Have to + verb describes necessity, not ownership.",
+    [
+     "have-04"
+    ]
+   ],
+   [
+    "Connect past and present",
+    "Have + past participle forms the present perfect; the past action is connected to the present.",
+    [
+     "have-05"
+    ]
+   ]
+  ],
+  "story": [
+   "I had a problem with my laptop when I arrived at work.",
+   "I had a chat with someone from the support team.",
+   "I had to leave early, so I finished the report before lunch.",
+   "I told my manager, 'I have finished the report. You can read it now.'"
+  ],
+  "checks": [
+   {
+    "q": "'I have to catch the six o'clock train.' Does have describe ownership here?",
+    "options": [
+     "Yes, the speaker owns a train.",
+     "No, it describes a necessity.",
+     "Yes, the speaker has a ticket in hand."
+    ],
+    "answer": 1,
+    "why": "Have to + verb expresses necessity."
+   },
+   {
+    "q": "'I have sent the email.' Which interpretation is supported?",
+    "options": [
+     "Sending is still only a plan.",
+     "The email must be sent tomorrow.",
+     "The sending happened before now and is relevant now."
+    ],
+    "answer": 2,
+    "why": "Have + past participle links a past action with the present."
+   }
+  ]
+ },
+ "give": {
+  "title": "A colleague's first presentation",
+  "groups": [
+   [
+    "Transfer something",
+    "Give presents a transfer from the source towards a recipient.",
+    [
+     "give-01"
+    ]
+   ],
+   [
+    "Offer information",
+    "Give advice means offer suggestions to another person.",
+    [
+     "give-02"
+    ]
+   ],
+   [
+    "Allow an opportunity",
+    "Give someone a chance means allow them an opportunity to act.",
+    [
+     "give-03"
+    ]
+   ],
+   [
+    "Deliver a talk",
+    "Give a presentation means present information to an audience.",
+    [
+     "give-04"
+    ]
+   ],
+   [
+    "Stop trying",
+    "Give up means stop an attempt or activity; learn the whole construction.",
+    [
+     "give-05"
+    ]
+   ]
+  ],
+  "story": [
+   "Our manager gave a new colleague a chance to lead the meeting.",
+   "I gave her some advice about the presentation and helped her prepare.",
+   "She nearly gave up when her slides stopped working.",
+   "In the end, she gave a clear presentation without using the slides."
+  ],
+  "checks": [
+   {
+    "q": "The coach gave Priya a chance to play. What did the coach provide?",
+    "options": [
+     "An opportunity to play.",
+     "A physical object called a chance.",
+     "A promise that Priya would win."
+    ],
+    "answer": 0,
+    "why": "Give someone a chance means provide an opportunity, not guarantee an outcome."
+   },
+   {
+    "q": "Ben almost gave up learning the piano. What nearly happened?",
+    "options": [
+     "He bought another piano.",
+     "He stopped trying to learn.",
+     "He gave a piano to someone."
+    ],
+    "answer": 1,
+    "why": "Give up + -ing means stop attempting or continuing the activity."
+   }
+  ]
+ },
+ "set": {
+  "title": "Planning a project",
+  "groups": [
+   [
+    "Establish an aim",
+    "Set a goal means choose an aim to work towards.",
+    [
+     "set-01"
+    ]
+   ],
+   [
+    "Establish a boundary",
+    "Set a limit means choose a maximum or other boundary.",
+    [
+     "set-02"
+    ]
+   ],
+   [
+    "Configure a device",
+    "Set an alarm means configure it to signal at a chosen time.",
+    [
+     "set-03"
+    ]
+   ],
+   [
+    "Choose a date",
+    "Set a date means decide when an event will happen.",
+    [
+     "set-04"
+    ]
+   ],
+   [
+    "Arrange an event",
+    "Set up a meeting means organise it so it can take place.",
+    [
+     "set-05"
+    ]
+   ]
+  ],
+  "story": [
+   "We set a goal of finishing the project by the end of June.",
+   "We set a limit on spending and set a date for the first review.",
+   "I set up a meeting with the design team to agree on the next steps.",
+   "The night before, I set my alarm early so I would not miss the meeting."
+  ],
+  "checks": [
+   {
+    "q": "The organisers set a limit of fifty people. What did they establish?",
+    "options": [
+     "Fifty people have definitely arrived.",
+     "The meeting has ended.",
+     "A maximum number of people."
+    ],
+    "answer": 2,
+    "why": "Set a limit establishes a boundary; it does not report how many people have arrived."
+   },
+   {
+    "q": "Lena set up a meeting for Thursday. What has she arranged?",
+    "options": [
+     "A meeting to take place on Thursday.",
+     "A meeting that necessarily already happened.",
+     "A new chair."
+    ],
+    "answer": 0,
+    "why": "Set up a meeting means arrange it, not hold it."
+   }
+  ]
+ },
+ "put": {
+  "title": "Getting ready for a trip",
+  "groups": [
+   [
+    "Move to a position",
+    "Put + object + place describes placing something somewhere.",
+    [
+     "put-01"
+    ]
+   ],
+   [
+    "Create pressure",
+    "Put pressure on someone means cause them to experience pressure.",
+    [
+     "put-02"
+    ]
+   ],
+   [
+    "Express an idea differently",
+    "Put it another way means explain the same idea using different words.",
+    [
+     "put-03"
+    ]
+   ],
+   [
+    "Postpone",
+    "Put off an event means delay it until later.",
+    [
+     "put-04"
+    ]
+   ],
+   [
+    "Dress",
+    "Put on a jacket means move it onto your body so you are wearing it.",
+    [
+     "put-05"
+    ]
+   ]
+  ],
+  "story": [
+   "I put the travel documents on the kitchen table before packing.",
+   "The bad weather put pressure on us to change our plans.",
+   "We decided to put off the trip until the following weekend.",
+   "I put on my jacket and went outside to tell our neighbours about the change."
+  ],
+  "checks": [
+   {
+    "q": "We put off the picnic until Saturday. What did we do?",
+    "options": [
+     "Moved the picnic to a later time.",
+     "Finished the picnic immediately.",
+     "Put a picnic basket on a shelf."
+    ],
+    "answer": 0,
+    "why": "Put off means postpone in this construction."
+   },
+   {
+    "q": "'Let me put it another way.' What will the speaker probably do?",
+    "options": [
+     "Change the location of an object.",
+     "Explain the idea using different words.",
+     "Cancel the conversation."
+    ],
+    "answer": 1,
+    "why": "Put it another way means rephrase an explanation."
+   }
+  ]
+ }
 };
 function renderSemanticDepth(){
  const map=E('wwSemanticMap'), depth=E('wwDepth');map.replaceChildren();depth.replaceChildren();const lesson=semanticDepth[asset.word];map.hidden=depth.hidden=!lesson;if(!lesson)return;
@@ -2975,7 +3451,7 @@ function renderSemanticDepth(){
   const entry=add(guide,'div',null,'ww-depth-entry');add(entry,'h3',label);add(entry,'p',explanation);
   const links=add(entry,'div',null,'ww-depth-links');for(const id of ids){const a=byId.get(id);if(!a)continue;const b=add(links,'button',a.pattern);b.type='button';b.onclick=async()=>{if(blocked())return;const keep=guide.open;await selectAsset(id);const updated=E('wwSemanticMap').querySelector('details');if(updated)updated.open=keep;const row=E('ww-read-'+id);if(row){const details=row.closest('details');if(details)details.open=true;row.scrollIntoView({block:'center',behavior:'smooth'});}};}
  }
- const story=add(depth,'details',null,'ww-depth-section');add(story,'summary','Read a connected situation');add(story,'h3',asset.word==='get'?'A morning at the office':'A meeting across town');for(const sentence of lesson.story)add(story,'p',sentence,'ww-story-sentence');add(story,'small','Text passage · audio not yet published.');
+ const story=add(depth,'details',null,'ww-depth-section');add(story,'summary','Read a connected situation');add(story,'h3',lesson.title||(asset.word==='get'?'A morning at the office':'A meeting across town'));for(const sentence of lesson.story)add(story,'p',sentence,'ww-story-sentence');add(story,'small','Text passage · audio not yet published.');
  const checks=add(depth,'details',null,'ww-depth-section');add(checks,'summary','Check understanding (optional)');add(checks,'p','Read the new situations and choose the meaning. These results are separate from your speaking record.','ww-muted');
  const word=asset.word, storageKey='ww:reading-check:v1:'+word;
  let history={};try{history=JSON.parse(safeLocal(storageKey)||'{}')||{}}catch(_){}

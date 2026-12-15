@@ -175,11 +175,15 @@ for(const [word,rows] of groups){
 }
 asset=groups.get('get')[0];renderReading();
 const getAll=flat(E('ww4Works'));
-assert(semanticDepth.get.groups.length===6&&semanticDepth.take.groups.length===5,'semantic coverage');
+assert(Object.keys(semanticDepth).sort().join(',')==='do,get,give,go,have,make,put,set,take','nine priority words');
+assert(Object.values(semanticDepth).reduce((n,l)=>n+l.groups.length,0)===46,'semantic coverage');
+assert(Object.values(semanticDepth).reduce((n,l)=>n+l.checks.length,0)===18,'new context checks');
+assert(Object.values(semanticDepth).every(l=>l.story.length===4&&l.story.every(s=>s.length>25)),'complete connected passages');
 for(const [word,lesson] of Object.entries(semanticDepth)){
  const ids=lesson.groups.flatMap(g=>g[2]);
  assert(new Set(ids).size===ids.length,'duplicate reference '+word);
  assert(ids.every(id=>byId.get(id)?.word===word),'broken semantic reference '+word);
+ assert(lesson.groups.every(g=>g[0].length>0&&g[1].length>20&&g[2].length>0),'missing construction detail '+word);
  assert(lesson.checks.every(q=>q.answer>=0&&q.answer<q.options.length&&new Set(q.options).size===q.options.length),'invalid comprehension check');
 }
 assert(!E('wwSemanticMap').hidden&&!E('wwDepth').hidden,'GET depth unavailable');
@@ -265,6 +269,20 @@ assert(flat(E('ww4Works')).find(n=>n.id==='ww-read-poster-get-02')['aria-current
                         self.assertEqual(page.locator("#ww4Done").inner_text(),"0")
                         self.assertTrue(page.evaluate("JSON.parse(localStorage.getItem('ww:reading-check:v1:get'))[0].correct"))
                         checks.locator("summary").click()
+                        for word in ("go","make","do","have","give","set","put","take"):
+                            page.locator("#ww4ReadWord").select_option(word)
+                            page.wait_for_function("word=>document.getElementById('ww4ReadingTitle').textContent===word.toUpperCase()&&!document.getElementById('ww4ReadWord').disabled",arg=word)
+                            self.assertTrue(practice.is_hidden())
+                            page.locator("#wwSemanticMap summary").click()
+                            self.assertEqual(page.locator("#wwSemanticMap .ww-depth-entry").count(),5)
+                            self.assertTrue(page.locator("#wwSemanticMap .ww-depth-entry button").first.is_visible())
+                            page.locator("#wwDepth details").nth(0).locator("summary").click()
+                            self.assertEqual(page.locator("#wwDepth .ww-story-sentence").count(),4)
+                            page.locator("#wwDepth details").nth(1).locator("summary").click()
+                            self.assertEqual(page.locator("#wwDepth details").nth(1).locator(".ww-depth-entry").count(),2)
+                        page.locator("#ww4ReadWord").select_option("get")
+                        first.wait_for(state="visible")
+                        page.wait_for_function("!document.getElementById('ww4ReadWord').disabled")
                         if page.evaluate("()=>new Set(WW4_DATA.assets.filter(a=>a.cue_image&&WW4_DATA.pictures[a.cue_image]&&(a.poster||a.art_status==='approved'||a.art_status==='existing')&&Object.keys(window.WW_AUDIO||{}).some(k=>k.startsWith(a.id+'|sentence|'))).map(a=>a.word)).size>1"):
                             page.locator("#wwReadNext").click()
                             page.wait_for_function("document.getElementById('ww4ReadingTitle').textContent!=='GET'&&!document.getElementById('ww4ReadWord').disabled")
@@ -461,6 +479,11 @@ assert(flat(E('ww4Works')).find(n=>n.id==='ww-read-poster-get-02')['aria-current
                 server.shutdown();server.server_close();thread.join(timeout=5)
     def test_no_paid_default(self):
         c.generate_images({},0)
+    def test_automatic_voice_scope(self):
+        workflow=(c.ROOT/".github/workflows/vite-deploy.yml").read_text(encoding="utf-8")
+        self.assertIn('for v in c.VOICES[:1]:',workflow)
+        self.assertIn('AUDIO_LIMIT="$MANUAL_LIMIT"',workflow)
+        self.assertIn('extra voices require a manual request',workflow)
     def test_build(self):
         with tempfile.TemporaryDirectory() as t:
             dest=Path(t)/"dist";c.build(dest);idx=c.read(dest/"resource-index.json")
