@@ -1,0 +1,10 @@
+{
+  "id": "core65-across-01",
+  "image_key": "00b0dfa346d7b2013fe9a9ac07a99cd68ceb20a3841cb1139c3f6ce5c74d6023",
+  "source": "candidate",
+  "sha256": "bee16f30543f2d79556209af0c35b10f080f290e0ddd7c09cf484e4e02cf4bba",
+  "approved": true,
+  "reviewer": "model-visual-qa",
+  "review_scope": "semantic diagram only; model inspection, not human or learning-effect validation",
+  "review_note": "Pharmacy and rail station face each other across the road; static location."
+}
