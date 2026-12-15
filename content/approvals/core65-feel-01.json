@@ -1,0 +1,10 @@
+{
+  "id": "core65-feel-01",
+  "image_key": "77444f0cf976d80e0988d3d3bb911f62f67fc2786327fed65a27d80296fccfcc",
+  "source": "candidate",
+  "sha256": "36fe9dfc59ebf0f9d8a5abfeb4783c6a95c062db3232e539ec163a70f13170a6",
+  "approved": true,
+  "reviewer": "model-visual-qa",
+  "review_scope": "semantic diagram only; model inspection, not human or learning-effect validation",
+  "review_note": "Shivering posture and jacket convey the physical sensation and intended response."
+}
