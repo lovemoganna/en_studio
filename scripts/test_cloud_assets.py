@@ -179,6 +179,13 @@ ok(exportReadingChecks(read,start+3000)[0].delayed.state==='waiting','premature 
 ok(exportReadingChecks(read,start+86402000)[0].delayed.state==='due','eligible without valid delayed answer');
 ok(exportReadingChecks(()=>null,start).length===0,'empty storage');
 ok(exportReadingChecks(()=>{throw Error('blocked');},start).length===0,'unavailable storage');
+ok(readingRecallQueue(read,start+3000).length===0,'no premature due recall');
+ok(readingRecallQueue(read,start+86402000).map(r=>r.word).join(',')==='get','exclude partial and malformed histories');
+store.set(key('take'),JSON.stringify({0:{correct:true,at:iso(start-3000)},1:{correct:false,at:iso(start-2000)}}));
+ok(readingRecallQueue(read,start+86402000).map(r=>r.word).join(',')==='take,get','oldest due first');
+store.set(key('take'),JSON.stringify({0:{correct:true,at:iso(start-3000)},1:{correct:false,at:iso(start-2000)},retention:{correct:false,at:iso(start+86402000)}}));
+ok(readingRecallQueue(read,start+86402000).map(r=>r.word).join(',')==='get','answered recall removed even if incorrect');
+ok(readingRecallQueue(()=>null,start).length===0,'empty queue');
 """
         with tempfile.TemporaryDirectory() as t:
             p=Path(t)/"reading_export.js";p.write_text(js,encoding="utf-8")
@@ -436,6 +443,18 @@ assert(flat(E('ww4Works')).find(n=>n.id==='ww-read-poster-get-02')['aria-current
                         self.assertEqual(page.locator("#wwRetention button").count(),0)
                         page.evaluate("()=>localStorage.setItem('ww:reading-check:v1:take', JSON.stringify({0:{correct:true,at:new Date(Date.now()-90000000).toISOString()},1:{correct:true,at:new Date(Date.now()-90000000).toISOString()}}))")
                         checks.locator("summary").click()
+                        recall=page.locator("#wwReadingRecallDue")
+                        page.evaluate("()=>window.dispatchEvent(new Event('focus'))")
+                        self.assertTrue(recall.is_visible())
+                        self.assertIn("1",recall.inner_text())
+                        recall.click()
+                        page.wait_for_function("document.getElementById('ww4ReadingTitle').textContent==='TAKE'&&!document.getElementById('ww4ReadWord').disabled")
+                        self.assertTrue(page.locator("#wwRetention").is_visible())
+                        self.assertEqual(page.locator("#wwRetention button").count(),3)
+                        self.assertTrue(practice.is_hidden())
+                        self.assertEqual(page.locator("#ww4Done").inner_text(),"0")
+                        page.locator("#ww4ReadWord").select_option("get")
+                        page.wait_for_function("document.getElementById('ww4ReadingTitle').textContent==='GET'&&!document.getElementById('ww4ReadWord').disabled")
                         for word in ("go","make","do","have","give","set","put","take"):
                             page.locator("#ww4ReadWord").select_option(word)
                             page.wait_for_function("word=>document.getElementById('ww4ReadingTitle').textContent===word.toUpperCase()&&!document.getElementById('ww4ReadWord').disabled",arg=word)
@@ -454,6 +473,7 @@ assert(flat(E('ww4Works')).find(n=>n.id==='ww-read-poster-get-02')['aria-current
                                 self.assertIn("First delayed answer recorded",delayed.inner_text())
                                 self.assertTrue(delayed.get_by_role("button").first.is_disabled())
                                 self.assertTrue(page.evaluate("JSON.parse(localStorage.getItem('ww:reading-check:v1:take')).retention.correct"))
+                                self.assertTrue(recall.is_hidden())
                         page.locator("#ww4ReadWord").select_option("get")
                         first.wait_for(state="visible")
                         page.wait_for_function("!document.getElementById('ww4ReadWord').disabled")
