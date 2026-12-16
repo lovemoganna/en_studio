@@ -11,6 +11,39 @@ class ContractTests(unittest.TestCase):
         self.assertEqual(len(c.read(c.C/"seed.json")["pictures"]),28)
         self.assertEqual(len(d["index"]),65)
         self.assertEqual(len({x["id"] for x in d["assets"]}),len(d["assets"]))
+    def test_hold_keep_original_scenes(self):
+        d=c.library()
+        original=c.read(c.C/"lessons"/"hold-keep-original.json")["assets"]
+        expected={
+            "hold-01":"She held her child's hand as they walked across the busy street on their way to school.",
+            "hold-02":"This bottle holds enough water for me to drink during a short walk in the park.",
+            "hold-03":"We held a meeting to discuss the problem before deciding what to do about it.",
+            "keep-01":"Keep the receipt in a safe place in case you need to return the shoes later.",
+            "keep-02":"She kept walking even though it was raining, because she wanted to reach the station before dark.",
+            "keep-03":"Please keep the door closed while the baby is sleeping so that the noise outside does not wake her.",
+        }
+        self.assertEqual({a["id"]:a["sentence"] for a in original},expected)
+        rows={a["id"]:a for a in d["assets"] if a["word"] in ("hold","keep")}
+        self.assertTrue(set(expected)<=set(rows))
+        self.assertEqual({a["word"] for a in original},{"hold","keep"})
+        self.assertEqual(len(d["index"]),65)
+        tasks=[(id,role) for id,role,_ in c.audio_tasks(d) if id in expected]
+        self.assertEqual(set(tasks),{(id,role) for id in expected for role in c.ROLES})
+        from PIL import Image
+        with tempfile.TemporaryDirectory() as t:
+            digests=set()
+            for id in expected:
+                a=rows[id]
+                self.assertEqual(a["sentence"],expected[id])
+                self.assertIn("动词用法信息图",a["source"])
+                self.assertEqual(c.DIAGRAM_KEYS[id],c.image_key(a))
+                p=Path(t)/(id+".png")
+                self.assertTrue(c.render_diagram(id,c.image_key(a),p))
+                with Image.open(p) as im:
+                    self.assertEqual(im.size,(640,400))
+                    self.assertNotEqual(im.getextrema(),((255,255),(255,255),(255,255)))
+                digests.add(c.sha(p.read_bytes()))
+            self.assertEqual(len(digests),6)
     def test_audio_identity(self):
         self.assertEqual(c.audio_key("Hello",c.VOICES[0]),c.audio_key("Hello",c.VOICES[0]))
         self.assertNotEqual(c.audio_key("Hello",c.VOICES[0]),c.audio_key("Hello",c.VOICES[1]))
