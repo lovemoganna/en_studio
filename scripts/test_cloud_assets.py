@@ -190,6 +190,31 @@ ok(readingRecallQueue(()=>null,start).length===0,'empty queue');
         with tempfile.TemporaryDirectory() as t:
             p=Path(t)/"reading_export.js";p.write_text(js,encoding="utf-8")
             subprocess.run(["node",str(p)],check=True)
+    def test_weaving_lesson_contract(self):
+        import subprocess
+        src=(c.ROOT/"index.html").read_text(encoding="utf-8")
+        code=src[src.index("const weaveLessons="):src.index("function renderWeaving(")]
+        self.assertIn("weavingAttempts:readWeaveRecords(safeLocal)",src)
+        d=c.library()
+        ids={a["id"] for a in d["assets"]}
+        js="const ids=new Set("+json.dumps(sorted(ids))+");\n"+code+r"""
+function ok(v,m){if(!v)throw Error(m);}
+ok(weaveLessons.map(l=>l.word).sort().join(',')==='get,hold,keep,make,take','five distinct core verbs');
+ok(weaveLessons.every(l=>l.source===null||ids.has(l.source)),'original source IDs resolve');
+ok(weaveLessons.every(l=>l.model&&l.expanded&&l.guided&&l.hint&&l.guidedExample&&l.task&&l.sample&&l.check),'complete three-stage practice');
+ok(weaveLessons.every(l=>l.task!==l.guided&&l.sample!==l.guidedExample&&l.model!==l.expanded),'distinct guided and independent tasks');
+ok(weaveLessons.find(l=>l.word==='hold').source===null,'unpublished hold must not impersonate original asset');
+const raw={take:{result:'said',at:'2026-01-01T00:00:00Z',audio:'private'},get:{result:'stuck',at:'2026-01-02T00:00:00Z'},make:{result:'passed',at:'2026-01-01'},keep:{result:'said',at:'invalid'},unknown:{result:'said',at:'2026-01-01'}};
+const records=readWeaveRecords(k=>JSON.stringify(raw));
+ok(Object.keys(records).sort().join(',')==='get,take','only valid known first attempts');
+ok(records.get.result==='stuck'&&records.take.result==='said','stuck is not proficiency');
+ok(!JSON.stringify(records).includes('private'),'no extraneous data exported');
+ok(Object.keys(readWeaveRecords(()=>'{bad')).length===0,'invalid storage');
+ok(Object.keys(readWeaveRecords(()=>{throw Error('blocked');})).length===0,'unavailable storage');
+"""
+        with tempfile.TemporaryDirectory() as t:
+            p=Path(t)/"weaving.js";p.write_text(js,encoding="utf-8")
+            subprocess.run(["node",str(p)],check=True)
     def test_complete_scene_entry(self):
         import subprocess
         src=(c.ROOT/"index.html").read_text(encoding="utf-8")
@@ -408,6 +433,27 @@ assert(flat(E('ww4Works')).find(n=>n.id==='ww-read-poster-get-02')['aria-current
                         toggle=page.locator("#wwImmersionToggle")
                         self.assertEqual(toggle.get_attribute("aria-expanded"),"false")
                         self.assertTrue(page.locator("#wwSemanticOverview").is_visible())
+                        weave=page.locator("#wwWeave")
+                        self.assertFalse(weave.evaluate("(e)=>e.open"))
+                        weave.locator("summary").first.click()
+                        weave_word=page.locator("#wwWeaveWord")
+                        self.assertEqual(weave_word.locator("option").count(),5)
+                        self.assertIn("原课程",weave.inner_text())
+                        self.assertEqual(page.locator("#wwWeaveSample").count(),0)
+                        self.assertIn("0/5",page.locator("#wwWeaveStatus").inner_text())
+                        weave.get_by_role("button",name="暂时卡住").click()
+                        self.assertTrue(page.locator("#wwWeaveSample").is_visible())
+                        self.assertIn("1/5",page.locator("#wwWeaveStatus").inner_text())
+                        self.assertEqual(page.evaluate("JSON.parse(localStorage.getItem('ww:weave:v1')).take.result"),"stuck")
+                        weave_word.select_option("hold")
+                        self.assertIn("暂无独立正式图音场景",weave.inner_text())
+                        self.assertEqual(weave.get_by_role("button",name="查看原图文").count(),0)
+                        self.assertEqual(page.locator("#wwWeaveSample").count(),0)
+                        weave_word.select_option("take")
+                        self.assertIn("首次自述：卡住",weave.inner_text())
+                        self.assertEqual(weave.get_by_role("button",name="已开口").count(),0)
+                        self.assertEqual(page.locator("#ww4Done").inner_text(),"0")
+                        weave.locator("summary").first.click()
                         self.assertIn("receive",page.locator("#wwSemanticOverview").inner_text())
                         self.assertTrue(first.locator(".ww-reference").is_visible())
                         self.assertTrue(first.locator("img").is_visible())
