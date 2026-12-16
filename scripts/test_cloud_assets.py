@@ -566,6 +566,18 @@ assert(flat(E('ww4Works')).find(n=>n.id==='ww-read-poster-get-02')['aria-current
                             self.assertTrue(page.locator("#wwWikiMobileToc").is_visible())
                             self.assertLess(page.locator("#wwWikiMobileToc").bounding_box()["y"],page.locator("#ww4Works").bounding_box()["y"])
                         page.evaluate("window.scrollTo(0,0)")
+                        # Editorial layout: surface the actual lesson rather than a second header.
+                        title=page.locator("#ww4ReadingTitle")
+                        scene_y=first.evaluate("(e)=>e.getBoundingClientRect().top+window.scrollY")
+                        self.assertLess(scene_y,620 if width>=1000 else 790)
+                        self.assertGreaterEqual(float(title.evaluate("(e)=>parseFloat(getComputedStyle(e).fontSize)")),36)
+                        self.assertLessEqual(page.evaluate("document.documentElement.scrollWidth-window.innerWidth"),1)
+                        self.assertTrue(page.locator("#wwImmersionToggle").is_visible())
+                        if width>=1000:
+                            self.assertTrue(page.locator("#ww4Catalog button[data-word='get']").is_visible())
+                            self.assertLess(page.locator("#ww4Catalog").bounding_box()["y"],page.locator("#ww4CategoryGrid").bounding_box()["y"])
+                        else:
+                            self.assertLess(page.locator("#wwWikiSearch").bounding_box()["y"],title.bounding_box()["y"])
                         page.screenshot(path=str(out/f"wiki-first-screen-{width}.png"),full_page=False)
                         toggle=page.locator("#wwImmersionToggle")
                         self.assertEqual(toggle.get_attribute("aria-expanded"),"false")
