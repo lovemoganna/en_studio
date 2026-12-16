@@ -151,6 +151,38 @@ ok(root.hidden&&heading.textContent==='先试说','initial attempt heading prese
         with tempfile.TemporaryDirectory() as t:
             p=Path(t)/"cue.js";p.write_text(js,encoding="utf-8")
             subprocess.run(["node",str(p)],check=True)
+    def test_reading_evidence_export(self):
+        import subprocess
+        src=(c.ROOT/"index.html").read_text(encoding="utf-8")
+        code=src[src.index("const RETENTION_DELAY_MS="):src.index("function renderSemanticDepth(")]
+        self.assertIn("readingChecks:exportReadingChecks(safeLocal,Date.now())",src)
+        js=r"""
+const semanticDepth={get:{checks:[{q:'Question A'},{q:'Question B'}]},take:{checks:[{q:'Question C'},{q:'Question D'}]},make:{checks:[{q:'Question E'},{q:'Question F'}]}};
+const retentionChecks={get:{q:'New situation'},take:{q:'Different situation'},make:{q:'Recall'}};
+function ok(v,m){if(!v)throw Error(m);}
+"""+code+r"""
+const start=Date.parse('2026-01-01T00:00:00Z'),iso=x=>new Date(x).toISOString();
+const first={correct:false,at:iso(start)},second={correct:true,at:iso(start+1000)};
+const key=w=>'ww:reading-check:v1:'+w;
+const store=new Map([[key('get'),JSON.stringify({0:first,1:second,retention:{correct:false,at:iso(start+86401000)},audio:'private',unknown:'discard'})],[key('take'),JSON.stringify({0:first})],[key('make'),'{bad json'],[key('unknown'),JSON.stringify({0:first})]]);
+const read=k=>store.get(k), results=exportReadingChecks(read,start+86402000);
+ok(results.length===2,'only known valid reading records');
+const [a,b]=results;
+ok(a.word==='get'&&a.initial.length===2&&a.initial[0].correct===false&&a.initial[1].correct===true,'preserve first answers');
+ok(a.initial[0].question==='Question A'&&a.initial[0].at===first.at,'question and time');
+ok(a.delayed.state==='recorded'&&a.delayed.correct===false&&a.delayed.question==='New situation','preserve incorrect delayed first answer');
+ok(a.delayed.dueAt===iso(start+86401000),'due after second initial answer');
+ok(b.initial.length===1&&b.delayed.state==='not-started','partial baseline stays partial');
+ok(!JSON.stringify(results).includes('private')&&!JSON.stringify(results).includes('discard'),'no unrelated stored data');
+store.set(key('get'),JSON.stringify({0:first,1:second,retention:{correct:true,at:iso(start+2000)}}));
+ok(exportReadingChecks(read,start+3000)[0].delayed.state==='waiting','premature delayed result ignored');
+ok(exportReadingChecks(read,start+86402000)[0].delayed.state==='due','eligible without valid delayed answer');
+ok(exportReadingChecks(()=>null,start).length===0,'empty storage');
+ok(exportReadingChecks(()=>{throw Error('blocked');},start).length===0,'unavailable storage');
+"""
+        with tempfile.TemporaryDirectory() as t:
+            p=Path(t)/"reading_export.js";p.write_text(js,encoding="utf-8")
+            subprocess.run(["node",str(p)],check=True)
     def test_complete_scene_entry(self):
         import subprocess
         src=(c.ROOT/"index.html").read_text(encoding="utf-8")
