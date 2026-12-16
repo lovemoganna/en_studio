@@ -233,10 +233,10 @@ ok(readingRecallQueue(()=>null,start).length===0,'empty queue');
         js="const ids=new Set("+json.dumps(sorted(ids))+");\n"+code+r"""
 function ok(v,m){if(!v)throw Error(m);}
 ok(weaveLessons.map(l=>l.word).sort().join(',')==='get,hold,keep,make,take','five distinct core verbs');
-ok(weaveLessons.every(l=>l.source===null||ids.has(l.source)),'original source IDs resolve');
+ok(weaveLessons.every(l=>ids.has(l.source)),'all five original source IDs resolve');
 ok(weaveLessons.every(l=>l.model&&l.expanded&&l.guided&&l.hint&&l.guidedExample&&l.task&&l.sample&&l.check),'complete three-stage practice');
 ok(weaveLessons.every(l=>l.task!==l.guided&&l.sample!==l.guidedExample&&l.model!==l.expanded),'distinct guided and independent tasks');
-ok(weaveLessons.find(l=>l.word==='hold').source===null,'unpublished hold must not impersonate original asset');
+ok(weaveLessons.find(l=>l.word==='hold').source==='hold-01'&&weaveLessons.find(l=>l.word==='keep').source==='keep-03','restored independent sources');
 const raw={take:{result:'said',at:'2026-01-01T00:00:00Z',audio:'private'},get:{result:'stuck',at:'2026-01-02T00:00:00Z'},make:{result:'passed',at:'2026-01-01'},keep:{result:'said',at:'invalid'},unknown:{result:'said',at:'2026-01-01'}};
 const records=readWeaveRecords(k=>JSON.stringify(raw));
 ok(Object.keys(records).sort().join(',')==='get,take','only valid known first attempts');
@@ -480,8 +480,11 @@ assert(flat(E('ww4Works')).find(n=>n.id==='ww-read-poster-get-02')['aria-current
                         self.assertIn("1/5",page.locator("#wwWeaveStatus").inner_text())
                         self.assertEqual(page.evaluate("JSON.parse(localStorage.getItem('ww:weave:v1')).take.result"),"stuck")
                         weave_word.select_option("hold")
-                        self.assertIn("暂无独立正式图音场景",weave.inner_text())
-                        self.assertEqual(weave.get_by_role("button",name="查看原图文").count(),0)
+                        self.assertIn("She held her child",weave.inner_text())
+                        self.assertEqual(weave.get_by_role("button",name="查看原图文").count(),1)
+                        weave_word.select_option("keep")
+                        self.assertIn("Please keep the door closed",weave.inner_text())
+                        self.assertEqual(weave.get_by_role("button",name="查看原图文").count(),1)
                         self.assertEqual(page.locator("#wwWeaveSample").count(),0)
                         weave_word.select_option("take")
                         self.assertIn("首次自述：卡住",weave.inner_text())

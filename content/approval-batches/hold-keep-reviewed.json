@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "approvals": [
+    {
+      "id": "hold-01",
+      "image_key": "4da010a9eeccc3fda6a8d1c8a7fb7582ce164ac5c008e18771e38dbf9e4a2334",
+      "source": "candidate",
+      "sha256": "b3765ae2706227cc8e978577e381d54a24115b5f7dc402392f6297c9a5d8bf31",
+      "approved": true
+    },
+    {
+      "id": "hold-02",
+      "image_key": "4e17f6b5fb90d0b7998f317396e0ef13a1d629fc61e4ab0688d85da43001bca0",
+      "source": "candidate",
+      "sha256": "e0c4fd387292e57aa45665ded17dcf3e83c8baab1442261cd9ce5becbb724760",
+      "approved": true
+    },
+    {
+      "id": "hold-03",
+      "image_key": "ce15ef6bed5e75ddf330f50ab730c19c85c83402484cbf3952a5d5dd2196a77a",
+      "source": "candidate",
+      "sha256": "4c8db124d3d80cc8ebac53b601c5cfda9b762b1a77a7bd77833026092760f979",
+      "approved": true
+    },
+    {
+      "id": "keep-01",
+      "image_key": "56dd93a3c324ec4576c670a76150e3282da329f1c2353a795f56898026e16755",
+      "source": "candidate",
+      "sha256": "57d1f6f84967ea68549143f69c3bb67d5eea5c185e6f994712599efda60328cd",
+      "approved": true
+    },
+    {
+      "id": "keep-02",
+      "image_key": "59c1c452c48b5420377bbcd6e57d75a931c88fe20c5c5e0da091bb589824a8e0",
+      "source": "candidate",
+      "sha256": "3d4008759d5fd0da91ffbb68ca9bad429bf7aa35a8429cf20a309f5f1e26f0a4",
+      "approved": true
+    },
+    {
+      "id": "keep-03",
+      "image_key": "1e512232609af9e2a3ad85a63595e5fb108d47ef4d710627a3c9cf7fd366dd39",
+      "source": "candidate",
+      "sha256": "89c7f081b256d4c073796791cbf7865706f2f33630a3b144e01bcc6b7b0d2fbe",
+      "approved": true
+    }
+  ]
+}
