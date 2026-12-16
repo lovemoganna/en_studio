@@ -437,6 +437,7 @@ assert(flat(E('ww4Works')).find(n=>n.id==='ww-read-poster-get-02')['aria-current
                         self.assertFalse(weave.evaluate("(e)=>e.open"))
                         weave.locator("summary").first.click()
                         weave_word=page.locator("#wwWeaveWord")
+                        weave_word.wait_for(state="visible")
                         self.assertEqual(weave_word.locator("option").count(),5)
                         self.assertIn("原课程",weave.inner_text())
                         self.assertEqual(page.locator("#wwWeaveSample").count(),0)
