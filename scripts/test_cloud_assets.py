@@ -248,6 +248,32 @@ ok(Object.keys(readWeaveRecords(()=>{throw Error('blocked');})).length===0,'unav
         with tempfile.TemporaryDirectory() as t:
             p=Path(t)/"weaving.js";p.write_text(js,encoding="utf-8")
             subprocess.run(["node",str(p)],check=True)
+    def test_cross_weave_contract(self):
+        import subprocess
+        src=(c.ROOT/"index.html").read_text(encoding="utf-8")
+        code=src[src.index("const crossWeaveTasks="):src.index("function renderCrossWeaving(")]
+        ids={a["id"] for a in c.library()["assets"]}
+        self.assertIn("crossWeavingAttempts:readCrossWeaveRecords(safeLocal)",src)
+        js="const ids=new Set("+json.dumps(sorted(ids))+");\n"+code+r"""
+function ok(v,m){if(!v)throw Error(m);}
+ok(crossWeaveTasks.map(t=>t.id).sort().join(',')==='learning,travel,work','distinct situations');
+ok(crossWeaveTasks.every(t=>t.sources.length>=3&&t.sources.every(id=>ids.has(id))),'real original source links');
+ok(new Set(crossWeaveTasks.flatMap(t=>t.sources.map(s=>s.split('-')[0]))).size===5,'all five verbs');
+ok(crossWeaveTasks.every(t=>t.criteria.length===3&&t.model!==t.expanded&&t.guided!==t.task&&t.sample!==t.guidedExample),'scaffold and three concrete goals');
+const at='2026-01-01T00:00:00Z';
+const raw={travel:{result:'said',at,checks:[true,false,true],audio:'private'},work:{result:'stuck',at,checks:[false,false,false]},learning:{result:'stuck',at,checks:[true,false,false]},unknown:{result:'said',at,checks:[true,true,true]}};
+const r=readCrossWeaveRecords(()=>JSON.stringify(raw));
+ok(Object.keys(r).sort().join(',')==='travel,work','reject inconsistent and unknown evidence');
+ok(r.travel.checks.filter(Boolean).length===2&&r.work.checks.every(x=>!x),'preserve self-assessed goals');
+ok(!JSON.stringify(r).includes('private'),'exclude extraneous data');
+ok(!Object.keys(readCrossWeaveRecords(()=>JSON.stringify({travel:{result:'said',at,checks:[true]}}))).length,'reject incomplete checklist');
+ok(!Object.keys(readCrossWeaveRecords(()=>JSON.stringify({travel:{result:'said',at,checks:[true,1,false]}}))).length,'reject nonboolean checks');
+ok(!Object.keys(readCrossWeaveRecords(()=>'{bad')).length,'corrupt storage');
+ok(!Object.keys(readCrossWeaveRecords(()=>{throw Error('blocked');})).length,'unavailable storage');
+"""
+        with tempfile.TemporaryDirectory() as t:
+            p=Path(t)/"cross-weave.js";p.write_text(js,encoding="utf-8")
+            subprocess.run(["node",str(p)],check=True)
     def test_complete_scene_entry(self):
         import subprocess
         src=(c.ROOT/"index.html").read_text(encoding="utf-8")
@@ -491,6 +517,32 @@ assert(flat(E('ww4Works')).find(n=>n.id==='ww-read-poster-get-02')['aria-current
                         self.assertEqual(weave.get_by_role("button",name="已开口").count(),0)
                         self.assertEqual(page.locator("#ww4Done").inner_text(),"0")
                         weave.locator("summary").first.click()
+                        cross=page.locator("#wwCrossWeave")
+                        self.assertFalse(cross.evaluate("(e)=>e.open"))
+                        cross.locator("summary").first.click()
+                        task=page.locator("#wwCrossWeaveTask")
+                        task.wait_for(state="visible")
+                        self.assertEqual(task.locator("option").count(),3)
+                        self.assertEqual(page.locator("#wwCrossWeaveSample").count(),0)
+                        cross.get_by_role("button",name="已完成口头表达").click()
+                        self.assertEqual(cross.get_by_role("checkbox").count(),3)
+                        cross.get_by_role("checkbox").nth(0).check()
+                        cross.get_by_role("checkbox").nth(2).check()
+                        self.assertEqual(page.locator("#wwCrossWeaveSample").count(),0)
+                        cross.get_by_role("button",name="保存自评").click()
+                        self.assertTrue(page.locator("#wwCrossWeaveSample").is_visible())
+                        self.assertIn("2/3",page.locator("#wwCrossWeaveFeedback").inner_text())
+                        self.assertIn("1/3",page.locator("#wwCrossWeaveStatus").inner_text())
+                        cross.get_by_role("button",name="重新尝试（不改首次记录）").click()
+                        self.assertEqual(page.locator("#wwCrossWeaveSample").count(),0)
+                        cross.get_by_role("button",name="暂时卡住").click()
+                        cross.get_by_role("button",name="保存自评").click()
+                        self.assertEqual(page.evaluate("JSON.parse(localStorage.getItem('ww:cross-weave:v1')).travel.checks"),[True,False,True])
+                        task.select_option("work")
+                        self.assertEqual(page.locator("#wwCrossWeaveSample").count(),0)
+                        self.assertEqual(page.locator("#ww4Done").inner_text(),"0")
+                        self.assertEqual(page.evaluate("JSON.parse(localStorage.getItem('ww:weave:v1')).take.result"),"stuck")
+                        cross.locator("summary").first.click()
                         self.assertIn("receive",page.locator("#wwSemanticOverview").inner_text())
                         self.assertTrue(first.locator(".ww-reference").is_visible())
                         self.assertTrue(first.locator("img").is_visible())
