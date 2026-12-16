@@ -2,9 +2,9 @@
   "id": "core65-still-01",
   "image_key": "3950f0f924ed7fe3ba1f091e1ef8c8c9c2c2a50772d8273e4fe1926d839ebaca",
   "source": "candidate",
-  "sha256": "b86f2a722591ff1fa6e4f8e2c998d7ec52b9afeb5bfd08a1c9651b9fd6deae1b",
+  "sha256": "0401ea6b27778f639868ad5b59d268e622817e1dd3e413b073a0f01067564261",
   "approved": true,
   "reviewer": "model-visual-qa",
-  "review_scope": "semantic diagram only; model inspection, not human or learning-effect validation",
-  "review_note": "Two observations across an elapsed interval show the same state of no reply."
+  "review_scope": "Revised local PNG visually inspected; CI must verify exact rendered bytes. Not human or learning-effect validation.",
+  "review_note": "A sent message followed by two empty incoming trays separated by elapsed time."
 }
