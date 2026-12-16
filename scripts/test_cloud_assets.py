@@ -108,6 +108,49 @@ assert(learningTarget(rows,states,t)===null,'nothing due must not start arbitrar
         with tempfile.TemporaryDirectory() as t:
             p=Path(t)/"learning.js";p.write_text(js,encoding="utf-8")
             subprocess.run(["node",str(p)],check=True)
+    def test_practice_cue_fallback(self):
+        import subprocess
+        src=(c.ROOT/"index.html").read_text(encoding="utf-8")
+        code=src[src.index("function renderPracticeCue("):src.index("function render(){if(!asset)")]
+        js=r"""
+class Element {
+ constructor(){this.children=[];this.hidden=false;this.textContent='';this._html='';}
+ replaceChildren(){this.children=[];this._html='';}
+ append(n){this.children.push(n);}
+ contains(n){return this.children.includes(n);}
+ set innerHTML(v){this.children=[];this._html=v;}
+ get innerHTML(){return this._html;}
+}
+class Image {addEventListener(name,fn){if(name==='error')this.fail=fn;}}
+const root=new Element(),heading=new Element(),label=new Element();
+const E=id=>({'ww4Cue':root,'ww4Heading':heading,'ww4ArtLabel':label}[id]);
+const D={pictures:{good:'valid.png',other:'other.png'}};
+const diagram=nodes=>'diagram:'+nodes[0][1];
+function ok(v,m){if(!v)throw Error(m);}
+"""+code+r"""
+const a={cue_image:'good',art_status:'approved',nodes:[['doc','fallback']]};
+renderPracticeCue(a,2);
+ok(!root.hidden&&root.children[0].src==='valid.png'&&label.textContent==='已验收资源','valid image');
+const first=root.children[0];first.fail();
+ok(!root.hidden&&root.innerHTML==='diagram:fallback'&&label.textContent.includes('非正式情境图'),'network error diagram fallback');
+renderPracticeCue({cue_image:'missing',nodes:a.nodes},2);
+ok(!root.hidden&&root.innerHTML==='diagram:fallback','missing index falls back');
+renderPracticeCue({cue_image:'missing'},2);
+ok(root.hidden&&heading.textContent==='按情境说英语'&&!label.hidden,'missing image text fallback');
+renderPracticeCue({cue_image:'good'},2);
+root.children[0].fail();
+ok(root.hidden&&heading.textContent==='按情境说英语','failed image text fallback');
+renderPracticeCue(a,2);const stale=root.children[0];
+renderPracticeCue({cue_image:'other',art_status:'existing'},2);stale.fail();
+ok(root.children[0].src==='other.png'&&label.textContent==='原作品','stale error cannot replace current cue');
+const previous=root.children[0];label.textContent='transfer';renderPracticeCue(a,3);previous.fail();
+ok(root.hidden&&root.children.length===0&&label.textContent==='transfer','late failure cannot affect transfer');
+heading.textContent='先试说';renderPracticeCue({},0);
+ok(root.hidden&&heading.textContent==='先试说','initial attempt heading preserved');
+"""
+        with tempfile.TemporaryDirectory() as t:
+            p=Path(t)/"cue.js";p.write_text(js,encoding="utf-8")
+            subprocess.run(["node",str(p)],check=True)
     def test_complete_scene_entry(self):
         import subprocess
         src=(c.ROOT/"index.html").read_text(encoding="utf-8")
