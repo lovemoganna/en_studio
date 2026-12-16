@@ -1,0 +1,76 @@
+{
+  "assets": [
+    {
+      "id": "hold-01",
+      "word": "hold",
+      "pattern": "hold someone's hand",
+      "meaning": "Grip or support something.",
+      "sentence": "She held her child's hand as they walked across the busy street on their way to school.",
+      "focus": "held her child's hand",
+      "cue": "How did the mother help her child cross the street safely?",
+      "transfer": "You are taking a young child through a crowded station. Tell another adult how you will stay together.",
+      "visual_contract": "An adult and a child walking together, hands visibly joined, across a marked pedestrian crossing. No unjoined hands or release.",
+      "source": "Original Word & World infographic: 动词用法信息图：Take、Make、Get、Hold、Keep.png"
+    },
+    {
+      "id": "hold-02",
+      "word": "hold",
+      "pattern": "hold enough water",
+      "meaning": "Have space for something inside.",
+      "sentence": "This bottle holds enough water for me to drink during a short walk in the park.",
+      "focus": "holds enough water",
+      "cue": "What makes this bottle suitable for a short walk?",
+      "transfer": "You are choosing a container for a picnic. Explain why a large jug is useful.",
+      "visual_contract": "One transparent bottle with visible water contained inside its boundaries, beside a small walking-path cue. Emphasize capacity rather than pouring.",
+      "source": "Original Word & World infographic: 动词用法信息图：Take、Make、Get、Hold、Keep.png"
+    },
+    {
+      "id": "hold-03",
+      "word": "hold",
+      "pattern": "hold a meeting",
+      "meaning": "Organize and conduct an event.",
+      "sentence": "We held a meeting to discuss the problem before deciding what to do about it.",
+      "focus": "held a meeting",
+      "cue": "What did the team do before deciding how to deal with the problem?",
+      "transfer": "Your team has a problem with a new system. Suggest an event where everyone can discuss it before making a decision.",
+      "visual_contract": "Three colleagues seated at a shared table, speaking to one another about a problem. No checkmark or resolved outcome.",
+      "source": "Original Word & World infographic: 动词用法信息图：Take、Make、Get、Hold、Keep.png"
+    },
+    {
+      "id": "keep-01",
+      "word": "keep",
+      "pattern": "keep the receipt",
+      "meaning": "Continue to have something.",
+      "sentence": "Keep the receipt in a safe place in case you need to return the shoes later.",
+      "focus": "Keep the receipt",
+      "cue": "What should you save after buying the shoes, and why?",
+      "transfer": "A friend buys a new laptop. Give advice about saving proof of purchase.",
+      "visual_contract": "A receipt with jagged edges moves into a safe drawer and remains there. No readable text or actual return.",
+      "source": "Original Word & World infographic: 动词用法信息图：Take、Make、Get、Hold、Keep.png"
+    },
+    {
+      "id": "keep-02",
+      "word": "keep",
+      "pattern": "keep walking",
+      "meaning": "Continue doing an action.",
+      "sentence": "She kept walking even though it was raining, because she wanted to reach the station before dark.",
+      "focus": "kept walking",
+      "cue": "What did she continue to do despite the rain?",
+      "transfer": "You are learning English and find a new lesson difficult. Tell a friend what you will continue doing and why.",
+      "visual_contract": "The same backpacked walker appears at two successive positions along a path in falling rain, both moving toward a station in the distance. Do not show arrival.",
+      "source": "Original Word & World infographic: 动词用法信息图：Take、Make、Get、Hold、Keep.png"
+    },
+    {
+      "id": "keep-03",
+      "word": "keep",
+      "pattern": "keep the door closed",
+      "meaning": "Maintain a state.",
+      "sentence": "Please keep the door closed while the baby is sleeping so that the noise outside does not wake her.",
+      "focus": "keep the door closed",
+      "cue": "What should someone do while the baby is sleeping?",
+      "transfer": "A colleague is taking an important call in a quiet room. Ask others to maintain a suitable condition.",
+      "visual_contract": "Closed door separating outside noise marks from a sleeping baby in a crib; door stays closed. No opening movement and no waking baby.",
+      "source": "Original Word & World infographic: 动词用法信息图：Take、Make、Get、Hold、Keep.png"
+    }
+  ]
+}

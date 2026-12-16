@@ -1121,6 +1121,8 @@ def render_batch_diagram(id,path):
     path.parent.mkdir(parents=True,exist_ok=True);im.save(path,format="PNG",compress_level=9)
     return True
 
+DIAGRAM_KEYS.update({"hold-01":"4da010a9eeccc3fda6a8d1c8a7fb7582ce164ac5c008e18771e38dbf9e4a2334","hold-02":"4e17f6b5fb90d0b7998f317396e0ef13a1d629fc61e4ab0688d85da43001bca0","hold-03":"ce15ef6bed5e75ddf330f50ab730c19c85c83402484cbf3952a5d5dd2196a77a","keep-01":"56dd93a3c324ec4576c670a76150e3282da329f1c2353a795f56898026e16755","keep-02":"59c1c452c48b5420377bbcd6e57d75a931c88fe20c5c5e0da091bb589824a8e0","keep-03":"1e512232609af9e2a3ad85a63595e5fb108d47ef4d710627a3c9cf7fd366dd39"})
+
 def render_diagram(id, key, path):
     if DIAGRAM_KEYS.get(id)!=key: return False
     if id in BATCH_RECIPES: return render_batch_diagram(id,path)
@@ -1900,6 +1902,62 @@ def render_diagram(id, key, path):
         circle(170,103,23,'#FFF3C6','#C18B25');line([(170,70),(170,63)],'#C18B25',3);line([(137,103),(130,103)],'#C18B25',3);line([(203,103),(210,103)],'#C18B25',3)
         d.ellipse((431,80,478,114),fill=PALE,outline=INK,width=3);d.ellipse((464,74,508,114),fill=PALE,outline=INK,width=3)
         for x in (440,465,490,515):line([(x,120),(x-8,140)],BLUE,3)
+    elif id=="hold-01":
+        # Joined hands are the semantic focus; not an object transfer.
+        for x in range(65,590,82):
+            d.rectangle((x,310,x+45,334),fill=PALE,outline=GRAY,width=2)
+        circle(219,116,24);line([(219,141),(219,219),(190,285)]);line([(219,219),(252,283)])
+        circle(374,168,18);line([(374,188),(374,238),(351,286)]);line([(374,238),(402,286)])
+        line([(219,154),(268,191),(298,203)],INK,5);line([(374,197),(339,213),(298,203)],INK,5)
+        circle(298,203,8,BLUE,BLUE)
+        line([(219,155),(185,190)],INK,4);line([(374,198),(402,218)],INK,4)
+    elif id=="hold-02":
+        # Visible contained water; the bottle remains upright.
+        box(228,86,184,246,'white',INK);box(277,52,86,38,PALE,INK)
+        d.rounded_rectangle((238,164,402,322),radius=7,fill=PALE)
+        line([(238,164),(278,160),(320,168),(362,160),(402,164)],BLUE,4)
+        line([(228,99),(228,320)],INK,4);line([(412,99),(412,320)],INK,4)
+        line([(450,310),(490,285),(530,305),(585,272)],GRAY,3)
+        d.arc((485,237,550,298),185,355,fill=GRAY,width=3)
+    elif id=="hold-03":
+        # A meeting in progress; no outcome or agreement implied.
+        d.ellipse((115,193,525,310),fill=PALE,outline=INK,width=4)
+        for x,y in ((146,158),(320,102),(494,158)):
+            circle(x,y,23);line([(x,y+24),(x,y+62)],INK,5)
+        line([(146,183),(203,220)],INK,4);line([(494,183),(438,220)],INK,4)
+        line([(320,127),(351,165),(383,145)],INK,4)
+        bubble(213,38,80);bubble(370,56,80)
+        box(281,233,78,38,'white',GRAY)
+    elif id=="keep-01":
+        # Retain a receipt inside a drawer; no return transaction.
+        def receipt(x,y):
+            pts=[(x,y),(x+80,y),(x+80,y+98),(x+60,y+90),(x+40,y+98),(x+20,y+90),(x,y+98),(x,y)]
+            d.polygon(pts,fill='white',outline=INK,width=4)
+            for z in (20,38,56):line([(x+13,y+z),(x+67,y+z)],GRAY,3)
+        receipt(87,135);arrow(190,183,301,183)
+        box(336,119,229,168,PALE);box(352,135,197,136,'white',GRAY)
+        receipt(407,147);line([(352,271),(549,271)],INK,4)
+        box(416,281,70,16,'white',INK)
+    elif id=="keep-02":
+        # Same walker in rain at successive positions, not arrival.
+        for x in (138,361):
+            circle(x,136,21);line([(x,158),(x-15,207),(x-42,267)])
+            line([(x-15,207),(x+25,232),(x+43,267)])
+            line([(x-6,171),(x+35,195)],INK,4)
+            box(x-43,163,26,50,PALE,INK)
+        for x in range(55,590,52):line([(x,59),(x-13,90)],GRAY,3)
+        arrow(207,248,284,248);arrow(418,248,474,248)
+        box(504,119,88,125,'white',GRAY);line([(510,151),(585,151)],GRAY,3)
+        box(530,174,33,70,PALE,GRAY)
+        line([(45,282),(598,282)],GRAY,3)
+    elif id=="keep-03":
+        # Closed door continuously separates outside noise from sleeping child.
+        box(235,70,124,262,PALE,INK);box(249,84,96,248,'white',INK)
+        circle(326,214,6,BLUE,BLUE)
+        for y in (127,185,243):line([(79,y-11),(105,y+4),(92,y+15),(137,y+25)],BLUE,4)
+        box(397,231,191,56,PALE,INK);line([(408,287),(408,310)],INK,4);line([(577,287),(577,310)],INK,4)
+        circle(430,223,21);box(450,207,121,47,PALE,INK);d.arc((420,218,431,226),0,180,fill=INK,width=2)
+        line([(391,192),(391,287)],INK,4)
     else:
         return False
     path.parent.mkdir(parents=True,exist_ok=True); im.save(path,format='PNG',compress_level=9)
