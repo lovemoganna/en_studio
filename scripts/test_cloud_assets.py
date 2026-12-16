@@ -274,6 +274,32 @@ ok(!Object.keys(readCrossWeaveRecords(()=>{throw Error('blocked');})).length,'un
         with tempfile.TemporaryDirectory() as t:
             p=Path(t)/"cross-weave.js";p.write_text(js,encoding="utf-8")
             subprocess.run(["node",str(p)],check=True)
+    def test_wiki_navigation_contract(self):
+        import subprocess
+        src=(c.ROOT/"index.html").read_text(encoding="utf-8")
+        code=src[src.index("function wikiSearch("):src.index("let wikiRouted=")]
+        assets=c.library()["assets"]
+        js="const rows="+json.dumps(assets,ensure_ascii=False)+";\n"+code+r"""
+function ok(v,m){if(!v)throw Error(m);}
+const lookup=new Map(rows.map(a=>[a.id,a])),groups=new Map();
+for(const a of rows){if(!groups.has(a.word))groups.set(a.word,[]);groups.get(a.word).push(a);}
+ok(wikiSearch(rows,'').length===0,'blank search');
+ok(wikiSearch(rows,'  HOLD  ')[0].word==='hold','word matches first');
+ok(wikiSearch(rows,'hold a meeting')[0].id==='hold-03','phrase search');
+ok(wikiSearch(rows,'busy street').some(a=>a.id==='hold-01'),'sentence search');
+ok(wikiSearch(rows,'retain-this-nonexistent-phrase').length===0,'empty search results');
+ok(wikiSearch(rows,'keep').some(a=>a.id==='keep-03'),'new word discoverable');
+ok(wikiSearch(rows,'GET').every(a=>lookup.has(a.id)),'results use actual published lesson IDs');
+for(const a of rows)ok(wikiScene(wikiHash(a.id),lookup)===a.id,'all stable scene routes round trip');
+ok(wikiScene('#scene=nonexistent',lookup)===null&&wikiScene('#scene=%zz',lookup)===null&&wikiScene('#other',lookup)===null,'invalid routes rejected');
+const edges=[['hold-03','make-02','meeting versus decision'],['hold-01','take-01','holding versus carrying'],['hold-03','make-02','duplicate'],['hold-01','missing','missing']];
+ok(wikiRelations('hold',groups,lookup,edges).map(x=>x.target).join(',')==='make-02,take-01','article-wide links, dedup and filter missing');
+ok(wikiRelations('make',groups,lookup,edges).some(x=>x.target==='hold-03'),'reverse link');
+ok(wikiRelations('take',groups,lookup,edges).some(x=>x.target==='hold-01'),'reverse link from other scene');
+"""
+        with tempfile.TemporaryDirectory() as t:
+            p=Path(t)/"wiki-navigation.js";p.write_text(js,encoding="utf-8")
+            subprocess.run(["node",str(p)],check=True)
     def test_complete_scene_entry(self):
         import subprocess
         src=(c.ROOT/"index.html").read_text(encoding="utf-8")
@@ -489,6 +515,37 @@ assert(flat(E('ww4Works')).find(n=>n.id==='ww-read-poster-get-02')['aria-current
                         practice=page.locator("#ww4Practice")
                         # Fresh load is for comprehension, not an obligatory speaking exercise.
                         self.assertTrue(practice.is_hidden())
+                        self.assertTrue(page.locator("#wwWikiSearch").is_visible())
+                        self.assertTrue(page.locator("#wwWikiCrumb").is_visible())
+                        self.assertIn("GET",page.locator("#wwWikiCrumb").inner_text())
+                        search=page.locator("#wwWikiSearch")
+                        search.fill("hold a meeting")
+                        hit=page.locator('#wwWikiHits a[href="#scene=hold-03"]')
+                        hit.wait_for(state="visible")
+                        hit.click()
+                        page.wait_for_function("document.getElementById('ww4ReadingTitle').textContent==='HOLD'&&!document.getElementById('ww4ReadWord').disabled")
+                        self.assertTrue(page.url.endswith("#scene=hold-03"))
+                        self.assertTrue(page.locator("#ww-read-hold-03").is_visible())
+                        self.assertTrue(page.locator('#wwWikiToc a[href="#scene=hold-03"][aria-current=true]').is_visible())
+                        self.assertTrue(page.locator('#ww4Rel a[href="#scene=make-02"]').is_visible())
+                        page.locator('#ww4Rel a[href="#scene=make-02"]').click()
+                        page.wait_for_function("document.getElementById('ww4ReadingTitle').textContent==='MAKE'&&!document.getElementById('ww4ReadWord').disabled")
+                        self.assertTrue(page.locator('#ww4Rel a[href="#scene=hold-03"]').is_visible())
+                        page.go_back()
+                        page.wait_for_function("document.getElementById('ww4ReadingTitle').textContent==='HOLD'&&!document.getElementById('ww4ReadWord').disabled")
+                        self.assertTrue(page.url.endswith("#scene=hold-03"))
+                        page.reload(wait_until="domcontentloaded")
+                        page.locator("#ww-read-hold-03").wait_for(state="visible")
+                        self.assertEqual(page.locator("#ww4ReadingTitle").inner_text(),"HOLD")
+                        self.assertTrue(page.locator("#ww4Practice").is_hidden())
+                        search.fill("thisphraseisnotinanycourse")
+                        self.assertIn("没有找到",page.locator("#wwWikiSearchStatus").inner_text())
+                        search.press("Escape")
+                        self.assertTrue(page.locator("#wwWikiResults").is_hidden())
+                        page.locator("#ww4ReadWord").select_option("get")
+                        first.wait_for(state="visible")
+                        page.wait_for_function("!document.getElementById('ww4ReadWord').disabled")
+                        self.assertLessEqual(page.evaluate("document.documentElement.scrollWidth-window.innerWidth"),1)
                         toggle=page.locator("#wwImmersionToggle")
                         self.assertEqual(toggle.get_attribute("aria-expanded"),"false")
                         self.assertTrue(page.locator("#wwSemanticOverview").is_visible())
@@ -645,9 +702,10 @@ assert(flat(E('ww4Works')).find(n=>n.id==='ww-read-poster-get-02')['aria-current
                         self.assertEqual(page.locator("#ww4Total").inner_text(),str(c.library()["assets"].__len__()))
                         self.assertTrue(page.locator("#wwDownload").is_hidden())
                         catalog=page.locator("#ww4CategoryDetails")
-                        self.assertFalse(catalog.evaluate("(e)=>e.open"))
-                        self.assertIn("GET",page.locator("#ww4CategoryCurrent").inner_text())
-                        catalog.locator(":scope > summary").click()
+                        self.assertEqual(catalog.evaluate("(e)=>e.open"),width>=1000)
+                        self.assertIn("GET",page.locator("#ww4CategoryCurrent").text_content())
+                        if width<1000:
+                            catalog.locator(":scope > summary").click()
                         page.locator("#ww4AllCategories").click()
                         self.assertEqual(page.locator("#ww4Catalog button:disabled").count(),0)
                         planned=page.locator("#ww4Planned")
@@ -660,7 +718,7 @@ assert(flat(E('ww4Works')).find(n=>n.id==='ww-read-poster-get-02')['aria-current
                         else:
                             self.assertEqual(page.locator("#ww4PlannedWords button").count(),0)
                         page.locator("#ww4Catalog button[data-word='get']").click()
-                        page.wait_for_function("!document.getElementById('ww4CategoryDetails').open&&!document.getElementById('ww4Asset').disabled")
+                        page.wait_for_function("(desktop)=>document.getElementById('ww4CategoryDetails').open===desktop&&!document.getElementById('ww4Asset').disabled",arg=width>=1000)
                         self.assertTrue(first.is_visible())
                         self.assertTrue(practice.is_visible())
                         rows=page.locator("#ww4Works article:visible")
